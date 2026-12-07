@@ -68,7 +68,6 @@ class ThemeSetting extends Model
     {
         return [
             'hero-banner'          => ['label' => 'Banner Hero (Slider)', 'icon' => 'bi-images'],
-            'keunggulan-beranda'   => ['label' => 'Keunggulan Beranda', 'icon' => 'bi-layers'],
             'profil-singkat'       => ['label' => 'Profil Penerbit & Video', 'icon' => 'bi-building'],
             'keunggulan'           => ['label' => 'Keunggulan Penerbit', 'icon' => 'bi-patch-check'],
             'organisasi-mahasiswa' => ['label' => 'Organisasi & Komunitas', 'icon' => 'bi-people'],

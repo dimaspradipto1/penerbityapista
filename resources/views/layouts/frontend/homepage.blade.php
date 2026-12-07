@@ -286,45 +286,7 @@
   };
 @endphp
 
-<section class="uis-pillars-section" id="keunggulan-beranda">
-  <div class="container">
-    <div class="row g-4">
-      @foreach($pillarCards as $card)
-        @php
-          $cardTitle = strtolower(trim((string) ($card->judul ?? '')));
-          $hasCustomLink = str_contains($cardTitle, 'program studi')
-              || str_contains($cardTitle, 'berdampak')
-              || str_contains($cardTitle, 'kerjasama')
-              || str_contains($cardTitle, 'mitra');
-          $isCardLinked = !empty($card->id) || $hasCustomLink;
-        @endphp
-        <div class="col-12 col-sm-6 col-xl-4" data-aos="fade-up" data-aos-delay="{{ $loop->index * 70 }}">
-          @if($isCardLinked)
-          <a class="uis-pillar-link" href="{{ $featureLink($card) }}" aria-label="Lihat detail {{ $card->judul }}">
-          @endif
-          <div class="uis-pillar-card {{ $loop->first ? 'is-primary' : '' }}">
-            <div>
-              <div class="uis-pillar-icon">
-                <i class="bi {{ $card->icon ?: 'bi-layers' }}"></i>
-              </div>
-              <h3 class="uis-pillar-title">{{ $card->judul }}</h3>
-              <p class="uis-pillar-desc">{{ trim(html_entity_decode(strip_tags($card->deskripsi), ENT_QUOTES, 'UTF-8')) }}</p>
-            </div>
-            <div>
-              <span class="uis-pillar-badge">
-                <span class="uis-pillar-badge-dot"></span>
-                <span>{{ $card->badge ?? 'AKTIF' }}</span>
-              </span>
-            </div>
-          </div>
-          @if($isCardLinked)
-          </a>
-          @endif
-        </div>
-      @endforeach
-    </div>
-  </div>
-</section>
+
 
 <!-- ═══════════════════════════════════════════════
      3. PROFIL SINGKAT PENERBIT YAPISTA IBNU SINA & SAMBUTAN REKTOR
