@@ -1329,7 +1329,7 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     overflow: visible;
   }
   .yp-roadmap-items {
@@ -1340,55 +1340,94 @@
     display: flex;
     align-items: center;
     position: relative;
-    min-height: 132px;
-    margin-bottom: 16px;
+    min-height: 140px;
+    margin-bottom: 18px;
   }
-  .yp-roadmap-row.is-left { justify-content: flex-start; padding-right: 12%; }
-  .yp-roadmap-row.is-right { justify-content: flex-end; padding-left: 12%; }
+  .yp-roadmap-row.is-left { justify-content: flex-start; }
+  .yp-roadmap-row.is-right { justify-content: flex-end; }
   .yp-roadmap-card {
-    width: 68%;
+    width: 39%;
     background: #ffffff;
-    border-radius: 20px;
-    padding: 18px 20px;
+    border-radius: 18px;
+    padding: 16px 18px;
     border: 1.5px solid #dbece0;
-    box-shadow: 0 14px 30px rgba(2, 56, 20, 0.11), 0 6px 0 #cfe5d6;
+    box-shadow: 0 12px 26px rgba(2, 56, 20, 0.09), 0 5px 0 #cfe5d6;
     position: relative;
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
   .yp-roadmap-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: #046B26;
-    box-shadow: 0 18px 36px rgba(4, 107, 38, 0.18), 0 6px 0 #046B26;
+    box-shadow: 0 16px 32px rgba(4, 107, 38, 0.16), 0 5px 0 #046B26;
   }
-  .yp-roadmap-step-pin {
+  /* Konektor Halte dari Kartu ke Titik Halte di Jalan */
+  .yp-roadmap-row.is-left .yp-roadmap-card::after,
+  .yp-roadmap-row.is-right .yp-roadmap-card::after {
+    content: "";
     position: absolute;
-    top: -14px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+    top: 50%;
+    width: 28px;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #046B26 0 6px, transparent 6px 10px);
+    transform: translateY(-50%);
+  }
+  .yp-roadmap-row.is-left .yp-roadmap-card::after { right: -29px; }
+  .yp-roadmap-row.is-right .yp-roadmap-card::after { left: -29px; }
+
+  /* Titik Halte di Tepi Jalan Berkelok */
+  .yp-halte-point {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .yp-roadmap-row.is-left .yp-halte-point { left: 43.5%; }
+  .yp-roadmap-row.is-right .yp-halte-point { left: 56.5%; }
+  .yp-halte-pin {
+    width: 44px;
+    height: 44px;
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
     background: #FED802;
-    color: #023814;
-    font-weight: 800;
-    font-size: 1rem;
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(2, 56, 20, 0.30);
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 4px solid #ffffff;
-    box-shadow: 0 6px 16px rgba(2, 56, 20, 0.25);
-    z-index: 4;
   }
-  .yp-roadmap-row.is-left .yp-roadmap-step-pin { right: -14px; }
-  .yp-roadmap-row.is-right .yp-roadmap-step-pin { left: -14px; }
+  .yp-halte-pin span {
+    transform: rotate(45deg);
+    color: #023814;
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .yp-halte-tag {
+    background: #023814;
+    color: #FED802;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    margin-top: 2px;
+  }
   .yp-roadmap-card-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     background: #046B26;
     color: #FED802;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     flex-shrink: 0;
     box-shadow: 0 4px 10px rgba(4, 107, 38, 0.22);
   }
@@ -1404,10 +1443,12 @@
   }
   @media (max-width: 767.98px) {
     .yp-roadmap-svg { display: none; }
-    .yp-roadmap-row { min-height: auto; padding-left: 0 !important; padding-right: 0 !important; justify-content: flex-end !important; }
+    .yp-roadmap-row { min-height: auto; justify-content: flex-end !important; padding-left: 52px; }
     .yp-roadmap-card { width: 100%; }
-    .yp-roadmap-row.is-left .yp-roadmap-step-pin,
-    .yp-roadmap-row.is-right .yp-roadmap-step-pin { right: 14px; left: auto; top: -14px; }
+    .yp-roadmap-row.is-left .yp-roadmap-card::after,
+    .yp-roadmap-row.is-right .yp-roadmap-card::after { display: none; }
+    .yp-roadmap-row.is-left .yp-halte-point,
+    .yp-roadmap-row.is-right .yp-halte-point { left: 22px; }
   }
 </style>
 
@@ -1415,7 +1456,7 @@
   <div class="container py-3">
     <div class="row g-4 g-lg-5 align-items-start">
       <!-- Kolom Kiri: Headline + Ringkasan Langkah + CTA (Acuan Desain Roadmap) -->
-      <div class="col-lg-5" data-aos="fade-right">
+      <div class="col-lg-4" data-aos="fade-right">
         <span class="badge rounded-pill mb-3 px-3 py-2" style="background: rgba(4, 107, 38, 0.12); color: #046B26; font-weight: 700; letter-spacing: 0.4px;">
           <i class="bi bi-diagram-2-fill me-1"></i> ALUR PENERBITAN BUKU
         </span>
@@ -1453,49 +1494,48 @@
         </div>
       </div>
 
-      <!-- Kolom Kanan: Visual Jalan Berkelok 3D (SVG S-Curve Warna UIS Hijau & Kuning) -->
+      <!-- Kolom Kanan: Visual Jalan Berkelok 3D + Titik Halte (Terbuka Penuh Tanpa Tertutup Kartu) -->
       @php
         $totalSteps = $alurPenerbitans->count();
-        $rowPitch = 148;
+        $rowPitch = 158;
         $svgW = 600;
-        $svgH = max(320, ($totalSteps * $rowPitch) + 40);
-        $xLeft = 110;
-        $xRight = 490;
+        $svgH = max(320, ($totalSteps * $rowPitch) + 30);
+        // Koridor jalan berkelok bersih di area tengah (x = 261 .. 339), kartu di luar koridor (0..234 & 366..600)
+        $xLeftStop = 261;
+        $xRightStop = 339;
         $pathPoints = [];
         for ($i = 0; $i < $totalSteps; $i++) {
             $pathPoints[] = [
-                'x' => ($i % 2 === 0) ? $xLeft : $xRight,
+                'x' => ($i % 2 === 0) ? $xLeftStop : $xRightStop,
                 'y' => 70 + ($i * $rowPitch),
             ];
         }
-        // Tambahkan titik akhir ke tengah bawah (menuju banner finish)
-        $pathPoints[] = ['x' => 300, 'y' => $svgH - 12];
+        $pathPoints[] = ['x' => 300, 'y' => $svgH - 8];
 
-        // Bangun kurva S berkelok halus (Cubic Bezier)
+        // Bangun kurva S berkelok tegas di koridor tengah
         $d = 'M ' . $pathPoints[0]['x'] . ' ' . $pathPoints[0]['y'];
         $arrowMarkers = [];
         for ($i = 0; $i < count($pathPoints) - 1; $i++) {
             $p1 = $pathPoints[$i];
             $p2 = $pathPoints[$i + 1];
             $midY = ($p1['y'] + $p2['y']) / 2;
-            // Kelokan melebar ke sisi luar agar membentuk jalan berliku S-curve yang tegas
-            $bendX1 = ($p1['x'] < 300) ? 565 : 35;
-            $bendX2 = ($p2['x'] < 300) ? 35 : 565;
             if ($i === count($pathPoints) - 2) {
                 $d .= " C {$p1['x']} {$midY}, {$p2['x']} {$midY}, {$p2['x']} {$p2['y']}";
             } else {
-                $d .= " C {$bendX1} " . ($p1['y'] + 28) . ", {$bendX2} " . ($p2['y'] - 28) . ", {$p2['x']} {$p2['y']}";
+                $ctrlX1 = ($p1['x'] < 300) ? 245 : 355;
+                $ctrlX2 = ($p2['x'] < 300) ? 245 : 355;
+                $d .= " C {$ctrlX1} " . ($p1['y'] + 55) . ", {$ctrlX2} " . ($p2['y'] - 55) . ", {$p2['x']} {$p2['y']}";
                 $arrowMarkers[] = [
                     'x' => 300,
                     'y' => $midY,
-                    'angle' => ($p2['x'] > $p1['x']) ? 22 : 158,
+                    'angle' => ($p2['x'] > $p1['x']) ? 48 : 132,
                 ];
             }
         }
       @endphp
-      <div class="col-lg-7" data-aos="fade-left">
+      <div class="col-lg-8" data-aos="fade-left">
         <div class="yp-roadmap-wrap">
-          <!-- Jalan Berkelok 3D SVG -->
+          <!-- Jalan Berkelok 3D SVG (Terlihat Jelas di Koridor Tengah) -->
           <svg class="yp-roadmap-svg" viewBox="0 0 {{ $svgW }} {{ $svgH }}" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="ypRoadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -1503,44 +1543,50 @@
                 <stop offset="50%" stop-color="#046B26"/>
                 <stop offset="100%" stop-color="#03521d"/>
               </linearGradient>
-              <filter id="ypRoadShadow" x="-10%" y="-5%" width="120%" height="115%">
-                <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#023814" flood-opacity="0.22"/>
+              <filter id="ypRoadShadow" x="-15%" y="-5%" width="130%" height="115%">
+                <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#023814" flood-opacity="0.22"/>
               </filter>
             </defs>
 
             <!-- Lapisan 1: Ketebalan 3D Jalan (Extruded Dark Green) -->
-            <path d="{{ $d }}" fill="none" stroke="#023814" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 10)" filter="url(#ypRoadShadow)"/>
+            <path d="{{ $d }}" fill="none" stroke="#023814" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 8)" filter="url(#ypRoadShadow)"/>
 
             <!-- Lapisan 2: Permukaan Jalan Hijau UIS -->
-            <path d="{{ $d }}" fill="none" stroke="url(#ypRoadGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="{{ $d }}" fill="none" stroke="url(#ypRoadGrad)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
 
             <!-- Lapisan 3: Garis Marka Putus-Putus Kuning UIS -->
-            <path d="{{ $d }}" fill="none" stroke="#FED802" stroke-width="3.5" stroke-dasharray="11 12" stroke-linecap="round" opacity="0.9"/>
+            <path d="{{ $d }}" fill="none" stroke="#FED802" stroke-width="3" stroke-dasharray="9 10" stroke-linecap="round" opacity="0.95"/>
 
             <!-- Panah Arah di Setiap Kelokan -->
             @foreach($arrowMarkers as $ar)
               <g transform="translate({{ $ar['x'] }}, {{ $ar['y'] }}) rotate({{ $ar['angle'] }})">
-                <polygon points="-9,-7 10,0 -9,7 -4,0" fill="#ffffff" opacity="0.95"/>
+                <polygon points="-7,-5 8,0 -7,5 -3,0" fill="#ffffff" opacity="0.95"/>
               </g>
             @endforeach
           </svg>
 
-          <!-- Kartu Langkah Zig-Zag di Atas Jalan Berkelok -->
+          <!-- Kartu Langkah + Titik Halte di Samping Jalan Berkelok -->
           <div class="yp-roadmap-items">
             @foreach($alurPenerbitans as $idx => $step)
             <div class="yp-roadmap-row {{ $idx % 2 === 0 ? 'is-left' : 'is-right' }}">
+              <!-- Titik Halte di Tepi Jalan -->
+              <div class="yp-halte-point" title="Halte Tahap {{ $step->urutan }}: {{ $step->judul }}">
+                <div class="yp-halte-pin"><span>{{ $step->urutan }}</span></div>
+                <span class="yp-halte-tag">Pos {{ $step->urutan }}</span>
+              </div>
+
+              <!-- Kartu Penjelasan Langkah (Tidak Menutupi Jalan) -->
               <div class="yp-roadmap-card">
-                <div class="yp-roadmap-step-pin">{{ $step->urutan }}</div>
-                <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="d-flex align-items-center gap-2 mb-2">
                   <div class="yp-roadmap-card-icon">
                     <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
                   </div>
                   <div>
-                    <span class="badge rounded-pill mb-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 700;">TAHAP {{ $step->urutan }}</span>
-                    <h5 class="fw-bold mb-0 text-dark" style="font-size: 0.98rem; line-height: 1.3;">{{ $step->judul }}</h5>
+                    <span class="badge rounded-pill mb-1" style="background: #fef3c7; color: #92400e; font-size: 0.66rem; font-weight: 700;">TAHAP {{ $step->urutan }}</span>
+                    <h5 class="fw-bold mb-0 text-dark" style="font-size: 0.92rem; line-height: 1.3;">{{ $step->judul }}</h5>
                   </div>
                 </div>
-                <p class="small text-muted mb-0" style="line-height: 1.55;">{{ $step->deskripsi }}</p>
+                <p class="small text-muted mb-0" style="line-height: 1.5; font-size: 0.82rem;">{{ $step->deskripsi }}</p>
               </div>
             </div>
             @endforeach
