@@ -17,24 +17,7 @@
               $isPenulis = $currentUser?->hasExactRole('penulis');
           @endphp
 
-          @if(!$isAdmin && $isPenulis)
-          <!-- Banner Hero untuk Penulis -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('banner.*') ? '' : 'collapsed' }}" href="{{ route('banner.index') }}">
-                  <i class="bi bi-images"></i>
-                  <span>Banner Hero</span>
-              </a>
-          </li>
-          <!-- Buku Terbaru (Tepat di Bawah Banner Hero) -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('layanan-terkait.*') ? '' : 'collapsed' }}" href="{{ route('layanan-terkait.index') }}">
-                  <i class="bi bi-journal-bookmark-fill"></i>
-                  <span>Buku Terbaru</span>
-              </a>
-          </li>
-          @endif
-
-          @if($isAdmin)
+          @if($isAdmin || $isPenulis)
           <!-- 2. Beranda (Konten Beranda) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('banner.*') || Route::is('layanan-terkait.*') || Route::is('social-media.*') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">
@@ -51,13 +34,18 @@
                           <i class="bi bi-circle"></i><span>Buku Terbaru</span>
                       </a>
                   </li>
+                  @if($isAdmin)
                   <li>
                       <a href="{{ route('social-media.index', ['kategori' => 'universitas']) }}" class="{{ Route::is('social-media.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Media Sosial</span>
                       </a>
                   </li>
+                  @endif
               </ul>
           </li>
+          @endif
+
+          @if($isAdmin)
 
           <!-- 3. Profil (Sesuai Dropdown Profil di Frontend) -->
           <li class="nav-item">
