@@ -63,7 +63,7 @@
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.template-dokumen') ? 'active' : '' }}" href="{{ route('homepage.template-dokumen') }}"><i class="bi bi-file-earmark-word"></i> Template &amp; Panduan Naskah</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.unduhan*') ? 'active' : '' }}" href="{{ route('homepage.unduhan') }}"><i class="bi bi-cloud-download"></i> Unduhan Berkas Penerbit</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.testimoni*') ? 'active' : '' }}" href="{{ route('homepage.testimoni') }}"><i class="bi bi-chat-quote"></i> Testimoni Penulis</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.testimoni*') ? 'active' : '' }}" href="{{ route('homepage.testimoni') }}"><i class="bi bi-chat-quote"></i> Review</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.kerjasama') ? 'active' : '' }}" href="{{ route('homepage.kerjasama') }}"><i class="bi bi-buildings"></i> Mitra &amp; Institusi</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.faq') ? 'active' : '' }}" href="{{ route('homepage.faq') }}"><i class="bi bi-question-circle"></i> FAQ Penerbitan</a></li>
           </ul>

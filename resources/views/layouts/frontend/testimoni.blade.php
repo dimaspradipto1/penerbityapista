@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Kisah Sukses & Testimoni Alumni — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Baca ulasan, pengalaman, dan jejak karier alumni, mahasiswa, serta mitra industri Penerbit Yapista Ibnu Sina Batam.')
-@section('meta_keywords', 'testimoni alumni penerbit yapista ibnu sina, review penerbit yapista ibnu sina, jejak karir alumni batam, ulasan lulusan penerbit yapista ibnu sina, kampus profesional muda')
+@section('title', 'Review Pembaca & Penulis — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Baca review, ulasan, dan pengalaman para penulis, akademisi, serta pembaca buku terbitan Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'review penerbit yapista ibnu sina, ulasan buku yapista, testimoni penulis yapista, penerbit buku batam')
 
 @section('content')
 
@@ -30,7 +30,7 @@
             @endfor
           </div>
           <h4 class="fw-bold text-white mb-1" style="font-size: 18px;">Penilaian Keseluruhan</h4>
-          <p class="text-white-50 small mb-0">Berdasarkan {{ $totalCount }} ulasan terverifikasi civitas & alumni Penerbit Yapista Ibnu Sina</p>
+          <p class="text-white-50 small mb-0">Berdasarkan {{ $totalCount }} review terverifikasi pembaca &amp; penulis Penerbit Yapista Ibnu Sina</p>
         </div>
       </div>
 

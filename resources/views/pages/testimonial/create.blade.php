@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Testimoni</h1>
+    <h1>Tambah Review</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('testimonial.index') }}">Testimoni</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('testimonial.index') }}">Review</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-chat-left-quote-fill me-2 text-primary"></i>Form Tambah Testimoni
+                    <i class="bi bi-chat-left-quote-fill me-2 text-primary"></i>Form Tambah Review
                 </h5>
             </div>
             <div class="card-body pt-4">

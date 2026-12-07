@@ -119,7 +119,7 @@
           <!-- 5. Kemahasiswaan (Sesuai Urutan Header) -->
           <li class="nav-item">
             <a class="nav-link {{ Route::is('beasiswa.*') || Route::is('organisasi-mahasiswa.*') || Route::is('testimonial.*') ? '' : 'collapsed' }}" data-bs-target="#kemahasiswaan-nav" data-bs-toggle="collapse" href="#">
-              <i class="bi bi-people"></i><span>Komunitas &amp; Testimoni</span><i class="bi bi-chevron-down ms-auto"></i>
+              <i class="bi bi-people"></i><span>Komunitas &amp; Review</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="kemahasiswaan-nav" class="nav-content collapse {{ Route::is('beasiswa.*') || Route::is('organisasi-mahasiswa.*') || Route::is('testimonial.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
               <li>
@@ -134,7 +134,7 @@
               </li>
               <li>
                 <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Testimoni Penulis</span>
+                  <i class="bi bi-circle"></i><span>Review</span>
                 </a>
               </li>
             </ul>

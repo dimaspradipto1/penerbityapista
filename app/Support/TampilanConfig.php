@@ -27,7 +27,7 @@ class TampilanConfig
             'organisasi-mahasiswa' => ['label' => 'Organisasi & Komunitas', 'icon' => 'bi-people'],
             'media-sosial' => ['label' => 'Media Sosial', 'icon' => 'bi-instagram'],
             'berita' => ['label' => 'Berita Terkini', 'icon' => 'bi-newspaper'],
-            'alumni' => ['label' => 'Alumni & Testimoni', 'icon' => 'bi-mortarboard'],
+            'alumni' => ['label' => 'Review Pembaca & Penulis', 'icon' => 'bi-chat-square-quote'],
             'layanan-terkait' => ['label' => 'Layanan Terkait', 'icon' => 'bi-grid'],
             'mitra' => ['label' => 'Mitra Kerjasama', 'icon' => 'bi-diagram-3'],
             'faq' => ['label' => 'Tanya Jawab (FAQ)', 'icon' => 'bi-question-circle'],

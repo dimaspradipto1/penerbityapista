@@ -1459,11 +1459,11 @@
 <section class="section-bg-white py-5" id="alumni">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto">Kisah Sukses Alumni</div>
-      <h2 class="section-title">Jejak Karir <em>Alumni Penerbit Yapista Ibnu Sina</em></h2>
+      <div class="section-label mx-auto">Review</div>
+      <h2 class="section-title">Review <em>Pembaca &amp; Penulis</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Lulusan Penerbit Yapista Ibnu Sina telah berkarier di berbagai perusahaan multinasional, industri manufaktur, sektor logistik maritim, perbankan, instansi BUMN, pemerintahan, serta sukses menjadi wirausahawan mandiri.
+        Simak ulasan dan pengalaman para penulis, akademisi, serta pembaca mengenai kualitas layanan penerbitan dan koleksi buku terbitan Penerbit Yapista Ibnu Sina.
       </p>
     </div>
 
@@ -1491,16 +1491,16 @@
                         @endfor
                       </div>
                       <span class="badge" style="background: #f5edf8; color: #046B26; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px;">
-                        {{ $testi->kategori ?? 'Alumni' }}
+                        {{ $testi->kategori ?? 'Review' }}
                       </span>
                     </div>
                     <p class="testi-text mb-4" style="font-size: 14px; line-height: 1.6; color: #333333; font-style: italic;">"{{ $testi->pesan }}"</p>
                   </div>
                   <div class="testi-author pt-3 border-top d-flex align-items-center gap-3" style="border-color: #f7effa !important;">
-                    <div class="testi-avatar flex-shrink-0" style="width: 44px; height: 44px; border-radius: 50%; background: #046B26; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{ $initials ?: 'AL' }}</div>
+                    <div class="testi-avatar flex-shrink-0" style="width: 44px; height: 44px; border-radius: 50%; background: #046B26; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{ $initials ?: 'RV' }}</div>
                     <div>
                       <div class="testi-name text-dark fw-bold" style="font-size: 14px; line-height: 1.3;">{{ $testi->nama }}</div>
-                      <div class="testi-role text-muted small" style="font-size: 12px;">{{ $testi->pekerjaan ?? 'Alumni Penerbit Yapista Ibnu Sina' }}</div>
+                      <div class="testi-role text-muted small" style="font-size: 12px;">{{ $testi->pekerjaan ?? 'Pembaca & Penulis Penerbit Yapista Ibnu Sina' }}</div>
                     </div>
                   </div>
                 </div>
@@ -1520,7 +1520,7 @@
 
     <div class="text-center mt-3" data-aos="fade-up">
       <a href="{{ route('homepage.testimoni') }}" class="btn-outline-hero px-4 py-2" style="color: var(--uis-purple); border-color: var(--uis-purple); border-radius: 25px; font-weight: 600;">
-        <i class="bi bi-chat-heart me-1"></i> Lihat Semua Ulasan Alumni
+        <i class="bi bi-chat-heart me-1"></i> Lihat Semua Review
       </a>
     </div>
   </div>

@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Edit Testimoni</h1>
+    <h1>Edit Review</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('testimonial.index') }}">Testimoni</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('testimonial.index') }}">Review</a></li>
             <li class="breadcrumb-item active">Edit</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-pencil-square me-2 text-warning"></i>Edit Testimoni Alumni & Civitas
+                    <i class="bi bi-pencil-square me-2 text-warning"></i>Edit Review Pembaca &amp; Penulis
                 </h5>
             </div>
             <div class="card-body pt-4">
