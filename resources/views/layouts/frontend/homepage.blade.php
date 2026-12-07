@@ -1888,12 +1888,22 @@
     </div>
     
     <div class="text-center mb-4" data-aos="fade-up">
+      @php
+        $rawJudulBuku = trim($layananTerkaitSetting->judul_seksi ?? '');
+        $displayJudulBuku = (empty($rawJudulBuku) || strcasecmp($rawJudulBuku, 'LAYANAN TERKAIT') === 0)
+            ? 'BUKU TERBARU'
+            : $rawJudulBuku;
+        $rawSubBuku = trim($layananTerkaitSetting->subjudul_seksi ?? '');
+        $displaySubBuku = (empty($rawSubBuku) || stripos($rawSubBuku, 'sistem dan layanan digital') !== false)
+            ? 'Koleksi buku ajar, buku referensi, monograf, dan book chapter terbaru ber-ISBN terbitan Penerbit Yapista Ibnu Sina.'
+            : $rawSubBuku;
+      @endphp
       <h2 class="layanan-terkait-title">
-        {{ $layananTerkaitSetting->judul_seksi ?? 'BUKU TERBARU' }}
+        {{ $displayJudulBuku }}
       </h2>
-      @if(!empty($layananTerkaitSetting?->subjudul_seksi))
+      @if(!empty($displaySubBuku))
         <p class="layanan-terkait-desc">
-          “{{ $layananTerkaitSetting->subjudul_seksi }}”
+          “{{ $displaySubBuku }}”
         </p>
       @endif
     </div>
