@@ -25,6 +25,13 @@
                   <span>Banner Hero</span>
               </a>
           </li>
+          <!-- Buku Terbaru (Tepat di Bawah Banner Hero) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('layanan-terkait.*') ? '' : 'collapsed' }}" href="{{ route('layanan-terkait.index') }}">
+                  <i class="bi bi-journal-bookmark-fill"></i>
+                  <span>Buku Terbaru</span>
+              </a>
+          </li>
           @endif
 
           @if($isAdmin)
@@ -40,13 +47,13 @@
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('social-media.index', ['kategori' => 'universitas']) }}" class="{{ Route::is('social-media.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Media Sosial</span>
+                      <a href="{{ route('layanan-terkait.index') }}" class="{{ Route::is('layanan-terkait.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Buku Terbaru</span>
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('layanan-terkait.index') }}" class="{{ Route::is('layanan-terkait.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Layanan Terkait</span>
+                      <a href="{{ route('social-media.index', ['kategori' => 'universitas']) }}" class="{{ Route::is('social-media.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Media Sosial</span>
                       </a>
                   </li>
               </ul>

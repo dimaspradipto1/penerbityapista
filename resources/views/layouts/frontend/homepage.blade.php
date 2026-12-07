@@ -1841,12 +1841,12 @@
   {{-- Header inside Container --}}
   <div class="container position-relative">
     <div class="mirror-hall-badge" data-aos="fade-down">
-      <span><i class="bi bi-grid-3x3-gap-fill me-1"></i> PORTAL DIGITAL & SISTEM INFORMASI</span>
+      <span><i class="bi bi-book-half me-1"></i> TERBITAN TERBARU PENERBIT YAPISTA</span>
     </div>
     
     <div class="text-center mb-4" data-aos="fade-up">
       <h2 class="layanan-terkait-title">
-        {{ $layananTerkaitSetting->judul_seksi ?? 'LAYANAN TERKAIT' }}
+        {{ $layananTerkaitSetting->judul_seksi ?? 'BUKU TERBARU' }}
       </h2>
       @if(!empty($layananTerkaitSetting?->subjudul_seksi))
         <p class="layanan-terkait-desc">
@@ -2079,8 +2079,8 @@
       <p class="mirror-active-desc" id="mirrorActiveDesc">
         {{ trim(strip_tags($layananTerkaits->first()->deskripsi ?? 'Akses layanan digital terpadu Penerbit Yapista Ibnu Sina')) }}
       </p>
-      <a href="{{ $layananTerkaits->first()->url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="mirror-active-cta" id="mirrorActiveBtn">
-        <span>Kunjungi Layanan</span>
+      <a href="{{ $layananTerkaits->first()->url ?? route('homepage.katalog') }}" class="mirror-active-cta" id="mirrorActiveBtn">
+        <span>Lihat Detail Buku</span>
         <i class="bi bi-arrow-right-circle-fill"></i>
       </a>
     </div>

@@ -305,6 +305,7 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::post('admin-banner-tambah', [BannerController::class, 'store'])->name('banner.post-store');
     Route::post('admin-banner-simpan/{banner}', [BannerController::class, 'update'])->name('banner.post-update');
     Route::resource('banner', BannerController::class);
+    Route::post('admin-buku-terbaru-simpan/{layananTerkait}', [LayananTerkaitController::class, 'update'])->name('layanan-terkait.post-update');
     Route::post('layanan-terkait/setting', [LayananTerkaitController::class, 'updateSetting'])->name('layanan-terkait.update-setting');
     Route::resource('layanan-terkait', LayananTerkaitController::class);
     Route::post('social-media/setting', [SocialMediaController::class, 'updateSetting'])->name('social-media.update-setting');

@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Layanan Terkait</h1>
+    <h1>Buku Terbaru</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">Layanan Terkait</li>
+            <li class="breadcrumb-item active">Buku Terbaru</li>
         </ol>
     </nav>
 </div>
@@ -15,9 +15,9 @@
 <div class="card shadow-sm border-0 mb-4" style="border-radius: 12px;">
     <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between" style="border-top: 3px solid #FED802; border-radius: 12px 12px 0 0;">
         <h5 class="mb-0 fw-bold" style="color: #2b2f32; font-size: 16px;">
-            <i class="bi bi-pencil-square me-2" style="color: #FED802;"></i>Pengaturan Judul & Deskripsi Seksi Layanan Terkait
+            <i class="bi bi-pencil-square me-2" style="color: #046B26;"></i>Pengaturan Judul &amp; Deskripsi Seksi Buku Terbaru
         </h5>
-        <span class="badge" style="background-color: #FED802; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px;">Frontend Header</span>
+        <span class="badge" style="background-color: #FED802; color: #023814; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px;">Frontend Header</span>
     </div>
     <div class="card-body pt-3 pb-4">
         <form action="{{ route('layanan-terkait.update-setting') }}" method="POST">
@@ -31,8 +31,8 @@
                            id="judul_seksi"
                            name="judul_seksi"
                            class="form-control @error('judul_seksi') is-invalid @enderror"
-                           value="{{ old('judul_seksi', $setting->judul_seksi ?? 'LAYANAN TERKAIT') }}"
-                           placeholder="Contoh: LAYANAN TERKAIT"
+                           value="{{ old('judul_seksi', $setting->judul_seksi ?? 'BUKU TERBARU') }}"
+                           placeholder="Contoh: BUKU TERBARU"
                            required>
                     <div class="form-text text-muted" style="font-size: 12px;">Teks judul utama yang tampil di atas kartu.</div>
                     @error('judul_seksi')

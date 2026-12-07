@@ -9,6 +9,7 @@ use App\Models\LayananTerkait;
 use App\Models\LayananTerkaitSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class LayananTerkaitController extends Controller
@@ -21,8 +22,8 @@ class LayananTerkaitController extends Controller
         $setting = LayananTerkaitSetting::firstOrCreate(
             ['id' => 1],
             [
-                'judul_seksi' => 'LAYANAN TERKAIT',
-                'subjudul_seksi' => 'Akses cepat ke berbagai sistem dan layanan digital Fakultas Ilmu Kesehatan Penerbit Yapista Ibnu Sina untuk mendukung kegiatan akademik, administrasi, dan kemahasiswaan.',
+                'judul_seksi' => 'BUKU TERBARU',
+                'subjudul_seksi' => 'Koleksi buku ajar, buku referensi, monograf, dan book chapter terbaru ber-ISBN terbitan Penerbit Yapista Ibnu Sina.',
             ]
         );
 
@@ -39,7 +40,7 @@ class LayananTerkaitController extends Controller
         $setting = LayananTerkaitSetting::firstOrCreate(['id' => 1]);
         $setting->update($validated);
 
-        alert()->success('Berhasil!', 'Pengaturan Judul & Deskripsi Seksi Layanan Terkait berhasil disimpan.');
+        alert()->success('Berhasil!', 'Pengaturan Judul & Deskripsi Seksi Buku Terbaru berhasil disimpan.');
 
         return redirect()->route('layanan-terkait.index');
     }
@@ -76,12 +77,12 @@ class LayananTerkaitController extends Controller
         ];
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('layanan-terkait', 'public');
+            $data['logo'] = $this->storeCoverToPublic($request->file('logo'));
         }
 
         LayananTerkait::create($data);
 
-        alert()->success('Berhasil!', 'Layanan Terkait baru berhasil ditambahkan.');
+        alert()->success('Berhasil!', 'Buku Terbaru berhasil ditambahkan.');
 
         return redirect()->route('layanan-terkait.index');
     }
@@ -116,41 +117,59 @@ class LayananTerkaitController extends Controller
         ];
 
         if ($request->hasFile('logo')) {
-            // Hapus logo lama jika disimpan di storage public
-            if ($layananTerkait->logo && ! str_starts_with($layananTerkait->logo, 'assets/') && Storage::disk('public')->exists($layananTerkait->logo)) {
-                Storage::disk('public')->delete($layananTerkait->logo);
-            }
-            $data['logo'] = $request->file('logo')->store('layanan-terkait', 'public');
+            $this->deleteCoverFile($layananTerkait->logo);
+            $data['logo'] = $this->storeCoverToPublic($request->file('logo'));
         }
 
         // Hapus logo jika dicentang hapus
         if ($request->boolean('remove_logo') && ! $request->hasFile('logo')) {
-            if ($layananTerkait->logo && ! str_starts_with($layananTerkait->logo, 'assets/') && Storage::disk('public')->exists($layananTerkait->logo)) {
-                Storage::disk('public')->delete($layananTerkait->logo);
-            }
+            $this->deleteCoverFile($layananTerkait->logo);
             $data['logo'] = null;
         }
 
         $layananTerkait->update($data);
 
-        alert()->success('Berhasil!', 'Data Layanan Terkait berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Data Buku Terbaru berhasil diperbarui.');
 
         return redirect()->route('layanan-terkait.index');
     }
 
     /**
-     * Hapus data layanan terkait.
+     * Hapus data buku terbaru.
      */
     public function destroy(LayananTerkait $layananTerkait): RedirectResponse
     {
-        if ($layananTerkait->logo && ! str_starts_with($layananTerkait->logo, 'assets/') && Storage::disk('public')->exists($layananTerkait->logo)) {
-            Storage::disk('public')->delete($layananTerkait->logo);
-        }
+        $this->deleteCoverFile($layananTerkait->logo);
 
         $layananTerkait->delete();
 
-        alert()->success('Berhasil!', 'Layanan Terkait berhasil dihapus.');
+        alert()->success('Berhasil!', 'Data Buku Terbaru berhasil dihapus.');
 
         return redirect()->route('layanan-terkait.index');
+    }
+
+    private function storeCoverToPublic($file): string
+    {
+        $dir = public_path('uploads/buku-terbaru');
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $filename = Str::random(32) . '.' . strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $file->move($dir, $filename);
+
+        return 'uploads/buku-terbaru/' . $filename;
+    }
+
+    private function deleteCoverFile(?string $path): void
+    {
+        if (empty($path) || str_starts_with($path, 'assets/')) {
+            return;
+        }
+        if (file_exists(public_path($path)) && is_file(public_path($path))) {
+            @unlink(public_path($path));
+        }
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

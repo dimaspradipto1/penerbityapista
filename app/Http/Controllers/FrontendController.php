@@ -1469,6 +1469,8 @@ class FrontendController extends Controller
             'book_categories',
             'orders',
             'alur_penerbitans',
+            'layanan_terkaits',
+            'layanan_terkait_settings',
         ];
 
         $parts = [];

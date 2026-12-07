@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Layanan Terkait</h1>
+    <h1>Tambah Buku Terbaru</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('layanan-terkait.index') }}">Layanan Terkait</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('layanan-terkait.index') }}">Buku Terbaru</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm border-0" style="border-radius: 12px;">
             <div class="card-header bg-white py-3" style="border-top: 3px solid #FED802; border-radius: 12px 12px 0 0;">
                 <h5 class="mb-0 fw-bold" style="color: #2b2f32; font-size: 16px;">
-                    <i class="bi bi-plus-circle-fill me-2" style="color: #FED802;"></i>Form Tambah Kartu Layanan Digital
+                    <i class="bi bi-plus-circle-fill me-2" style="color: #046B26;"></i>Form Tambah Buku Terbaru
                 </h5>
             </div>
             <div class="card-body pt-4">
@@ -38,10 +38,10 @@
                 <form action="{{ route('layanan-terkait.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
-                    {{-- Nama Layanan --}}
+                    {{-- Judul Buku --}}
                     <div class="mb-3">
                         <label for="nama" class="form-label fw-bold text-dark">
-                            Nama Layanan / Sistem <span class="text-danger">*</span>
+                            Judul Buku <span class="text-danger">*</span>
                         </label>
                         <input type="text"
                                id="nama"

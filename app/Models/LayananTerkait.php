@@ -37,8 +37,11 @@ class LayananTerkait extends Model
             if (str_starts_with($this->logo, 'http://') || str_starts_with($this->logo, 'https://')) {
                 return $this->logo;
             }
-            if (str_starts_with($this->logo, 'assets/')) {
+            if (file_exists(public_path($this->logo))) {
                 return asset($this->logo);
+            }
+            if (file_exists(storage_path('app/public/' . $this->logo))) {
+                return route('book.media', ['path' => $this->logo]);
             }
 
             return asset('storage/'.$this->logo);
