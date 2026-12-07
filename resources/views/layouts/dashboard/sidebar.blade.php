@@ -103,6 +103,16 @@
                   @endif
               </ul>
           </li>
+
+          @if($isAdmin)
+          <!-- 4B. Alur Penerbitan (Tepat di Bawah Katalog Buku) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('alur-penerbitan.*') ? '' : 'collapsed' }}" href="{{ route('alur-penerbitan.index') }}">
+                  <i class="bi bi-diagram-2"></i>
+                  <span>Alur Penerbitan</span>
+              </a>
+          </li>
+          @endif
           @endif
 
           @if($isAdmin)

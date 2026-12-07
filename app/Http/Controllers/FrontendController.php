@@ -181,10 +181,19 @@ class FrontendController extends Controller
                 ->get();
         }
 
+        $alurPenerbitans = collect();
+        if (\Illuminate\Support\Facades\Schema::hasTable('alur_penerbitans')) {
+            $alurPenerbitans = \App\Models\AlurPenerbitan::where('is_active', true)
+                ->orderBy('urutan')
+                ->orderBy('id')
+                ->get();
+        }
+
         return view('layouts.frontend.homepage', compact(
             'banners',
             'featuredBooks',
             'bookCategories',
+            'alurPenerbitans',
             'features',
             'saranas',
             'triDharmas',
@@ -1459,6 +1468,7 @@ class FrontendController extends Controller
             'books',
             'book_categories',
             'orders',
+            'alur_penerbitans',
         ];
 
         $parts = [];

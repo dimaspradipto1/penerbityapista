@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
             LayananTerkaitSeeder::class,
             BreadcrumbSeeder::class,
             BookSeeder::class,
+            AlurPenerbitanSeeder::class,
         ]);
     }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AkademikController;
 use App\Http\Controllers\AkreditasiController;
+use App\Http\Controllers\AlurPenerbitanController;
 use App\Http\Controllers\AdminPmbController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BackupController;
@@ -198,6 +199,10 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::put('admin-pesanan/{order}', [OrderAdminController::class, 'update'])->name('orders.update');
     Route::get('admin-pesanan/{order}/invoice', [OrderAdminController::class, 'invoice'])->name('orders.invoice');
     Route::delete('admin-pesanan/{order}', [OrderAdminController::class, 'destroy'])->name('orders.destroy');
+    Route::resource('admin-alur-penerbitan', AlurPenerbitanController::class)
+        ->parameters(['admin-alur-penerbitan' => 'alurPenerbitan'])
+        ->names('alur-penerbitan')
+        ->only(['index', 'store', 'update', 'destroy']);
 
     // My Profile & Self Password Management
     Route::get('/my-profile', [UserController::class, 'myProfile'])->name('user.my-profile');

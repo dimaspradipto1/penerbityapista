@@ -1270,6 +1270,236 @@
 @endif
 
 <!-- ═══════════════════════════════════════════════
+     ALUR PENERBITAN BUKU — PENERBIT YAPISTA IBNU SINA (UIS THEME)
+═══════════════════════════════════════════════ -->
+@if(isset($alurPenerbitans) && $alurPenerbitans->count() > 0)
+@php
+  $beritaOrder = (int) ($homeLayoutSections['berita']['order'] ?? 8);
+  $waAlurNumber = $cleanWa ?: '6282283958644';
+  $waAlurText = urlencode('Halo Admin Penerbit Yapista Ibnu Sina, saya ingin mengajukan naskah buku untuk diterbitkan. Mohon informasi alur dan persyaratannya.');
+@endphp
+<style>
+  .yp-alur-section {
+    background: linear-gradient(180deg, #f4faf6 0%, #ffffff 100%);
+    border-top: 1px solid #e2efe6;
+    border-bottom: 1px solid #e2efe6;
+    position: relative;
+    overflow: hidden;
+  }
+  .yp-alur-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    padding-bottom: 16px;
+  }
+  .yp-alur-list-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 44px;
+    bottom: 0;
+    border-left: 2px dashed rgba(4, 107, 38, 0.25);
+  }
+  .yp-alur-list-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2px solid #046B26;
+    background: #ffffff;
+    color: #046B26;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(4, 107, 38, 0.08);
+    z-index: 1;
+  }
+  .yp-roadmap-wrap {
+    position: relative;
+    padding: 16px 0 8px;
+  }
+  /* Winding Green Ribbon Track */
+  .yp-roadmap-track {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    bottom: 92px;
+    width: 24px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #046B26 0%, #068932 50%, #023814 100%);
+    border-radius: 999px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.22), 0 8px 20px rgba(4, 107, 38, 0.22);
+    z-index: 0;
+  }
+  .yp-roadmap-track::after {
+    content: "";
+    position: absolute;
+    inset: 14px 9px;
+    border-left: 3px dashed rgba(254, 216, 2, 0.78);
+  }
+  .yp-roadmap-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 18px;
+    z-index: 1;
+  }
+  .yp-roadmap-row.is-left { justify-content: flex-start; }
+  .yp-roadmap-row.is-right { justify-content: flex-end; }
+  .yp-roadmap-card {
+    width: calc(50% - 28px);
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1.5px solid #e2efe6;
+    box-shadow: 0 10px 26px rgba(2, 56, 20, 0.08), 0 4px 0 #d5e8db;
+    position: relative;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .yp-roadmap-card:hover {
+    transform: translateY(-4px);
+    border-color: #046B26;
+    box-shadow: 0 16px 32px rgba(4, 107, 38, 0.14), 0 4px 0 #046B26;
+  }
+  .yp-roadmap-node {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FED802;
+    color: #023814;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(2, 56, 20, 0.25);
+    z-index: 3;
+  }
+  .yp-roadmap-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #046B26;
+    color: #FED802;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+  .yp-roadmap-finish {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, #023814 0%, #046B26 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 22px 26px;
+    box-shadow: 0 14px 32px rgba(2, 56, 20, 0.24), 0 5px 0 #FED802;
+    margin-top: 12px;
+  }
+  @media (max-width: 767.98px) {
+    .yp-roadmap-track { left: 20px; transform: none; width: 12px; }
+    .yp-roadmap-track::after { inset: 10px 4px; }
+    .yp-roadmap-node { left: 20px; width: 34px; height: 34px; font-size: 0.85rem; }
+    .yp-roadmap-row.is-left, .yp-roadmap-row.is-right { justify-content: flex-end; }
+    .yp-roadmap-card { width: calc(100% - 48px); }
+  }
+</style>
+
+<section class="yp-alur-section py-5" id="alur-penerbitan" style="order: {{ $beritaOrder }};">
+  <div class="container py-3">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <!-- Kolom Kiri: Headline + Ringkasan Langkah + CTA (Acuan Desain Roadmap) -->
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="badge rounded-pill mb-3 px-3 py-2" style="background: rgba(4, 107, 38, 0.12); color: #046B26; font-weight: 700; letter-spacing: 0.4px;">
+          <i class="bi bi-diagram-2-fill me-1"></i> ALUR PENERBITAN BUKU
+        </span>
+        <h2 class="fw-bold mb-3" style="font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; color: #0f172a;">
+          Terbitkan Buku Anda <span style="color: #046B26;">Secara Profesional &amp; Ber-ISBN.</span>
+        </h2>
+        <p class="text-muted mb-4" style="line-height: 1.7;">
+          {{ $alurPenerbitans->count() }} langkah terstruktur perjalanan naskah Anda bersama <strong>Penerbit Yapista Ibnu Sina</strong> (Anggota IKAPI Kepri) hingga resmi terbit dan siap dipasarkan.
+        </p>
+
+        <div class="mb-4">
+          @foreach($alurPenerbitans->take(4) as $step)
+          <div class="yp-alur-list-item">
+            <div class="yp-alur-list-icon">
+              <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
+            </div>
+            <div>
+              <div class="fw-bold small text-uppercase" style="color: #046B26; letter-spacing: 0.4px;">Langkah {{ $step->urutan }} — {{ $step->judul }}</div>
+              <div class="small text-muted">{{ $step->deskripsi }}</div>
+            </div>
+          </div>
+          @endforeach
+        </div>
+
+        <div class="p-3 rounded-4 border bg-white shadow-sm">
+          <div class="small text-muted mb-2 fw-semibold">Siap menerbitkan buku ajar, referensi, monograf, atau book chapter Anda?</div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://wa.me/{{ $waAlurNumber }}?text={{ $waAlurText }}" target="_blank" rel="noopener" class="btn btn-success fw-bold rounded-pill px-4">
+              <i class="bi bi-whatsapp me-1"></i> Ajukan Naskah
+            </a>
+            <a href="{{ route('homepage.template-dokumen') }}" class="btn btn-outline-success fw-semibold rounded-pill px-3">
+              <i class="bi bi-file-earmark-word me-1"></i> Unduh Template
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Visual Winding Roadmap 3D (Warna UIS Hijau & Kuning) -->
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="yp-roadmap-wrap">
+          <div class="yp-roadmap-track"></div>
+
+          @foreach($alurPenerbitans as $idx => $step)
+          <div class="yp-roadmap-row {{ $idx % 2 === 0 ? 'is-left' : 'is-right' }}">
+            <div class="yp-roadmap-node">{{ $step->urutan }}</div>
+            <div class="yp-roadmap-card">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="yp-roadmap-card-icon">
+                  <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
+                </div>
+                <div>
+                  <span class="badge rounded-pill mb-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 700;">TAHAP {{ $step->urutan }}</span>
+                  <h5 class="fw-bold mb-0 text-dark" style="font-size: 0.96rem; line-height: 1.3;">{{ $step->judul }}</h5>
+                </div>
+              </div>
+              <p class="small text-muted mb-0" style="line-height: 1.55;">{{ $step->deskripsi }}</p>
+            </div>
+          </div>
+          @endforeach
+
+          <!-- Finish Milestone Banner -->
+          <div class="yp-roadmap-finish d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width: 50px; height: 50px; background: #FED802; color: #023814; font-size: 1.4rem;">
+                <i class="bi bi-trophy-fill"></i>
+              </div>
+              <div>
+                <span class="badge rounded-pill mb-1" style="background: rgba(254,216,2,0.2); color: #FED802; font-weight: 700;">TERBIT RESMI &amp; BER-ISBN</span>
+                <div class="fw-bold fs-6">Buku Anda Resmi Terbit &amp; Siap Dipasarkan!</div>
+              </div>
+            </div>
+            <a href="{{ route('homepage.katalog') }}" class="btn btn-sm fw-bold rounded-pill px-3 py-2" style="background: #FED802; color: #023814;">
+              Lihat Katalog <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+@endif
+
+<!-- ═══════════════════════════════════════════════
      11. BERITA, PENGUMUMAN & AGENDA (LAYOUT BARU)
 ═══════════════════════════════════════════════ -->
 <section class="section-bg-white py-5" id="berita">
