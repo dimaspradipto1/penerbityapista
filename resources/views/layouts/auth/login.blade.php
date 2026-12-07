@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — Portal Universitas Ibnu Sina (UIS)</title>
-  <meta name="description" content="Portal Login Resmi Universitas Ibnu Sina (UIS) Batam — Sistem Informasi Terpadu Mahasiswa, Dosen, dan Tenaga Kependidikan.">
+  <title>Login — Portal Penerbit Yapista Ibnu Sina</title>
+  <meta name="description" content="Portal Login Resmi Penerbit Yapista Ibnu Sina Batam — Sistem Informasi Terpadu Mahasiswa, Dosen, dan Tenaga Kependidikan.">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ asset('frontend/img/logouis.png') }}">
-  <link rel="apple-touch-icon" href="{{ asset('frontend/img/logouis.png') }}">
+  <link rel="icon" type="image/png" href="{{ asset('frontend/img/logoyapista.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('frontend/img/logoyapista.png') }}">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@
       padding: 32px 42px;
     }
 
-    /* Foto Asli Gedung Kampus UIS - Natural Tanpa Hijau */
+    /* Foto Asli Gedung Kampus Penerbit Yapista Ibnu Sina - Natural Tanpa Hijau */
     .showcase-bg {
       position: absolute;
       inset: 0;
@@ -123,7 +123,7 @@
       justify-content: space-between;
     }
 
-    /* Header Brand (Warna Resmi Hijau UIS & Kuning Emas) */
+    /* Header Brand (Warna Resmi Hijau Penerbit Yapista Ibnu Sina & Kuning Emas) */
     .showcase-brand {
       display: inline-flex;
       align-items: center;
@@ -164,7 +164,7 @@
       letter-spacing: 0.2px;
     }
 
-    /* ── RIGHT AUTH PANEL (WARNA RESMI UIS: HIJAU LEMBUT & ELEGAN) ── */
+    /* ── RIGHT AUTH PANEL (WARNA RESMI PENERBIT YAPISTA IBNU SINA: HIJAU LEMBUT & ELEGAN) ── */
     .auth-panel {
       flex: 0.95;
       background: linear-gradient(155deg, #eaf6ee 0%, #edf6f0 50%, #e2efe6 100%);
@@ -545,10 +545,10 @@
 <div class="auth-container">
 
   <!-- ══════════════════════════════════════════════════════════════════════
-       LEFT SHOWCASE PANEL (FOTO ASLI GEDUNG UIS DENGAN WARNA NATURAL)
+       LEFT SHOWCASE PANEL (FOTO ASLI GEDUNG PENERBIT YAPISTA IBNU SINA DENGAN WARNA NATURAL)
   ══════════════════════════════════════════════════════════════════════ -->
   <aside class="showcase-panel">
-    <!-- Foto Asli Gedung Kampus UIS -->
+    <!-- Foto Asli Gedung Kampus Penerbit Yapista Ibnu Sina -->
     <div class="showcase-bg"></div>
     <div class="showcase-overlay"></div>
 
@@ -556,10 +556,10 @@
       <!-- Top Branding -->
       <a href="{{ route('homepage') }}" class="showcase-brand">
         <div class="showcase-logo-wrap">
-          <img src="{{ asset('frontend/img/logouis.png') }}" alt="Lambang Resmi UIS">
+          <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Lambang Resmi Penerbit Yapista Ibnu Sina">
         </div>
         <div class="showcase-brand-text">
-          <h2>Universitas Ibnu Sina</h2>
+          <h2>Penerbit Yapista Ibnu Sina</h2>
           <span>Portal Akademik & Administrasi Terpadu</span>
         </div>
       </a>
@@ -694,7 +694,7 @@
           </div>
           <div class="alumni-card-text">
             <div class="alumni-card-title">
-              <span>Alumni atau Mitra UIS?</span>
+              <span>Alumni atau Mitra Penerbit Yapista Ibnu Sina?</span>
             </div>
             <div class="alumni-card-sub">
               Kirimkan ulasan & testimoni tanpa perlu login
@@ -708,10 +708,10 @@
       <div class="auth-bottom-info">
         <div class="security-badge">
           <i class="bi bi-shield-check"></i>
-          <span>Koneksi aman SSL 256-bit • Portal Resmi UIS</span>
+          <span>Koneksi aman SSL 256-bit • Portal Resmi Penerbit Yapista Ibnu Sina</span>
         </div>
         <div class="auth-copyright">
-          &copy; {{ date('Y') }} Universitas Ibnu Sina (UIS). Hak cipta dilindungi.
+          &copy; {{ date('Y') }} Penerbit Yapista Ibnu Sina. Hak cipta dilindungi.
         </div>
       </div>
     </div>

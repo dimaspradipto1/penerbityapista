@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Hubungi Kami — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Hubungi Universitas Ibnu Sina (UIS) untuk informasi program studi, layanan akademik, praktikum laboratorium, dan penerimaan mahasiswa baru.')
-@section('meta_keywords', 'kontak uis, alamat universitas ibnu sina, nomor wa uis, lokasi kampus uis')
+@section('title', 'Hubungi Kami — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Hubungi Penerbit Yapista Ibnu Sina untuk informasi program studi, layanan akademik, praktikum laboratorium, dan penerimaan mahasiswa baru.')
+@section('meta_keywords', 'kontak penerbit yapista ibnu sina, alamat penerbit yapista ibnu sina, nomor wa penerbit yapista ibnu sina, lokasi kampus penerbit yapista ibnu sina')
 
 @section('content')
 @php
@@ -35,7 +35,7 @@
           <div class="contact-card-icon"><i class="bi bi-geo-alt-fill"></i></div>
           <h4 class="contact-card-title">Alamat Kampus</h4>
           <p class="contact-card-text">
-            {{ $contact->alamat ?? 'Gedung Universitas Ibnu Sina (UIS), Kampus Terpadu' }}
+            {{ $contact->alamat ?? 'Gedung Penerbit Yapista Ibnu Sina, Kampus Terpadu' }}
           </p>
         </div>
       </div>
@@ -86,7 +86,7 @@
         <div class="p-3 bg-light border-bottom fw-bold text-dark d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center">
             <i class="bi bi-pin-map-fill text-danger me-2 fs-5"></i>
-            <span>Lokasi Kampus UIS di Google Maps</span>
+            <span>Lokasi Kampus Penerbit Yapista Ibnu Sina di Google Maps</span>
           </div>
           @if(!empty($contact->latitude) && !empty($contact->longitude))
             <a href="https://www.google.com/maps/search/?api=1&query={{ $contact->latitude }},{{ $contact->longitude }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" style="font-size: 12.5px;">

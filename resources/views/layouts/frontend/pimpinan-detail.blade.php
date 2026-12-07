@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', $pimpinan->nama . ' — ' . $pimpinan->jabatan . ' | Universitas Ibnu Sina (UIS)')
+@section('title', $pimpinan->nama . ' — ' . $pimpinan->jabatan . ' | Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($pimpinan->biografi ?: ($pimpinan->nama . ' - ' . $pimpinan->jabatan)), 160))
-@section('meta_keywords', strtolower($pimpinan->nama) . ', ' . strtolower($pimpinan->jabatan) . ', pimpinan uis, universitas ibnu sina')
+@section('meta_keywords', strtolower($pimpinan->nama) . ', ' . strtolower($pimpinan->jabatan) . ', pimpinan penerbit yapista ibnu sina, penerbit yapista ibnu sina')
 
 @push('styles')
 <style>
@@ -122,7 +122,7 @@
       : [];
 @endphp
 
-<!-- Hero Banner & Breadcrumb Standar UIS -->
+<!-- Hero Banner & Breadcrumb Standar Penerbit Yapista Ibnu Sina -->
 <div class="page-hero-banner">
   <div class="container">
     <div class="breadcrumb-custom">
@@ -188,7 +188,7 @@
         @endforeach
       @else
         <p class="text-center text-muted py-4">
-          {{ $pimpinan->nama }} menjabat sebagai {{ $pimpinan->jabatan }} di Universitas Ibnu Sina (UIS) Batam.
+          {{ $pimpinan->nama }} menjabat sebagai {{ $pimpinan->jabatan }} di Penerbit Yapista Ibnu Sina Batam.
         </p>
       @endif
     </div>
@@ -198,7 +198,7 @@
       <div class="mx-auto mt-5 pt-4 border-top" style="max-width: 960px;" data-aos="fade-up">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <h5 class="fw-bold mb-0" style="color: #0b2e19;">
-            <i class="bi bi-people-fill text-success me-2"></i>Profil Pimpinan Universitas Ibnu Sina Lainnya
+            <i class="bi bi-people-fill text-success me-2"></i>Profil Pimpinan Penerbit Yapista Ibnu Sina Lainnya
           </h5>
           <a href="{{ route('homepage.struktur-organisasi') }}" class="small fw-bold text-success text-decoration-none">
             Lihat Semua <i class="bi bi-arrow-right"></i>

@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Tanya Jawab (FAQ) — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Temukan jawaban cepat atas pertanyaan seputar fakultas, program studi, PMB, fasilitas kampus, dan akreditasi UIS Batam.')
-@section('meta_keywords', 'faq uis, tanya jawab universitas ibnu sina, pmb uis batam, pendaftaran mahasiswa baru, akreditasi uis batam')
+@section('title', 'Tanya Jawab (FAQ) — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Temukan jawaban cepat atas pertanyaan seputar fakultas, program studi, PMB, fasilitas kampus, dan akreditasi Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'faq penerbit yapista ibnu sina, tanya jawab penerbit yapista ibnu sina, pmb penerbit yapista ibnu sina batam, pendaftaran mahasiswa baru, akreditasi penerbit yapista ibnu sina batam')
 
 @section('content')
 @php

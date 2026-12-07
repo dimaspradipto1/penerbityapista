@@ -3,7 +3,7 @@
 @push('styles')
 <style>
     /* ═══════════════════════════════════════════════════════════════
-       CUSTOM TAB & ACTIVE STYLING UIS GREEN THEME (ANTI WARNA BIRU)
+       CUSTOM TAB & ACTIVE STYLING PENERBIT YAPISTA IBNU SINA GREEN THEME (ANTI WARNA BIRU)
     ═══════════════════════════════════════════════════════════════ */
     #beasiswaTabs .nav-link {
         color: #475569;
@@ -33,7 +33,7 @@
         box-shadow: 0 4px 12px rgba(4, 107, 38, 0.25) !important;
     }
     #beasiswaTabs .nav-link.active i {
-        color: #FED802 !important; /* Aksen emas khas UIS saat aktif */
+        color: #FED802 !important; /* Aksen emas khas Penerbit Yapista Ibnu Sina saat aktif */
     }
     #beasiswaTabs .nav-link:not(.active) i {
         color: #046B26 !important;
@@ -168,7 +168,7 @@
                             <label for="hero_judul" class="form-label fw-semibold">Judul Utama Hero <span class="text-danger">*</span></label>
                             <textarea id="hero_judul" name="hero_judul" rows="2"
                                       class="form-control @error('hero_judul') is-invalid @enderror" required
-                                      placeholder="Contoh: Raih Impian & Masa Depan Bersama Program Beasiswa Universitas Ibnu Sina">{{ old('hero_judul', $beasiswa->hero_judul) }}</textarea>
+                                      placeholder="Contoh: Raih Impian & Masa Depan Bersama Program Beasiswa Penerbit Yapista Ibnu Sina">{{ old('hero_judul', $beasiswa->hero_judul) }}</textarea>
                             @error('hero_judul')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -516,7 +516,7 @@
                                                 <label class="form-label fw-semibold">Periode Seleksi / Jadwal Pendaftaran</label>
                                                 <input type="text" name="jalur_list[{{ $jIdx }}][periode]" class="form-control"
                                                        value="{{ $jalur['periode'] ?? '' }}"
-                                                       placeholder="Contoh: Mengikuti jadwal resmi PMB UIS Gelombang 1 & 2">
+                                                       placeholder="Contoh: Mengikuti jadwal resmi PMB Penerbit Yapista Ibnu Sina Gelombang 1 & 2">
                                             </div>
 
                                             <div class="col-md-2 d-flex align-items-end">
@@ -779,7 +779,7 @@
                             </div>
                             <div class="col-md-10">
                                 <label class="form-label fw-semibold">Periode Seleksi</label>
-                                <input type="text" name="jalur_list[${idx}][periode]" class="form-control" placeholder="Contoh: Mengikuti jadwal PMB UIS">
+                                <input type="text" name="jalur_list[${idx}][periode]" class="form-control" placeholder="Contoh: Mengikuti jadwal PMB Penerbit Yapista Ibnu Sina">
                             </div>
                             <div class="col-md-2 d-flex align-items-end">
                                 <button type="button" class="btn btn-danger w-100" onclick="hapusJalurCard('adminJalurCard_${idx}')">

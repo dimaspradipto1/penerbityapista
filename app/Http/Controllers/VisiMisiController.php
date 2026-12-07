@@ -37,7 +37,7 @@ class VisiMisiController extends Controller
             $dirty = true;
         }
         if (empty($about->visimisi_tatanilai_judul)) {
-            $about->visimisi_tatanilai_judul = 'TATA NILAI UIS "CIP"';
+            $about->visimisi_tatanilai_judul = 'TATA NILAI PENERBIT YAPISTA IBNU SINA "CIP"';
             $dirty = true;
         }
         if ($dirty) {

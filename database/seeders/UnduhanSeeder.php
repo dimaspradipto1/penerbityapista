@@ -12,7 +12,7 @@ class UnduhanSeeder extends Seeder
         $data = [
             // Category: Image
             [
-                'judul' => 'Logo PKKMB UIS 2026',
+                'judul' => 'Logo PKKMB PENERBIT YAPISTA IBNU SINA 2026',
                 'kategori' => 'image',
                 'file_url' => '#',
                 'file_size' => '2.4 MB',
@@ -20,7 +20,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Logo Universitas Ibnu Sina (UIS)',
+                'judul' => 'Logo Penerbit Yapista Ibnu Sina',
                 'kategori' => 'image',
                 'file_url' => '#',
                 'file_size' => '1.8 MB',
@@ -52,7 +52,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Logo Milad UIS',
+                'judul' => 'Logo Milad Penerbit Yapista Ibnu Sina',
                 'kategori' => 'image',
                 'file_url' => '#',
                 'file_size' => '4.2 MB',
@@ -108,7 +108,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Logo UIS HEBAT',
+                'judul' => 'Logo PENERBIT YAPISTA IBNU SINA HEBAT',
                 'kategori' => 'image',
                 'file_url' => '#',
                 'file_size' => '1.6 MB',
@@ -116,7 +116,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'LAYOUT AUDITORIUM KAMPUS TERPADU UIS',
+                'judul' => 'LAYOUT AUDITORIUM KAMPUS TERPADU PENERBIT YAPISTA IBNU SINA',
                 'kategori' => 'image',
                 'file_url' => '#',
                 'file_size' => '5.6 MB',
@@ -134,7 +134,7 @@ class UnduhanSeeder extends Seeder
 
             // Category: Video
             [
-                'judul' => 'Video Profil Resmi Universitas Ibnu Sina (4K UHD)',
+                'judul' => 'Video Profil Resmi Penerbit Yapista Ibnu Sina (4K UHD)',
                 'kategori' => 'video',
                 'file_url' => '#',
                 'file_size' => '48.5 MB',
@@ -150,7 +150,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Video Animasi Logo 3D UIS (Transparan Alpha)',
+                'judul' => 'Video Animasi Logo 3D Penerbit Yapista Ibnu Sina (Transparan Alpha)',
                 'kategori' => 'video',
                 'file_url' => '#',
                 'file_size' => '18.7 MB',
@@ -160,7 +160,7 @@ class UnduhanSeeder extends Seeder
 
             // Category: Audio
             [
-                'judul' => 'Mars Universitas Ibnu Sina (Studio Master HQ Audio)',
+                'judul' => 'Mars Penerbit Yapista Ibnu Sina (Studio Master HQ Audio)',
                 'kategori' => 'audio',
                 'file_url' => '#',
                 'file_size' => '7.8 MB',
@@ -168,7 +168,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Hymne Universitas Ibnu Sina (Orchestral Master)',
+                'judul' => 'Hymne Penerbit Yapista Ibnu Sina (Orchestral Master)',
                 'kategori' => 'audio',
                 'file_url' => '#',
                 'file_size' => '8.4 MB',
@@ -176,7 +176,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Jingle Resmi Kampus UIS',
+                'judul' => 'Jingle Resmi Kampus Penerbit Yapista Ibnu Sina',
                 'kategori' => 'audio',
                 'file_url' => '#',
                 'file_size' => '4.2 MB',
@@ -186,7 +186,7 @@ class UnduhanSeeder extends Seeder
 
             // Category: Template
             [
-                'judul' => 'Template Presentasi PowerPoint (PPTX) Resmi UIS 2026',
+                'judul' => 'Template Presentasi PowerPoint (PPTX) Resmi Penerbit Yapista Ibnu Sina 2026',
                 'kategori' => 'template',
                 'file_url' => '#',
                 'file_size' => '12.3 MB',
@@ -194,7 +194,7 @@ class UnduhanSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'judul' => 'Template Sertifikat & Piagam Penghargaan Resmi UIS',
+                'judul' => 'Template Sertifikat & Piagam Penghargaan Resmi Penerbit Yapista Ibnu Sina',
                 'kategori' => 'template',
                 'file_url' => '#',
                 'file_size' => '15.6 MB',

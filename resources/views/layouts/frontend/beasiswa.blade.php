@@ -1,13 +1,13 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Program Beasiswa — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Informasi resmi program beasiswa Universitas Ibnu Sina (UIS) Batam: Beasiswa KIP-Kuliah, Prestasi Akademik, Tahfidz Al-Qur\'an, Mitra Industri, dan Afirmasi Daerah.')
-@section('meta_keywords', 'beasiswa uis, beasiswa universitas ibnu sina, kip kuliah uis, beasiswa batam, beasiswa tahfidz batam, beasiswa prestasi')
+@section('title', 'Program Beasiswa — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Informasi resmi program beasiswa Penerbit Yapista Ibnu Sina Batam: Beasiswa KIP-Kuliah, Prestasi Akademik, Tahfidz Al-Qur\'an, Mitra Industri, dan Afirmasi Daerah.')
+@section('meta_keywords', 'beasiswa penerbit yapista ibnu sina, beasiswa penerbit yapista ibnu sina, kip kuliah penerbit yapista ibnu sina, beasiswa batam, beasiswa tahfidz batam, beasiswa prestasi')
 
 @push('styles')
 <style>
   /* ═══════════════════════════════════════════════════════════════
-     PROGRAM BEASISWA STYLES — UIS GREEN & GOLD MODERN THEME
+     PROGRAM BEASISWA STYLES — PENERBIT YAPISTA IBNU SINA GREEN & GOLD MODERN THEME
      Dioptimalkan khusus layar laptop 14" & desktop:
      Tinggi / Spacing / Margin Rapat, Ringkas, dan Proporsional
   ═══════════════════════════════════════════════════════════════ */
@@ -416,7 +416,7 @@
 
 @section('content')
 <!-- ═══════════════════════════════════════════════
-     HEADER HERO BANNER & BREADCRUMB (SESUAI ACUAN TENTANG UIS)
+     HEADER HERO BANNER & BREADCRUMB (SESUAI ACUAN TENTANG PENERBIT YAPISTA IBNU SINA)
 ═══════════════════════════════════════════════ -->
 @include('layouts.frontend.components.breadcrumb-hero', [
     'pageKey' => 'beasiswa',
@@ -446,11 +446,11 @@
           @endif
 
           <h2 class="fw-bold text-dark mb-1" style="font-size: clamp(1.2rem, 1.6vw, 1.55rem); letter-spacing: -0.02em;">
-            {{ $beasiswaSetting->hero_judul ?? 'Raih Impian & Masa Depan Bersama Program Beasiswa Universitas Ibnu Sina' }}
+            {{ $beasiswaSetting->hero_judul ?? 'Raih Impian & Masa Depan Bersama Program Beasiswa Penerbit Yapista Ibnu Sina' }}
           </h2>
 
           <p class="text-secondary mb-0" style="font-size: 13.5px; line-height: 1.65;">
-            {{ $beasiswaSetting->hero_deskripsi ?? "Universitas Ibnu Sina (UIS) Batam berkomitmen memberikan akses pendidikan tinggi bermutu melalui berbagai skema beasiswa penuh (100% Bebas SPP) maupun beasiswa potongan biaya pendidikan bagi calon mahasiswa berprestasi, tahfidz Al-Qur'an, dan mitra industri." }}
+            {{ $beasiswaSetting->hero_deskripsi ?? "Penerbit Yapista Ibnu Sina Batam berkomitmen memberikan akses pendidikan tinggi bermutu melalui berbagai skema beasiswa penuh (100% Bebas SPP) maupun beasiswa potongan biaya pendidikan bagi calon mahasiswa berprestasi, tahfidz Al-Qur'an, dan mitra industri." }}
           </p>
         </div>
 
@@ -503,7 +503,7 @@
     <div class="beasiswa-overview-card">
       <div class="row g-3 g-lg-4 align-items-center">
         <div class="col-lg-6">
-          <span class="beasiswa-section-tag"><i class="bi bi-info-circle-fill"></i> Tentang Program Beasiswa UIS</span>
+          <span class="beasiswa-section-tag"><i class="bi bi-info-circle-fill"></i> Tentang Program Beasiswa Penerbit Yapista Ibnu Sina</span>
           <h2 class="beasiswa-section-heading">{{ $beasiswaSetting->tentang_judul ?? 'Membuka Akses Pendidikan Tinggi Unggul Tanpa Kendala Biaya' }}</h2>
 
           @if(!empty($beasiswaSetting->tentang_deskripsi))
@@ -518,10 +518,10 @@
             @endforeach
           @else
             <p class="beasiswa-desc-lead mb-2">
-              Sebagai institusi pendidikan tinggi terkemuka di Kota Batam yang berlandaskan nilai-nilai <strong>Iman, Ilmu, dan Amal</strong>, Universitas Ibnu Sina meyakini bahwa keterbatasan finansial tidak boleh menjadi penghalang bagi putra-putri bangsa untuk meraih gelar Sarjana (S1) maupun Magister (S2).
+              Sebagai institusi pendidikan tinggi terkemuka di Kota Batam yang berlandaskan nilai-nilai <strong>Iman, Ilmu, dan Amal</strong>, Penerbit Yapista Ibnu Sina meyakini bahwa keterbatasan finansial tidak boleh menjadi penghalang bagi putra-putri bangsa untuk meraih gelar Sarjana (S1) maupun Magister (S2).
             </p>
             <p class="beasiswa-desc-lead mb-2">
-              Program Beasiswa UIS dirancang secara komprehensif bersama Kementerian Pendidikan, Pemerintah Daerah, Yayasan Pendidikan Ibnu Sina Batam (YAPISNA), serta asosiasi industri multinasional.
+              Program Beasiswa Penerbit Yapista Ibnu Sina dirancang secara komprehensif bersama Kementerian Pendidikan, Pemerintah Daerah, Yayasan Pendidikan Ibnu Sina Batam (YAPISNA), serta asosiasi industri multinasional.
             </p>
           @endif
 
@@ -546,11 +546,11 @@
                   : asset('storage/hero-humas/OwjSPkWxjRYVTkK9HyY1BvnXg8pFas3SNLMnFYTI.jpg');
             @endphp
             <img src="{{ $showcaseImg }}"
-                 onerror="this.onerror=null; this.src='{{ asset('assets/img/logouis.png') }}';"
-                 alt="Gedung Kampus Universitas Ibnu Sina Batam">
+                 onerror="this.onerror=null; this.src='{{ asset('assets/img/logoyapista.png') }}';"
+                 alt="Gedung Kampus Penerbit Yapista Ibnu Sina Batam">
             <div class="beasiswa-img-overlay">
               <div class="beasiswa-img-caption">
-                <h5>Kampus Terpadu Universitas Ibnu Sina</h5>
+                <h5>Kampus Terpadu Penerbit Yapista Ibnu Sina</h5>
                 <p>Mencetak generasi profesional muda berdaya saing global dengan fasilitas laboratorium modern & kurikulum industri.</p>
               </div>
             </div>
@@ -569,7 +569,7 @@
       <span class="beasiswa-section-tag"><i class="bi bi-grid-fill"></i> Pilihan Kategori Beasiswa</span>
       <h2 class="beasiswa-section-heading">Jelajahi Jalur Beasiswa yang Tersedia</h2>
       <p class="text-muted mx-auto mb-0" style="max-width: 650px; font-size: 13px;">
-        Gunakan dropdown di bawah ini untuk memilih dan melihat rincian persyaratan, manfaat, serta cakupan setiap jalur beasiswa di Universitas Ibnu Sina.
+        Gunakan dropdown di bawah ini untuk memilih dan melihat rincian persyaratan, manfaat, serta cakupan setiap jalur beasiswa di Penerbit Yapista Ibnu Sina.
       </p>
     </div>
 
@@ -658,7 +658,7 @@
 
               <div class="mt-2 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span class="text-muted small" style="font-size: 11.5px;">
-                  <i class="bi bi-clock-history me-1"></i> {{ $j['periode'] ?? 'Mengikuti jadwal resmi PMB UIS' }}
+                  <i class="bi bi-clock-history me-1"></i> {{ $j['periode'] ?? 'Mengikuti jadwal resmi PMB Penerbit Yapista Ibnu Sina' }}
                 </span>
                 <a href="{{ $pmbLink }}" target="_blank" class="btn btn-success btn-sm px-3 rounded-pill fw-semibold" style="font-size: 12px;">
                   <i class="bi bi-arrow-right-circle me-1"></i> Daftar {{ $j['judul'] ?? 'Jalur Ini' }}
@@ -679,7 +679,7 @@
   <section class="container beasiswa-section mb-3">
     <div class="text-center mb-2">
       <span class="beasiswa-section-tag"><i class="bi bi-signpost-split-fill"></i> Langkah Mudah</span>
-      <h2 class="beasiswa-section-heading">Alur Pendaftaran Beasiswa UIS</h2>
+      <h2 class="beasiswa-section-heading">Alur Pendaftaran Beasiswa Penerbit Yapista Ibnu Sina</h2>
       <p class="text-muted mx-auto mb-0" style="max-width: 600px; font-size: 13px;">
         Empat tahapan terstruktur mulai dari pendaftaran online hingga penetapan kelulusan beasiswa.
       </p>
@@ -708,7 +708,7 @@
     <div class="beasiswa-overview-card p-3">
       <div class="text-center mb-2">
         <span class="beasiswa-section-tag"><i class="bi bi-question-circle-fill"></i> Pertanyaan Umum</span>
-        <h3 class="fw-bold text-dark mb-1" style="font-size: clamp(1.2rem, 1.5vw, 1.45rem);">FAQ Seputar Program Beasiswa UIS</h3>
+        <h3 class="fw-bold text-dark mb-1" style="font-size: clamp(1.2rem, 1.5vw, 1.45rem);">FAQ Seputar Program Beasiswa Penerbit Yapista Ibnu Sina</h3>
         <p class="text-muted small mb-0">Jawaban resmi atas pertanyaan yang paling sering diajukan seputar beasiswa.</p>
       </div>
 

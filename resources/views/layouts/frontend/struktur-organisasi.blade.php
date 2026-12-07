@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Profil dan Struktur Pimpinan — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Profil Pimpinan, Rektorat, Dekan Fakultas, serta Struktur Pimpinan dan Manajemen Universitas Ibnu Sina (UIS) Batam.')
-@section('meta_keywords', 'profil pimpinan uis, struktur organisasi uis, rektor uis, yapista, pimpinan dan manajemen uis')
+@section('title', 'Profil dan Struktur Pimpinan — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Profil Pimpinan, Rektorat, Dekan Fakultas, serta Struktur Pimpinan dan Manajemen Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'profil pimpinan penerbit yapista ibnu sina, struktur organisasi penerbit yapista ibnu sina, rektor penerbit yapista ibnu sina, yapista, pimpinan dan manajemen penerbit yapista ibnu sina')
 
 @push('styles')
 <style>
@@ -195,7 +195,7 @@
 @endpush
 
 @section('content')
-<!-- Hero Banner & Breadcrumb Standar UIS -->
+<!-- Hero Banner & Breadcrumb Standar Penerbit Yapista Ibnu Sina -->
 @include('layouts.frontend.components.breadcrumb-hero', [
     'pageKey' => 'organisasi',
     'heroClass' => 'page-hero-banner'
@@ -324,7 +324,7 @@
       <div class="manajemen-block mt-5 pt-3 text-center" data-aos="fade-up">
         <h4 class="fw-bold mb-3" style="color: #0b2e19;">Bagan Struktur Organisasi</h4>
         <div class="p-3 bg-light rounded-4 border d-inline-block">
-          <img src="{{ asset($struktur->url_struktur) }}" alt="Bagan Struktur Organisasi UIS" class="img-fluid rounded-3" style="max-width: 900px; width: 100%;">
+          <img src="{{ asset($struktur->url_struktur) }}" alt="Bagan Struktur Organisasi Penerbit Yapista Ibnu Sina" class="img-fluid rounded-3" style="max-width: 900px; width: 100%;">
         </div>
       </div>
     @endif

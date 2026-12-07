@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Prestasi Mahasiswa — Universitas Ibnu Sina')
-@section('meta_description', 'Daftar capaian prestasi, kejuaraan, dan penghargaan mahasiswa Universitas Ibnu Sina (UIS) UIS di tingkat regional, nasional, dan internasional.')
+@section('title', 'Prestasi Mahasiswa — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Daftar capaian prestasi, kejuaraan, dan penghargaan mahasiswa Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina di tingkat regional, nasional, dan internasional.')
 
 @section('content')
 <!-- Header Banner -->
@@ -111,7 +111,7 @@
       <div class="p-5 text-center bg-white rounded-4 shadow-sm">
         <i class="bi bi-trophy fs-1 text-muted mb-3 d-block"></i>
         <h4 class="fw-bold text-dark">Belum Ada Data Prestasi</h4>
-        <p class="text-muted small">Data prestasi mahasiswa Universitas Ibnu Sina akan segera diperbarui di sini.</p>
+        <p class="text-muted small">Data prestasi mahasiswa Penerbit Yapista Ibnu Sina akan segera diperbarui di sini.</p>
         <a href="{{ route('homepage.prestasi') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-4 mt-2">
           Lihat Semua Prestasi
         </a>

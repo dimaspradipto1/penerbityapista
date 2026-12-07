@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Edit Data Statistik Universitas Ibnu Sina</h1>
+    <h1>Edit Data Statistik Penerbit Yapista Ibnu Sina</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white py-3" style="border-top: 3px solid #046B26;">
                 <h5 class="mb-0 fw-bold text-dark">
-                    <i class="bi bi-pencil-square me-2 text-success"></i>Form Edit Statistik & Background Banner UIS
+                    <i class="bi bi-pencil-square me-2 text-success"></i>Form Edit Statistik & Background Banner Penerbit Yapista Ibnu Sina
                 </h5>
             </div>
             <div class="card-body p-4">
@@ -47,8 +47,8 @@
                                name="title"
                                class="form-control @error('title') is-invalid @enderror"
                                value="{{ old('title', $facultyStat->title) }}"
-                               placeholder="Contoh: Universitas Ibnu Sina">
-                        <div class="form-text">Teks judul putih di tengah banner statistik (Contoh di screenshot: <strong>Universitas Ibnu Sina</strong>).</div>
+                               placeholder="Contoh: Penerbit Yapista Ibnu Sina">
+                        <div class="form-text">Teks judul putih di tengah banner statistik (Contoh di screenshot: <strong>Penerbit Yapista Ibnu Sina</strong>).</div>
                         @error('title')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -57,9 +57,9 @@
                     {{-- 2. Background Image Banner --}}
                     <div class="card border border-success-subtle bg-light p-3 mb-4 rounded-3">
                         <label for="background_image" class="form-label fw-bold text-dark mb-1">
-                            <i class="bi bi-image text-success me-1"></i> Background Banner Gedung / Kampus UIS
+                            <i class="bi bi-image text-success me-1"></i> Background Banner Gedung / Kampus Penerbit Yapista Ibnu Sina
                         </label>
-                        <p class="text-muted small mb-3">Foto latar belakang gedung kampus UIS yang menjadi background utama statistik (Foto panoramic drone kampus UIS).</p>
+                        <p class="text-muted small mb-3">Foto latar belakang gedung kampus Penerbit Yapista Ibnu Sina yang menjadi background utama statistik (Foto panoramic drone kampus Penerbit Yapista Ibnu Sina).</p>
 
                         @if ($facultyStat->background_image)
                             <div class="mb-3">
@@ -80,7 +80,7 @@
                             <div class="mb-3">
                                 <p class="small text-muted mb-1">Background default aktif:</p>
                                 <img src="{{ asset('frontend/img/gedung-uis.jpg') }}"
-                                     alt="Default Gedung UIS"
+                                     alt="Default Gedung Penerbit Yapista Ibnu Sina"
                                      style="max-width:320px;height:120px;object-fit:cover;border-radius:8px;">
                             </div>
                         @endif

@@ -1,6 +1,6 @@
 @extends('layouts.frontend.template')
 
-@section('title', $sarana->nama . ' — Fasilitas & Laboratorium Universitas Ibnu Sina')
+@section('title', $sarana->nama . ' — Fasilitas & Laboratorium Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($sarana->deskripsi ?: $sarana->konten_detail ?: $sarana->nama), 160))
 
 @section('content')
@@ -202,7 +202,7 @@
                 <i class="bi {{ $sarana->icon ?: 'bi-building' }}"></i>
               </div>
               <h4 class="fw-bold mb-1 text-white">{{ $sarana->nama }}</h4>
-              <span class="small text-white-50">{{ $sarana->lokasi ?: 'Kampus Universitas Ibnu Sina Batam' }}</span>
+              <span class="small text-white-50">{{ $sarana->lokasi ?: 'Kampus Penerbit Yapista Ibnu Sina Batam' }}</span>
             </div>
           </div>
         @endif
@@ -224,7 +224,7 @@
             </p>
           @else
             <p class="text-muted">
-              Fasilitas penunjang kegiatan akademik, praktikum, dan riset sivitas akademika Universitas Ibnu Sina Batam.
+              Fasilitas penunjang kegiatan akademik, praktikum, dan riset sivitas akademika Penerbit Yapista Ibnu Sina Batam.
             </p>
           @endif
         </div>

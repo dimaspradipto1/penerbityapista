@@ -17,8 +17,8 @@ class AboutSeeder extends Seeder
         About::create([
             // Profil Universitas
             'judul_profil' => 'Pusat Keunggulan Pendidikan Tinggi & Kewirausahaan Berbasis Imtaq',
-            'deskripsi_profil_1' => 'Universitas Ibnu Sina (UIS) Batam berdedikasi menyelenggarakan pendidikan tinggi berkualitas dengan kurikulum adaptif berbasis Outcome-Based Education (OBE), riset inovatif, dan pengabdian kepada masyarakat yang berakar kuat pada nilai-nilai keislaman dan daya saing global.',
-            'deskripsi_profil_2' => 'Universitas Ibnu Sina (UIS) didukung oleh dosen dan tenaga pendidik berkualifikasi Magister dan Doktor, sarana laboratorium terpadu berstandar modern, serta jejaring kemitraan strategis dengan dunia usaha, industri, dan instansi pemerintahan.',
+            'deskripsi_profil_1' => 'Penerbit Yapista Ibnu Sina Batam berdedikasi menyelenggarakan pendidikan tinggi berkualitas dengan kurikulum adaptif berbasis Outcome-Based Education (OBE), riset inovatif, dan pengabdian kepada masyarakat yang berakar kuat pada nilai-nilai keislaman dan daya saing global.',
+            'deskripsi_profil_2' => 'Penerbit Yapista Ibnu Sina didukung oleh dosen dan tenaga pendidik berkualifikasi Magister dan Doktor, sarana laboratorium terpadu berstandar modern, serta jejaring kemitraan strategis dengan dunia usaha, industri, dan instansi pemerintahan.',
 
             // Visi
             'visi_judul' => 'Visi Kami',
@@ -32,7 +32,7 @@ class AboutSeeder extends Seeder
 
             // Nilai Budaya Civitas
             'judul_nilai' => 'Nilai Budaya Civitas',
-            'deskripsi_nilai' => 'Prinsip dasar yang melandasi seluruh proses pendidikan, riset ilmiah, dan pengabdian kepada masyarakat di lingkungan Universitas Ibnu Sina (UIS) dengan menjunjung tinggi integritas dan imtaq.',
+            'deskripsi_nilai' => 'Prinsip dasar yang melandasi seluruh proses pendidikan, riset ilmiah, dan pengabdian kepada masyarakat di lingkungan Penerbit Yapista Ibnu Sina dengan menjunjung tinggi integritas dan imtaq.',
 
             // Nilai 1 — Integritas
             'nilai_1_judul' => 'Integritas',

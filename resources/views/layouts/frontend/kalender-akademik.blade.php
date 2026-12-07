@@ -1,6 +1,6 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($item->judul ?? 'Kalender Akademik') . ' — Universitas Ibnu Sina')
+@section('title', ($item->judul ?? 'Kalender Akademik') . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($item->subjudul ?? $item->deskripsi), 160))
 
 @section('content')
@@ -49,7 +49,7 @@
             </a>
           @else
             <button type="button" class="btn w-100 py-2.5 rounded-3 fw-bold text-white shadow-sm d-flex align-items-center justify-content-center gap-2" style="background-color: #046B26; font-size: 14px;" onclick="alert('Salinan SK Kalender Akademik resmi dalam proses arsip digital.')">
-              <i class="bi bi-calendar2-check-fill fs-5"></i> Kalender Resmi UIS
+              <i class="bi bi-calendar2-check-fill fs-5"></i> Kalender Resmi Penerbit Yapista Ibnu Sina
             </button>
           @endif
         </div>
@@ -769,7 +769,7 @@ function renderDayView(year, month, day) {
           <span class="badge bg-light text-muted border rounded-pill px-2 py-0.5 small">Semester ${ev.semester || 'Ganjil'}</span>
         </div>
         <h6 class="fw-bold text-dark mb-1" style="font-size: 16px;">${ev.kegiatan}</h6>
-        <div class="text-muted small">${ev.keterangan || 'Jadwal resmi perkuliahan Universitas Ibnu Sina'}</div>
+        <div class="text-muted small">${ev.keterangan || 'Jadwal resmi perkuliahan Penerbit Yapista Ibnu Sina'}</div>
       </div>
       <div>
         <span class="badge bg-light text-dark border rounded-3 px-3 py-2 small fw-semibold">
@@ -1042,7 +1042,7 @@ function openEventModal(ev) {
   if (dateEl) dateEl.innerText = dateText;
 
   const descEl = document.getElementById('modalEventDesc');
-  if (descEl) descEl.innerText = ev.keterangan || 'Agenda kegiatan resmi kalender akademik Universitas Ibnu Sina.';
+  if (descEl) descEl.innerText = ev.keterangan || 'Agenda kegiatan resmi kalender akademik Penerbit Yapista Ibnu Sina.';
 
   const modal = getDetailModalInstance();
   if (modal) {

@@ -94,8 +94,8 @@
                             <input type="text"
                                    name="lokasi"
                                    class="form-control"
-                                   value="{{ old('lokasi', 'Bagian Akademik & Portal SIAKAD UIS') }}"
-                                   placeholder="Contoh: Auditorium Kampus UIS / Portal SIAKAD">
+                                   value="{{ old('lokasi', 'Bagian Akademik & Portal SIAKAD Penerbit Yapista Ibnu Sina') }}"
+                                   placeholder="Contoh: Auditorium Kampus Penerbit Yapista Ibnu Sina / Portal SIAKAD">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Tautan Eksternal / Link Pendaftaran (Opsional)</label>

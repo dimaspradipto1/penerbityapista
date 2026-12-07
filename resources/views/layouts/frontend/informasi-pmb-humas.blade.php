@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($pmb->judul ?? 'Informasi PMB') . ' — Universitas Ibnu Sina (UIS)')
-@section('meta_description', $pmb->deskripsi_singkat ?? 'Informasi resmi Penerimaan Mahasiswa Baru Universitas Ibnu Sina: jadwal gelombang, syarat pendaftaran, program beasiswa, brosur, dan panduan lengkap.')
-@section('meta_keywords', 'pmb uis, pendaftaran universitas ibnu sina, kuliah di batam, beasiswa uis, gelombang pmb, brosur pmb uis')
+@section('title', ($pmb->judul ?? 'Informasi PMB') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', $pmb->deskripsi_singkat ?? 'Informasi resmi Penerimaan Mahasiswa Baru Penerbit Yapista Ibnu Sina: jadwal gelombang, syarat pendaftaran, program beasiswa, brosur, dan panduan lengkap.')
+@section('meta_keywords', 'pmb penerbit yapista ibnu sina, pendaftaran penerbit yapista ibnu sina, kuliah di batam, beasiswa penerbit yapista ibnu sina, gelombang pmb, brosur pmb penerbit yapista ibnu sina')
 
 @push('styles')
 <style>
@@ -331,7 +331,7 @@
           {{ $pmb->judul ?: 'Informasi Khusus Penerimaan Mahasiswa Baru' }}
         </h1>
         <p class="pmb-hero-subtitle mb-0">
-          {{ $pmb->subjudul ?: 'Tahun Akademik 2026/2027 — Universitas Ibnu Sina (UIS) Batam' }}
+          {{ $pmb->subjudul ?: 'Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina Batam' }}
         </p>
       </div>
     </div>
@@ -511,7 +511,7 @@
                 </div>
                 <div class="syarat-list-item">
                   <div class="syarat-check-icon"><i class="bi bi-check2"></i></div>
-                  <div>Mengisi formulir pendaftaran daring secara lengkap di portal resmi PMB UIS (pmb.uis.ac.id).</div>
+                  <div>Mengisi formulir pendaftaran daring secara lengkap di portal resmi PMB Penerbit Yapista Ibnu Sina (pmb.uis.ac.id).</div>
                 </div>
               </div>
             @endif
@@ -586,7 +586,7 @@
         <span class="badge px-3 py-1.5 rounded-pill mb-2 fw-bold text-dark" style="background: #FED802;">
           PENDAFTARAN DIBUKA
         </span>
-        <h3 class="fw-bold mb-2 text-white">Siap Menjadi Bagian dari Universitas Ibnu Sina?</h3>
+        <h3 class="fw-bold mb-2 text-white">Siap Menjadi Bagian dari Penerbit Yapista Ibnu Sina?</h3>
         <p class="text-white-50 mx-auto small mb-4" style="max-width: 650px; line-height: 1.7;">
           Wujudkan masa depan karir gemilang bersama universitas terkemuka di Kota Batam. Raih pengalaman akademik berkualitas dengan biaya terjangkau dan fasilitas modern.
         </p>

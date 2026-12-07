@@ -153,7 +153,7 @@ class FrontendController extends Controller
 
         if (! $facultyStat) {
             $facultyStat = (object) [
-                'title' => 'UIS Dalam Angka',
+                'title' => 'Penerbit Yapista Ibnu Sina Dalam Angka',
                 'jumlah_prodi' => 0,
                 'total_mahasiswa' => 0,
                 'total_dosen' => 0,
@@ -278,7 +278,7 @@ class FrontendController extends Controller
         $totalSks = $courses->sum('sks');
         $totalMatakuliah = $courses->count();
 
-        $pageTitle = 'Kurikulum '.($currentProdi?->judul ?? 'Program Studi UIS');
+        $pageTitle = 'Kurikulum '.($currentProdi?->judul ?? 'Program Studi Penerbit Yapista Ibnu Sina');
 
         return view('layouts.frontend.kurikulum', compact('prodis', 'currentProdi', 'coursesBySemester', 'totalSks', 'totalMatakuliah', 'pageTitle'));
     }
@@ -343,7 +343,7 @@ class FrontendController extends Controller
         $item = Akademik::firstOrCreate(['tipe' => 'pedoman'], [
             'judul' => 'Pedoman & Panduan Akademik Mahasiswa',
             'subjudul' => 'Buku panduan tata tertib, prosedur skripsi, magang/PKL, dan etika akademik.',
-            'deskripsi' => '<p>Buku Pedoman Akademik merupakan acuan utama bagi seluruh civitas akademika Universitas Ibnu Sina (UIS) dalam menjalankan aktivitas belajar-mengajar, tata tertib perkuliahan, evaluasi hasil belajar, dan layanan kemahasiswaan.</p>',
+            'deskripsi' => '<p>Buku Pedoman Akademik merupakan acuan utama bagi seluruh civitas akademika Penerbit Yapista Ibnu Sina dalam menjalankan aktivitas belajar-mengajar, tata tertib perkuliahan, evaluasi hasil belajar, dan layanan kemahasiswaan.</p>',
             'link_url' => '',
             'is_active' => true,
         ]);
@@ -357,7 +357,7 @@ class FrontendController extends Controller
         $item = Akademik::firstOrCreate(['tipe' => 'sistem'], [
             'judul' => 'Portal Sistem Informasi Akademik (SIAKAD & E-Learning)',
             'subjudul' => 'Layanan portal digital terpadu untuk pengisian KRS, presensi, nilai, dan pembelajaran online.',
-            'deskripsi' => '<p>Sistem Informasi Akademik (SIAKAD) Universitas Ibnu Sina memfasilitasi mahasiswa dan dosen dalam proses administrasi perkuliahan secara daring, cepat, dan transparan.</p>',
+            'deskripsi' => '<p>Sistem Informasi Akademik (SIAKAD) Penerbit Yapista Ibnu Sina memfasilitasi mahasiswa dan dosen dalam proses administrasi perkuliahan secara daring, cepat, dan transparan.</p>',
             'link_url' => 'https://siakad.uis.ac.id',
             'is_active' => true,
         ]);
@@ -396,7 +396,7 @@ class FrontendController extends Controller
         $totalDosen = (clone $query)->count();
         $dosens = $query->orderBy('urutan')->orderBy('nama_dosen')->paginate(10)->withQueryString();
 
-        $pageTitle = 'Dosen '.($currentProdi?->judul ?? 'Program Studi Universitas Ibnu Sina');
+        $pageTitle = 'Dosen '.($currentProdi?->judul ?? 'Program Studi Penerbit Yapista Ibnu Sina');
 
         return view('layouts.frontend.dosen', compact('prodis', 'currentProdi', 'dosens', 'totalDosen', 'search', 'pageTitle'));
     }
@@ -736,9 +736,9 @@ class FrontendController extends Controller
         $setting = DesainGrafisSetting::firstOrCreate([], [
             'hero_title' => 'Desain Mudah,',
             'hero_highlight' => 'Siap Digunakan !',
-            'hero_subtitle' => 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Universitas Ibnu Sina.',
+            'hero_subtitle' => 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Penerbit Yapista Ibnu Sina.',
             'order_box_title' => 'Pesan desain disini',
-            'order_box_text' => 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi UIS siap membantu mewujudkannya.',
+            'order_box_text' => 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi Penerbit Yapista Ibnu Sina siap membantu mewujudkannya.',
             'order_box_btn_text' => 'Pesan Sekarang',
             'track_bar_text' => 'Lacak progress pesanan desain kamu disini!',
             'stat_total' => 82,
@@ -767,7 +767,7 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul_seksi' => 'TEMPLAT DOKUMEN',
-                'deskripsi_seksi' => 'Kami menyediakan Templat untuk Desain, Ms. Power Point, Ms. Word dan berbagai format lainnya. Guna menyeragamkan tampilan desain di lingkungan Universitas Ibnu Sina.',
+                'deskripsi_seksi' => 'Kami menyediakan Templat untuk Desain, Ms. Power Point, Ms. Word dan berbagai format lainnya. Guna menyeragamkan tampilan desain di lingkungan Penerbit Yapista Ibnu Sina.',
             ]
         );
         $templates = TemplateDokumen::active()->get();
@@ -784,10 +784,10 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul_hero' => 'Permintaan Rilis',
-                'subjudul_hero' => 'Panduan & Layanan Pengajuan Siaran Pers Resmi Universitas Ibnu Sina',
+                'subjudul_hero' => 'Panduan & Layanan Pengajuan Siaran Pers Resmi Penerbit Yapista Ibnu Sina',
                 'badge_label' => 'LAYANAN PUBLIKASI & SIARAN PERS',
                 'judul_seksi' => 'Ketentuan Permintaan Rilis Berita',
-                'deskripsi_seksi' => 'Layanan ini disediakan oleh Biro Humas Universitas Ibnu Sina (UIS) guna memfasilitasi sivitas akademika dalam mengajukan rilis berita kegiatan atau siaran pers untuk dipublikasikan pada portal berita resmi uis.ac.id dan media massa mitra universitas.',
+                'deskripsi_seksi' => 'Layanan ini disediakan oleh Biro Humas Penerbit Yapista Ibnu Sina guna memfasilitasi sivitas akademika dalam mengajukan rilis berita kegiatan atau siaran pers untuk dipublikasikan pada portal berita resmi uis.ac.id dan media massa mitra universitas.',
                 'link_form' => null,
                 'email_tujuan' => 'info@uis.ac.id',
                 'no_wa' => $contact->no_wa ?? '081234567890',
@@ -816,10 +816,10 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul_hero' => 'Pendampingan Acara',
-                'subjudul_hero' => 'Layanan Konsultasi Protokol & Pendampingan Acara Resmi Universitas Ibnu Sina',
+                'subjudul_hero' => 'Layanan Konsultasi Protokol & Pendampingan Acara Resmi Penerbit Yapista Ibnu Sina',
                 'judul_seksi' => 'Pendampingan Acara',
-                'sapaan' => 'Halo, Civitas Akademika Universitas Ibnu Sina dan Mitra Eksternal!',
-                'paragraf_1' => 'Kami hadir untuk mendukung kesuksesan acara dan kegiatan Anda melalui layanan konsultasi yang profesional, terstruktur, dan sesuai dengan Standar Operasional Prosedur (SOP) Universitas Ibnu Sina.',
+                'sapaan' => 'Halo, Civitas Akademika Penerbit Yapista Ibnu Sina dan Mitra Eksternal!',
+                'paragraf_1' => 'Kami hadir untuk mendukung kesuksesan acara dan kegiatan Anda melalui layanan konsultasi yang profesional, terstruktur, dan sesuai dengan Standar Operasional Prosedur (SOP) Penerbit Yapista Ibnu Sina.',
                 'paragraf_2' => 'Apakah Anda sedang merencanakan seminar, workshop, kegiatan sosial, atau event lainnya? Tim kami siap membantu dalam hal:',
                 'poin_bantuan' => "Perencanaan dan konsep acara,\nStrategi promosi dan publikasi,\nPengelolaan logistik,\nPengurusan SOP dan perizinan, serta\nPendampingan selama pelaksanaan acara.",
                 'paragraf_3' => 'Untuk memulai, silakan isi formulir konsultasi melalui tombol “Ajukan Permohonan” berikut:',
@@ -850,9 +850,9 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul_hero' => 'Survey Layanan',
-                'subjudul_hero' => 'Kuesioner Evaluasi Kepuasan & Mutu Pelayanan Humas Universitas Ibnu Sina',
+                'subjudul_hero' => 'Kuesioner Evaluasi Kepuasan & Mutu Pelayanan Humas Penerbit Yapista Ibnu Sina',
                 'judul_seksi' => 'Survei Evaluasi',
-                'deskripsi_seksi' => 'Silakan isi formulir evaluasi kepuasan layanan berikut untuk membantu kami meningkatkan kualitas mutu pelayanan Humas Universitas Ibnu Sina.',
+                'deskripsi_seksi' => 'Silakan isi formulir evaluasi kepuasan layanan berikut untuk membantu kami meningkatkan kualitas mutu pelayanan Humas Penerbit Yapista Ibnu Sina.',
                 'is_active' => true,
             ]
         );
@@ -878,13 +878,13 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul' => 'Informasi Khusus Penerimaan Mahasiswa Baru',
-                'subjudul' => 'Tahun Akademik 2026/2027 — Universitas Ibnu Sina',
+                'subjudul' => 'Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina',
                 'badge_text' => 'PMB TA 2026/2027',
-                'deskripsi_singkat' => 'Biro Hubungan Masyarakat dan Protokoler Universitas Ibnu Sina menyajikan informasi resmi dan panduan lengkap Penerimaan Mahasiswa Baru (PMB) untuk jenjang Sarjana (S1) dan Pascasarjana (S2). Unduh buku panduan dan simak brosur infografis pendaftaran di bawah ini.',
+                'deskripsi_singkat' => 'Biro Hubungan Masyarakat dan Protokoler Penerbit Yapista Ibnu Sina menyajikan informasi resmi dan panduan lengkap Penerimaan Mahasiswa Baru (PMB) untuk jenjang Sarjana (S1) dan Pascasarjana (S2). Unduh buku panduan dan simak brosur infografis pendaftaran di bawah ini.',
                 'link_pendaftaran' => 'https://pmb.uis.ac.id',
                 'no_wa_pmb' => '082283958644',
                 'gelombang_info' => "• Gelombang I : Januari - Maret 2026\n• Gelombang II : April - Juni 2026\n• Gelombang III: Juli - September 2026",
-                'persyaratan_info' => "1. Salinan Ijazah/SKL SMA/SMK/MA/Sederajat yang dilegalisir (2 lembar)\n2. Salinan Kartu Keluarga (KK) dan KTP (2 lembar)\n3. Pas foto berwarna ukuran 3x4 (3 lembar)\n4. Mengisi formulir pendaftaran daring di portal resmi PMB UIS",
+                'persyaratan_info' => "1. Salinan Ijazah/SKL SMA/SMK/MA/Sederajat yang dilegalisir (2 lembar)\n2. Salinan Kartu Keluarga (KK) dan KTP (2 lembar)\n3. Pas foto berwarna ukuran 3x4 (3 lembar)\n4. Mengisi formulir pendaftaran daring di portal resmi PMB Penerbit Yapista Ibnu Sina",
                 'is_active' => true,
             ]
         );
@@ -914,7 +914,7 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul' => 'Informasi Khusus Penerimaan Mahasiswa Baru',
-                'subjudul' => 'Tahun Akademik 2026/2027 — Universitas Ibnu Sina',
+                'subjudul' => 'Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina',
                 'badge_text' => 'PMB TA 2026/2027',
                 'link_pendaftaran' => 'https://pmb.uis.ac.id',
                 'no_wa_pmb' => '082283958644',
@@ -988,7 +988,7 @@ class FrontendController extends Controller
             ['id' => 1],
             [
                 'judul' => 'Informasi Khusus Penerimaan Mahasiswa Baru',
-                'subjudul' => 'Tahun Akademik 2026/2027 — Universitas Ibnu Sina',
+                'subjudul' => 'Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina',
                 'badge_text' => 'PMB TA 2026/2027',
                 'link_pendaftaran' => 'https://pmb.uis.ac.id',
                 'no_wa_pmb' => '082283958644',

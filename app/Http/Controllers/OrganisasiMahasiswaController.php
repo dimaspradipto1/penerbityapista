@@ -19,10 +19,10 @@ class OrganisasiMahasiswaController extends Controller
         $setting = OrganisasiMahasiswaSetting::firstOrCreate(
             ['id' => 1],
             [
-                'badge_teks' => 'LEMBAGA KEMAHASISWAAN · UIS',
-                'judul' => 'Kiprah & Kepemimpinan Mahasiswa UIS',
+                'badge_teks' => 'LEMBAGA KEMAHASISWAAN · Penerbit Yapista Ibnu Sina',
+                'judul' => 'Kiprah & Kepemimpinan Mahasiswa Penerbit Yapista Ibnu Sina',
                 'judul_highlight' => 'Kepemimpinan',
-                'deskripsi' => 'Eksplorasi ragam organisasi kemahasiswaan, himpunan program studi, dan unit kegiatan minat bakat di Universitas Ibnu Sina Batam. Ruang kolaborasi untuk mengasah karakter, kepemimpinan, dan inovasi civitas kampus.',
+                'deskripsi' => 'Eksplorasi ragam organisasi kemahasiswaan, himpunan program studi, dan unit kegiatan minat bakat di Penerbit Yapista Ibnu Sina Batam. Ruang kolaborasi untuk mengasah karakter, kepemimpinan, dan inovasi civitas kampus.',
                 'tombol_teks' => 'Jelajahi Semua Organisasi',
                 'tombol_url' => null,
                 'hint_teks' => 'Scroll mouse atau geser kartu untuk menggulir ormawa',

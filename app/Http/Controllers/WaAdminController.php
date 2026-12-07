@@ -33,7 +33,7 @@ class WaAdminController extends Controller
             'is_active' => $request->boolean('is_active'),
             'no_wa' => $validated['no_wa'],
             'label_tombol' => $validated['label_tombol'],
-            'nama_admin' => $validated['nama_admin'] ?? 'Admin Universitas Ibnu Sina',
+            'nama_admin' => $validated['nama_admin'] ?? 'Admin Penerbit Yapista Ibnu Sina',
             'pesan_default' => $validated['pesan_default'] ?? '',
         ]);
 

@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Akreditasi — Universitas Ibnu Sina')
-@section('meta_description', 'Informasi resmi status dokumen akreditasi institusi, fakultas, dan seluruh program studi Universitas Ibnu Sina (UIS) oleh BAN-PT dan Lembaga Akreditasi Mandiri (LAM).')
+@section('title', 'Akreditasi — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Informasi resmi status dokumen akreditasi institusi, fakultas, dan seluruh program studi Penerbit Yapista Ibnu Sina oleh BAN-PT dan Lembaga Akreditasi Mandiri (LAM).')
 
 @section('content')
 <style>
@@ -76,7 +76,7 @@
     'pageKey' => 'akreditasi',
     'heroClass' => 'akreditasi-hero',
     'defaultTitle' => 'Akreditasi',
-    'defaultSubtitle' => 'Penjaminan mutu pendidikan tinggi dan legalitas dokumen akreditasi resmi institusi, fakultas, serta seluruh program studi Universitas Ibnu Sina.',
+    'defaultSubtitle' => 'Penjaminan mutu pendidikan tinggi dan legalitas dokumen akreditasi resmi institusi, fakultas, serta seluruh program studi Penerbit Yapista Ibnu Sina.',
     'defaultActive' => 'Akreditasi'
 ])
 
@@ -148,7 +148,7 @@
         <span class="badge px-3 py-1.5 rounded-pill fw-bold text-uppercase" style="background: #eef7f0; color: #046B26; font-size: 12px; letter-spacing: 0.5px;">
           Tabel Informasi Resmi
         </span>
-        <h3 class="fw-bold text-dark mt-2">Daftar Dokumen Akreditasi Universitas Ibnu Sina</h3>
+        <h3 class="fw-bold text-dark mt-2">Daftar Dokumen Akreditasi Penerbit Yapista Ibnu Sina</h3>
         <p class="text-muted small mx-auto" style="max-width: 700px;">
           Seluruh dokumen akreditasi resmi untuk Institusi, Fakultas, dan Program Studi (S1 & S2) terhimpun secara transparan lengkap dengan tautan arsip Google Drive resmi dan nomor ketetapan SK.
         </p>
@@ -202,7 +202,7 @@
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex align-items-center justify-content-between flex-wrap gap-2">
           <div class="fw-bold text-dark d-flex align-items-center gap-2">
             <i class="bi bi-file-earmark-check-fill text-success fs-5"></i>
-            <span id="tableInfoTitle">Semua Dokumen Akreditasi UIS</span>
+            <span id="tableInfoTitle">Semua Dokumen Akreditasi Penerbit Yapista Ibnu Sina</span>
           </div>
           <span class="badge bg-light text-muted px-3 py-1.5 rounded-pill fw-semibold" id="tableRecordCount">
             Menampilkan {{ $allAkreditasis->count() }} Dokumen
@@ -355,7 +355,7 @@
             Dokumen akreditasi diperbarui secara berkala sesuai ketetapan BAN-PT dan Lembaga Akreditasi Mandiri terkait.
           </div>
           <div class="small fw-semibold text-muted">
-            Universitas Ibnu Sina (UIS) Batam
+            Penerbit Yapista Ibnu Sina Batam
           </div>
         </div>
       </div>
@@ -385,14 +385,14 @@ function filterTableTingkat(tingkat, btn) {
 
   // Update table title header
   const titleMap = {
-    'all': 'Semua Dokumen Akreditasi UIS',
+    'all': 'Semua Dokumen Akreditasi Penerbit Yapista Ibnu Sina',
     'universitas': 'Dokumen Akreditasi Universitas (Institusi)',
     'fakultas': 'Dokumen Akreditasi Tingkat Fakultas',
     'prodi': 'Dokumen Akreditasi Program Studi (S1 & S2)'
   };
   const titleEl = document.getElementById('tableInfoTitle');
   if (titleEl) {
-    titleEl.textContent = titleMap[tingkat] || 'Dokumen Akreditasi UIS';
+    titleEl.textContent = titleMap[tingkat] || 'Dokumen Akreditasi Penerbit Yapista Ibnu Sina';
   }
 
   applyTableFilters();

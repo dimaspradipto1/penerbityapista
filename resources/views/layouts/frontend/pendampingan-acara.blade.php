@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($setting->judul_hero ?? 'Pendampingan Acara') . ' — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Layanan pendampingan acara, protokoler resmi, dan konsultasi kegiatan kampus Universitas Ibnu Sina (UIS) Batam. Panduan SOP, perizinan, dan suksesi event.')
-@section('meta_keywords', 'pendampingan acara uis, protokoler uis, sop acara uis batam, humas uis event, konsultasi protokol uis')
+@section('title', ($setting->judul_hero ?? 'Pendampingan Acara') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Layanan pendampingan acara, protokoler resmi, dan konsultasi kegiatan kampus Penerbit Yapista Ibnu Sina Batam. Panduan SOP, perizinan, dan suksesi event.')
+@section('meta_keywords', 'pendampingan acara penerbit yapista ibnu sina, protokoler penerbit yapista ibnu sina, sop acara penerbit yapista ibnu sina batam, humas penerbit yapista ibnu sina event, konsultasi protokol penerbit yapista ibnu sina')
 
 @section('content')
 <style>
@@ -349,7 +349,7 @@
       <div class="divider-line-gold"></div>
 
       <p class="text-muted mx-auto mb-0" style="max-width: 760px; font-size: 14.5px; line-height: 1.65;">
-        {!! !empty($item->deskripsi) ? strip_tags($item->deskripsi) : 'Layanan konsultasi protokoler, perancangan tata letak acara, penyusunan rundown, serta pendampingan langsung oleh Tim Humas & Protokoler Universitas Ibnu Sina (UIS).' !!}
+        {!! !empty($item->deskripsi) ? strip_tags($item->deskripsi) : 'Layanan konsultasi protokoler, perancangan tata letak acara, penyusunan rundown, serta pendampingan langsung oleh Tim Humas & Protokoler Penerbit Yapista Ibnu Sina.' !!}
       </p>
     </div>
 
@@ -362,11 +362,11 @@
           
           <div class="event-salutation-badge">
             <i class="bi {{ $item->icon ?? 'bi-people-fill' }} text-success"></i>
-            <span>{{ !empty($item->badge_text) ? 'Layanan ' . $item->badge_text . ' Humas UIS' : 'Layanan Resmi Biro Humas UIS' }}</span>
+            <span>{{ !empty($item->badge_text) ? 'Layanan ' . $item->badge_text . ' Humas Penerbit Yapista Ibnu Sina' : 'Layanan Resmi Biro Humas Penerbit Yapista Ibnu Sina' }}</span>
           </div>
 
           <h3 class="event-salutation-title">
-            {{ $setting->sapaan ?? 'Halo, Civitas Akademika Universitas Ibnu Sina dan Mitra Eksternal!' }}
+            {{ $setting->sapaan ?? 'Halo, Civitas Akademika Penerbit Yapista Ibnu Sina dan Mitra Eksternal!' }}
           </h3>
 
           @if(!empty($setting->konten))
@@ -375,7 +375,7 @@
             </div>
           @else
             <p class="event-desc-lead">
-              {!! nl2br(e(trim(html_entity_decode(strip_tags($setting->paragraf_1 ?? 'Kami hadir untuk mendukung kesuksesan acara dan kegiatan Anda melalui layanan konsultasi yang profesional, terstruktur, dan sesuai dengan Standar Operasional Prosedur (SOP) Universitas Ibnu Sina.'), ENT_QUOTES | ENT_HTML5, 'UTF-8')))) !!}
+              {!! nl2br(e(trim(html_entity_decode(strip_tags($setting->paragraf_1 ?? 'Kami hadir untuk mendukung kesuksesan acara dan kegiatan Anda melalui layanan konsultasi yang profesional, terstruktur, dan sesuai dengan Standar Operasional Prosedur (SOP) Penerbit Yapista Ibnu Sina.'), ENT_QUOTES | ENT_HTML5, 'UTF-8')))) !!}
             </p>
 
             <p class="fw-bold text-dark mb-3" style="font-size: 15px;">
@@ -435,7 +435,7 @@
             </h4>
 
             <p class="cta-desc">
-              {!! !empty($item->deskripsi) ? strip_tags($item->deskripsi) : 'Kirimkan draf permohonan Anda. Tim Protokoler & Humas UIS siap mendampingi mulai dari pra-acara hingga evaluasi kegiatan.' !!}
+              {!! !empty($item->deskripsi) ? strip_tags($item->deskripsi) : 'Kirimkan draf permohonan Anda. Tim Protokoler & Humas Penerbit Yapista Ibnu Sina siap mendampingi mulai dari pra-acara hingga evaluasi kegiatan.' !!}
             </p>
 
             @php

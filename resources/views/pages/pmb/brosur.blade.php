@@ -48,7 +48,7 @@
     <div class="card-header bg-white py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom">
         <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2" style="font-size: 16px;">
             <i class="bi bi-images text-success fs-5"></i>
-            Daftar Brosur & Poster Antar-Fakultas UIS
+            Daftar Brosur & Poster Antar-Fakultas Penerbit Yapista Ibnu Sina
         </h5>
         <span class="badge bg-light text-muted border rounded-pill px-3 py-1.5 small fw-semibold">
             Galeri Terintegrasi Semua Fakultas

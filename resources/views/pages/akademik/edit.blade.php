@@ -113,7 +113,7 @@
                                     
                                     <div class="mb-3">
                                         <label for="file_nama" class="form-label fw-semibold small text-dark">Nama Label File / Judul SK</label>
-                                        <input type="text" id="file_nama" name="file_nama" class="form-control rounded-3" value="{{ old('file_nama', $item->file_nama) }}" placeholder="Contoh: SK Kalender Akademik UIS TA 2026-2027.pdf">
+                                        <input type="text" id="file_nama" name="file_nama" class="form-control rounded-3" value="{{ old('file_nama', $item->file_nama) }}" placeholder="Contoh: SK Kalender Akademik PENERBIT YAPISTA IBNU SINA TA 2026-2027.pdf">
                                     </div>
 
                                     <div class="mb-2">

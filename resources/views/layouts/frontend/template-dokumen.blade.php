@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Template Dokumen — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Pusat template dokumen resmi Universitas Ibnu Sina (UIS) Batam. Download templat PowerPoint (.pptx), Word (.docx), Desain (.psd) via Google Drive.')
-@section('meta_keywords', 'template dokumen uis, templat pptx uis, templat docx uis, standar komunikasi merek uis')
+@section('title', 'Template Dokumen — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Pusat template dokumen resmi Penerbit Yapista Ibnu Sina Batam. Download templat PowerPoint (.pptx), Word (.docx), Desain (.psd) via Google Drive.')
+@section('meta_keywords', 'template dokumen penerbit yapista ibnu sina, templat pptx penerbit yapista ibnu sina, templat docx penerbit yapista ibnu sina, standar komunikasi merek penerbit yapista ibnu sina')
 
 @section('content')
 <style>

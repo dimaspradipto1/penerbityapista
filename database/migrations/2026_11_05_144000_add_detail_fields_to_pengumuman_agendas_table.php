@@ -35,13 +35,13 @@ return new class extends Migration
         foreach ($items as $item) {
             $slug = Str::slug($item->judul) . '-' . $item->id;
             $defaultKonten = $item->tipe === 'pengumuman'
-                ? '<p>Diberitahukan kepada seluruh mahasiswa dan sivitas akademika <strong>Universitas Ibnu Sina (UIS)</strong> terkait <strong>' . e($item->judul) . '</strong> yang dijadwalkan pada <strong>' . e($item->waktu) . '</strong>.</p><p>Sehubungan dengan hal tersebut, diharapkan kepada seluruh mahasiswa untuk memperhatikan jadwal dan prosedur pelaksanaan sesuai ketentuan akademik yang berlaku melalui portal SIAKAD maupun bagian akademik fakultas masing-masing.</p>'
-                : '<p>Agenda kegiatan akademik <strong>' . e($item->judul) . '</strong> Universitas Ibnu Sina dijadwalkan berlangsung pada periode <strong>' . e($item->waktu) . '</strong>.</p><p>Seluruh mahasiswa dan dosen diharapkan mempersiapkan kelengkapan administrasi dan mengikuti rangkaian agenda tepat waktu sesuai kalender akademik universitas.</p>';
+                ? '<p>Diberitahukan kepada seluruh mahasiswa dan sivitas akademika <strong>Penerbit Yapista Ibnu Sina</strong> terkait <strong>' . e($item->judul) . '</strong> yang dijadwalkan pada <strong>' . e($item->waktu) . '</strong>.</p><p>Sehubungan dengan hal tersebut, diharapkan kepada seluruh mahasiswa untuk memperhatikan jadwal dan prosedur pelaksanaan sesuai ketentuan akademik yang berlaku melalui portal SIAKAD maupun bagian akademik fakultas masing-masing.</p>'
+                : '<p>Agenda kegiatan akademik <strong>' . e($item->judul) . '</strong> Penerbit Yapista Ibnu Sina dijadwalkan berlangsung pada periode <strong>' . e($item->waktu) . '</strong>.</p><p>Seluruh mahasiswa dan dosen diharapkan mempersiapkan kelengkapan administrasi dan mengikuti rangkaian agenda tepat waktu sesuai kalender akademik universitas.</p>';
 
             DB::table('pengumuman_agendas')->where('id', $item->id)->update([
                 'slug' => $item->slug ?: $slug,
                 'konten' => $item->konten ?: $defaultKonten,
-                'lokasi' => $item->lokasi ?: ($item->tipe === 'pengumuman' ? 'Bagian Akademik & Portal SIAKAD UIS' : 'Kampus Universitas Ibnu Sina Batam'),
+                'lokasi' => $item->lokasi ?: ($item->tipe === 'pengumuman' ? 'Bagian Akademik & Portal SIAKAD Penerbit Yapista Ibnu Sina' : 'Kampus Penerbit Yapista Ibnu Sina Batam'),
             ]);
         }
     }

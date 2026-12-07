@@ -114,7 +114,7 @@
                                     <option value="S1 Kesehatan dan Keselamatan Kerja" {{ old('prodi') === 'S1 Kesehatan dan Keselamatan Kerja' ? 'selected' : '' }}>S1 Kesehatan dan Keselamatan Kerja (K3)</option>
                                     <option value="S1 Kesehatan Lingkungan" {{ old('prodi') === 'S1 Kesehatan Lingkungan' ? 'selected' : '' }}>S1 Kesehatan Lingkungan</option>
                                 </optgroup>
-                                <option value="Universitas Ibnu Sina" {{ old('prodi') === 'Universitas Ibnu Sina' ? 'selected' : '' }}>Universitas Ibnu Sina (Umum)</option>
+                                <option value="Penerbit Yapista Ibnu Sina" {{ old('prodi') === 'Penerbit Yapista Ibnu Sina' ? 'selected' : '' }}>Penerbit Yapista Ibnu Sina (Umum)</option>
                             </select>
                             @error('prodi')
                                 <div class="invalid-feedback">{{ $message }}</div>

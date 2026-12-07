@@ -34,11 +34,11 @@ return new class extends Migration
             DB::table('saranas')->where('id', $sarana->id)->update([
                 'slug' => $slug,
                 'kategori' => $isLab ? 'Laboratorium & Studio' : 'Fasilitas Kampus',
-                'lokasi' => 'Kampus Terpadu Universitas Ibnu Sina, Lubuk Baja, Batam',
+                'lokasi' => 'Kampus Terpadu Penerbit Yapista Ibnu Sina, Lubuk Baja, Batam',
                 'kapasitas' => $isLab ? '40 Mahasiswa / Sesi Praktikum' : '100 - 300 Civitas Akademika',
                 'jam_operasional' => 'Senin – Sabtu, 08.00 – 21.00 WIB',
-                'penanggung_jawab' => $isLab ? 'Kepala Laboratorium Terpadu UIS' : 'Biro Administrasi Umum & Fasilitas UIS',
-                'konten_detail' => '<p><strong>'.e($sarana->nama).'</strong> merupakan salah satu sarana unggulan di lingkungan Universitas Ibnu Sina (UIS) Batam yang dirancang untuk mendukung proses pembelajaran, praktikum terpadu, serta kegiatan riset dosen dan mahasiswa secara optimal.</p><p>'.e($sarana->deskripsi ?? '').' Seluruh perangkat dan infrastruktur pada fasilitas ini dikelola secara berkala sesuai standar mutu pendidikan tinggi nasional guna menjamin kenyamanan, keselamatan kerja, dan efektivitas kegiatan akademik.</p>',
+                'penanggung_jawab' => $isLab ? 'Kepala Laboratorium Terpadu Penerbit Yapista Ibnu Sina' : 'Biro Administrasi Umum & Fasilitas Penerbit Yapista Ibnu Sina',
+                'konten_detail' => '<p><strong>'.e($sarana->nama).'</strong> merupakan salah satu sarana unggulan di lingkungan Penerbit Yapista Ibnu Sina Batam yang dirancang untuk mendukung proses pembelajaran, praktikum terpadu, serta kegiatan riset dosen dan mahasiswa secara optimal.</p><p>'.e($sarana->deskripsi ?? '').' Seluruh perangkat dan infrastruktur pada fasilitas ini dikelola secara berkala sesuai standar mutu pendidikan tinggi nasional guna menjamin kenyamanan, keselamatan kerja, dan efektivitas kegiatan akademik.</p>',
                 'spesifikasi' => "Ruangan ber-AC penuh dan pencahayaan standar akademik\nKoneksi internet serat optik berkecepatan tinggi (Wi-Fi Kampus)\nPerangkat multimedia dan proyektor interaktif\nSistem keamanan CCTV 24 jam & prosedur K3 laboratorium",
             ]);
         }

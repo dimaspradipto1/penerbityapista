@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Berita & Informasi Terkini — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Ikuti berita kampus, pengumuman akademik, riset teknologi & bisnis, dan publikasi terbaru dari Universitas Ibnu Sina (UIS) Batam.')
-@section('meta_keywords', 'berita uis, pengumuman akademik uis, riset kampus batam, kegiatan mahasiswa uis, universitas ibnu sina batam')
+@section('title', 'Berita & Informasi Terkini — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Ikuti berita kampus, pengumuman akademik, riset teknologi & bisnis, dan publikasi terbaru dari Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'berita penerbit yapista ibnu sina, pengumuman akademik penerbit yapista ibnu sina, riset kampus batam, kegiatan mahasiswa penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
 
 @section('content')
 
@@ -35,7 +35,7 @@
                 <img src="{{ $featuredThumb }}" alt="{{ $featured->title }}" class="news-featured-thumb">
               @else
                 <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background-color: #f1f5f9; color: #64748b; min-height: 240px;">
-                  <img src="{{ asset('frontend/img/logouis.png') }}" alt="UIS" style="max-height: 56px; opacity: 0.6;">
+                  <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Penerbit Yapista Ibnu Sina" style="max-height: 56px; opacity: 0.6;">
                 </div>
               @endif
               <span class="badge position-absolute top-0 start-0 m-3 px-3 py-2" style="background: #FED802; color: #046B26; font-weight: 800; font-size: 11px; border-radius: 50px; box-shadow: 0 2px 8px rgba(0,0,0,0.18);">
@@ -149,7 +149,7 @@
                   <img src="{{ $artThumb }}" alt="{{ $article->title }}" class="news-card-thumb" loading="lazy">
                 @else
                   <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background-color: #f1f5f9; color: #64748b; min-height: 180px;">
-                    <img src="{{ asset('frontend/img/logouis.png') }}" alt="UIS" style="max-height: 48px; opacity: 0.5;">
+                    <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Penerbit Yapista Ibnu Sina" style="max-height: 48px; opacity: 0.5;">
                   </div>
                 @endif
                 <span class="news-cat-badge">{{ $article->category ?? 'Berita' }}</span>
@@ -165,7 +165,7 @@
                   <div class="text-muted small mb-2" style="font-size: 11.5px;">
                     <i class="bi bi-calendar3 me-1"></i> {{ $article->created_at->format('d M Y') }}
                     <span class="mx-1">•</span>
-                    <i class="bi bi-person me-1"></i> {{ $article->user?->name ?? 'Admin UIS' }}
+                    <i class="bi bi-person me-1"></i> {{ $article->user?->name ?? 'Admin Penerbit Yapista Ibnu Sina' }}
                   </div>
                   <h5 class="fw-bold mb-2 text-dark" style="font-size: 15px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                     <a href="{{ route('homepage.news.detail', $article->slug ?? $article->id) }}" class="text-dark text-decoration-none">
@@ -198,7 +198,7 @@
         <div class="p-5 text-center bg-white rounded-4 shadow-sm">
           <i class="bi bi-newspaper fs-1 text-muted mb-3 d-block"></i>
           <h4 class="fw-bold text-dark">Belum Ada Berita</h4>
-          <p class="text-muted small">Berita dan artikel terbaru Universitas Ibnu Sina akan segera dipublikasikan di sini.</p>
+          <p class="text-muted small">Berita dan artikel terbaru Penerbit Yapista Ibnu Sina akan segera dipublikasikan di sini.</p>
         </div>
       @endif
     @endif

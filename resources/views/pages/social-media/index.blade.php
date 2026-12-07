@@ -84,8 +84,8 @@
                                id="judul_seksi"
                                name="judul_seksi"
                                class="form-control @error('judul_seksi') is-invalid @enderror"
-                               value="{{ old('judul_seksi', $setting->judul_seksi ?? 'IKUTI UIS DI MEDIA SOSIAL') }}"
-                               placeholder="Contoh: IKUTI UIS DI MEDIA SOSIAL"
+                               value="{{ old('judul_seksi', $setting->judul_seksi ?? 'IKUTI PENERBIT YAPISTA IBNU SINA DI MEDIA SOSIAL') }}"
+                               placeholder="Contoh: IKUTI PENERBIT YAPISTA IBNU SINA DI MEDIA SOSIAL"
                                required>
                         <div class="form-text text-muted" style="font-size: 12px;">Teks judul huruf kapital di atas garis divider icon share.</div>
                         @error('judul_seksi')
@@ -122,7 +122,7 @@
                     <div class="text-center py-2 px-1">
                         {{-- Judul Preview --}}
                         <h3 id="preview-heading" class="fw-bold mb-2 text-uppercase" style="color: #2b7044; font-size: 20px; letter-spacing: 0.6px; font-family: 'Plus Jakarta Sans', sans-serif;">
-                            {{ $setting->judul_seksi ?? 'IKUTI UIS DI MEDIA SOSIAL' }}
+                            {{ $setting->judul_seksi ?? 'IKUTI PENERBIT YAPISTA IBNU SINA DI MEDIA SOSIAL' }}
                         </h3>
 
                         {{-- Divider Preview --}}
@@ -134,7 +134,7 @@
 
                         {{-- Subjudul Kutipan Preview --}}
                         <p id="preview-quote" class="mt-3 mb-0 mx-auto text-dark" style="max-width: 780px; font-size: 14.5px; line-height: 1.6; font-style: normal;">
-                            "{{ $setting->subjudul_seksi ?? 'Dapatkan update terbaru, berita inspiratif, dan berbagai informasi menarik lainnya langsung dari platform media sosial kami. Jangan lewatkan momen penting dari UIS klik ikon di bawah untuk terhubung sekarang juga!' }}"
+                            "{{ $setting->subjudul_seksi ?? 'Dapatkan update terbaru, berita inspiratif, dan berbagai informasi menarik lainnya langsung dari platform media sosial kami. Jangan lewatkan momen penting dari Penerbit Yapista Ibnu Sina klik ikon di bawah untuk terhubung sekarang juga!' }}"
                         </p>
                     </div>
                 </div>
@@ -223,7 +223,7 @@
 
             if (judulInput && previewHeading) {
                 judulInput.addEventListener('input', function () {
-                    previewHeading.textContent = this.value.trim() ? this.value : 'IKUTI UIS DI MEDIA SOSIAL';
+                    previewHeading.textContent = this.value.trim() ? this.value : 'IKUTI PENERBIT YAPISTA IBNU SINA DI MEDIA SOSIAL';
                 });
             }
 

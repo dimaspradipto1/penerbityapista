@@ -42,27 +42,27 @@ return new class extends Migration
     'jabatan' => 'Ketua Yayasan Pendidikan Ibnu Sina Batam (YAPISTA)',
     'baris' => 1,
     'foto' => 'assets/img/pimpinan/andi-tenri-ummu.png',
-    'biografi' => 'drg. Andi Tenri Ummu, M.M., C.Ht. lahir di Batam pada tahun 1986. Sebagai Ketua Yayasan Pendidikan Ibnu Sina Batam (YAPISTA), beliau memimpin pengembangan lembaga pendidikan yang menaungi jenjang pendidikan mulai dari Taman Kanak-Kanak, Sekolah Dasar, Sekolah Menengah Pertama, Sekolah Menengah Kejuruan, Universitas Ibnu Sina, Sekolah Tinggi Agama Islam Ibnu Sina, hingga Klinik Ibnu Sina. Kepemimpinannya diarahkan untuk membangun ekosistem pendidikan yang terpadu, berkualitas, dan memberikan manfaat nyata bagi masyarakat.
+    'biografi' => 'drg. Andi Tenri Ummu, M.M., C.Ht. lahir di Batam pada tahun 1986. Sebagai Ketua Yayasan Pendidikan Ibnu Sina Batam (YAPISTA), beliau memimpin pengembangan lembaga pendidikan yang menaungi jenjang pendidikan mulai dari Taman Kanak-Kanak, Sekolah Dasar, Sekolah Menengah Pertama, Sekolah Menengah Kejuruan, Penerbit Yapista Ibnu Sina, Sekolah Tinggi Agama Islam Ibnu Sina, hingga Klinik Ibnu Sina. Kepemimpinannya diarahkan untuk membangun ekosistem pendidikan yang terpadu, berkualitas, dan memberikan manfaat nyata bagi masyarakat.
 
-Memiliki latar belakang keilmuan di bidang Kesehatan Gigi, beliau menyelesaikan pendidikan Sarjana dan Profesi Dokter Gigi di Fakultas Kedokteran Gigi Universitas Prof. Dr. Moestopo (Beragama), kemudian melanjutkan studi Magister Manajemen di Universitas Ibnu Sina. Perpaduan pengalaman di bidang kesehatan dan manajemen menjadi bekal dalam mengembangkan tata kelola pendidikan yang profesional, adaptif, dan berorientasi pada masa depan.
+Memiliki latar belakang keilmuan di bidang Kesehatan Gigi, beliau menyelesaikan pendidikan Sarjana dan Profesi Dokter Gigi di Fakultas Kedokteran Gigi Universitas Prof. Dr. Moestopo (Beragama), kemudian melanjutkan studi Magister Manajemen di Penerbit Yapista Ibnu Sina. Perpaduan pengalaman di bidang kesehatan dan manajemen menjadi bekal dalam mengembangkan tata kelola pendidikan yang profesional, adaptif, dan berorientasi pada masa depan.
 
 Aktivitasnya di berbagai organisasi menunjukkan komitmen dalam membangun jejaring pendidikan dan profesi. Beliau aktif sebagai pengurus Badan Musyawarah Perguruan Swasta (BMPS) Kota Batam, Aliansi Penyelenggara Perguruan Tinggi Indonesia (APPERTI), Himpunan Pimpinan Pendidikan, Pelatihan, dan Kewirausahaan Indonesia (HP3KI), Pengurus Besar Persatuan Dokter Gigi Indonesia (PB PDGI), Ikatan Wanita Sulawesi Selatan (IWSS) Kota Batam, serta Persatuan Dokter Gigi Indonesia (PDGI) Kota Batam.
 
-Di bawah kepemimpinan Yayasan, Universitas Ibnu Sina diarahkan menjadi perguruan tinggi yang adaptif terhadap perubahan global, berlandaskan nilai-nilai Islam, serta mampu menghasilkan lulusan yang unggul, profesional, dan berdaya saing internasional. Visi tersebut diwujudkan melalui tujuh pilar pengembangan strategis.
+Di bawah kepemimpinan Yayasan, Penerbit Yapista Ibnu Sina diarahkan menjadi perguruan tinggi yang adaptif terhadap perubahan global, berlandaskan nilai-nilai Islam, serta mampu menghasilkan lulusan yang unggul, profesional, dan berdaya saing internasional. Visi tersebut diwujudkan melalui tujuh pilar pengembangan strategis.
 
 Smart Digital University menjadi fondasi transformasi kampus melalui penerapan kecerdasan buatan (Artificial Intelligence), Smart Classroom, pembelajaran hibrida, perpustakaan digital, sistem akademik terintegrasi, dan tata kelola berbasis data untuk meningkatkan efektivitas layanan pendidikan.
 
-Pada aspek Academic Excellence, Universitas Ibnu Sina terus menyempurnakan kurikulum berbasis Outcome-Based Education (OBE) yang selaras dengan kebutuhan industri global. Pembelajaran diperkuat melalui sertifikasi kompetensi, program bilingual, kehadiran dosen praktisi, serta kolaborasi dengan profesor tamu dari berbagai perguruan tinggi dunia.
+Pada aspek Academic Excellence, Penerbit Yapista Ibnu Sina terus menyempurnakan kurikulum berbasis Outcome-Based Education (OBE) yang selaras dengan kebutuhan industri global. Pembelajaran diperkuat melalui sertifikasi kompetensi, program bilingual, kehadiran dosen praktisi, serta kolaborasi dengan profesor tamu dari berbagai perguruan tinggi dunia.
 
 Di bidang Innovation and Research, universitas mendorong lahirnya pusat-pusat inovasi seperti riset kecerdasan buatan, teknologi kesehatan, logistik cerdas, kemaritiman, teknologi hijau, serta inkubator bisnis mahasiswa agar hasil penelitian dapat memberikan manfaat nyata bagi masyarakat dan dunia industri.
 
-Melalui International Networking, Universitas Ibnu Sina memperluas kemitraan dengan perguruan tinggi luar negeri melalui program pertukaran mahasiswa, double degree, penelitian bersama, visiting professor, konferensi internasional, dan program magang global sebagai upaya meningkatkan daya saing lulusan di tingkat internasional.
+Melalui International Networking, Penerbit Yapista Ibnu Sina memperluas kemitraan dengan perguruan tinggi luar negeri melalui program pertukaran mahasiswa, double degree, penelitian bersama, visiting professor, konferensi internasional, dan program magang global sebagai upaya meningkatkan daya saing lulusan di tingkat internasional.
 
 Pada pilar Industry Collaboration, kampus memperkuat hubungan dengan dunia usaha dan dunia industri melalui Teaching Factory, Corporate Class, magang bersertifikat, Career Center, hingga penyelenggaraan Job Fair yang membuka akses lebih luas bagi mahasiswa dan alumni.
 
 Semangat Entrepreneurial University diwujudkan dengan pengembangan Startup Center, inkubator bisnis, pendanaan inovasi, kompetisi kewirausahaan, serta hilirisasi hasil penelitian menjadi produk dan layanan yang bernilai ekonomi.
 
-Seluruh pengembangan tersebut berpijak pada identitas Universitas Ibnu Sina sebagai Islamic Global University, yaitu perguruan tinggi yang mengintegrasikan ilmu pengetahuan, teknologi, inovasi, dan nilai-nilai Islam dalam membentuk lulusan yang profesional, berintegritas, berakhlak mulia, serta memiliki kepedulian terhadap masyarakat.
+Seluruh pengembangan tersebut berpijak pada identitas Penerbit Yapista Ibnu Sina sebagai Islamic Global University, yaitu perguruan tinggi yang mengintegrasikan ilmu pengetahuan, teknologi, inovasi, dan nilai-nilai Islam dalam membentuk lulusan yang profesional, berintegritas, berakhlak mulia, serta memiliki kepedulian terhadap masyarakat.
 
 Assalamu’alaikum warahmatullahi wabarakatuh.
 
@@ -72,15 +72,15 @@ Yayasan Pendidikan Ibnu Sina Batam lahir dengan keyakinan bahwa pendidikan merup
 
 Saat ini, YAPISTA membina satu ekosistem pendidikan yang berkesinambungan, mulai dari pendidikan anak usia dini hingga pendidikan tinggi, serta didukung layanan kesehatan melalui Klinik Ibnu Sina. Kami percaya bahwa pendidikan yang utuh tidak hanya membentuk kecerdasan intelektual, tetapi juga membangun karakter, spiritualitas, kepedulian sosial, dan kemampuan menghadapi tantangan zaman.
 
-Di tengah pesatnya perkembangan teknologi dan dinamika global, Universitas Ibnu Sina terus melakukan transformasi menuju perguruan tinggi modern yang memanfaatkan kecerdasan buatan, teknologi digital, dan inovasi sebagai bagian dari proses pembelajaran serta tata kelola. Namun, kemajuan teknologi harus selalu berjalan seiring dengan penguatan nilai-nilai integritas, etika, dan akhlak mulia.
+Di tengah pesatnya perkembangan teknologi dan dinamika global, Penerbit Yapista Ibnu Sina terus melakukan transformasi menuju perguruan tinggi modern yang memanfaatkan kecerdasan buatan, teknologi digital, dan inovasi sebagai bagian dari proses pembelajaran serta tata kelola. Namun, kemajuan teknologi harus selalu berjalan seiring dengan penguatan nilai-nilai integritas, etika, dan akhlak mulia.
 
 Kami ingin menghadirkan lingkungan akademik yang melahirkan lulusan yang tidak hanya siap bekerja, tetapi juga mampu menciptakan lapangan pekerjaan, menjadi pemimpin yang visioner, serta memberikan solusi bagi masyarakat. Karena itu, kolaborasi dengan dunia usaha, dunia industri, pemerintah, organisasi profesi, dan perguruan tinggi di dalam maupun luar negeri akan terus diperkuat sebagai bagian dari upaya meningkatkan kualitas pendidikan.
 
 Kepada seluruh mahasiswa, jadikan masa kuliah sebagai waktu terbaik untuk membangun kompetensi, memperluas wawasan, mengasah kepemimpinan, serta melahirkan inovasi yang bermanfaat. Kesuksesan bukan hanya ditentukan oleh kecerdasan akademik, tetapi juga oleh integritas, karakter, kemampuan beradaptasi, dan kemauan untuk terus belajar sepanjang hayat.
 
-Kami juga menyampaikan penghargaan kepada seluruh dosen, tenaga kependidikan, alumni, orang tua, pemerintah, mitra, dan masyarakat yang telah menjadi bagian dari perjalanan Universitas Ibnu Sina. Dukungan dan kepercayaan yang diberikan merupakan energi bagi kami untuk terus meningkatkan mutu pendidikan dan memberikan kontribusi terbaik bagi daerah, bangsa, dan dunia.
+Kami juga menyampaikan penghargaan kepada seluruh dosen, tenaga kependidikan, alumni, orang tua, pemerintah, mitra, dan masyarakat yang telah menjadi bagian dari perjalanan Penerbit Yapista Ibnu Sina. Dukungan dan kepercayaan yang diberikan merupakan energi bagi kami untuk terus meningkatkan mutu pendidikan dan memberikan kontribusi terbaik bagi daerah, bangsa, dan dunia.
 
-Dengan semangat kolaborasi, inovasi, dan pengabdian, kami optimistis Universitas Ibnu Sina akan terus tumbuh menjadi perguruan tinggi yang unggul, berdaya saing global, serta menjadi pusat lahirnya generasi profesional yang berakhlak mulia dan mampu memberi manfaat bagi umat manusia.
+Dengan semangat kolaborasi, inovasi, dan pengabdian, kami optimistis Penerbit Yapista Ibnu Sina akan terus tumbuh menjadi perguruan tinggi yang unggul, berdaya saing global, serta menjadi pusat lahirnya generasi profesional yang berakhlak mulia dan mampu memberi manfaat bagi umat manusia.
 
 “Pendidikan bukan sekadar membangun kecerdasan, tetapi membentuk karakter, melahirkan kepemimpinan, dan menyiapkan generasi yang mampu memberi manfaat bagi sesama.”
 
@@ -92,12 +92,12 @@ Wassalamu’alaikum warahmatullahi wabarakatuh',
   array (
     'nama' => 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU.',
     'slug' => 'profil-larisang',
-    'jabatan' => 'Rektor Universitas Ibnu Sina (UIS)',
+    'jabatan' => 'Rektor Penerbit Yapista Ibnu Sina',
     'baris' => 1,
     'foto' => 'assets/img/pimpinan/larisang.png',
-    'biografi' => 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU. adalah Rektor Universitas Ibnu Sina (UIS) Batam. Beliau merupakan akademisi dan praktisi di bidang Teknik Industri yang menyandang gelar Insinyur Profesional Utama (IPU).
+    'biografi' => 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU. adalah Rektor Penerbit Yapista Ibnu Sina Batam. Beliau merupakan akademisi dan praktisi di bidang Teknik Industri yang menyandang gelar Insinyur Profesional Utama (IPU).
 
-Dalam kepemimpinannya sebagai Rektor Universitas Ibnu Sina, beliau berfokus pada penguatan tata kelola perguruan tinggi yang unggul, bermartabat, bereputasi nasional dan internasional, serta pengembangan budaya akademik dan kewirausahaan (entrepreneurship) yang berlandaskan Iman dan Taqwa (Imtaq).
+Dalam kepemimpinannya sebagai Rektor Penerbit Yapista Ibnu Sina, beliau berfokus pada penguatan tata kelola perguruan tinggi yang unggul, bermartabat, bereputasi nasional dan internasional, serta pengembangan budaya akademik dan kewirausahaan (entrepreneurship) yang berlandaskan Iman dan Taqwa (Imtaq).
 
 Beliau juga aktif dalam berbagai organisasi profesi keinsinyuran, kolaborasi riset industri, peningkatan mutu tridharma perguruan tinggi, serta perluasan jejaring kemitraan strategis dengan dunia usaha, industri, dan perguruan tinggi di dalam maupun luar negeri.',
     'urutan' => 2,
@@ -107,12 +107,12 @@ Beliau juga aktif dalam berbagai organisasi profesi keinsinyuran, kolaborasi ris
   array (
     'nama' => 'Dr. Fitri Sari Dewi, SKM., M.KKK.',
     'slug' => 'profil-fitri-sari-dewi',
-    'jabatan' => 'Wakil Rektor I Universitas Ibnu Sina (UIS)',
+    'jabatan' => 'Wakil Rektor I Penerbit Yapista Ibnu Sina',
     'baris' => 2,
     'foto' => 'assets/img/pimpinan/fitri-sari-dewi.png',
-    'biografi' => 'Dr. Fitri Sari Dewi, SKM., M.KKK. menjabat sebagai Wakil Rektor I Bidang Akademik Universitas Ibnu Sina (UIS) Batam. Beliau memiliki latar belakang keilmuan di bidang Kesehatan Masyarakat serta Keselamatan dan Kesehatan Kerja (K3).
+    'biografi' => 'Dr. Fitri Sari Dewi, SKM., M.KKK. menjabat sebagai Wakil Rektor I Bidang Akademik Penerbit Yapista Ibnu Sina Batam. Beliau memiliki latar belakang keilmuan di bidang Kesehatan Masyarakat serta Keselamatan dan Kesehatan Kerja (K3).
 
-Sebagai Wakil Rektor I, beliau bertanggung jawab dalam memimpin pelaksanaan dan pengembangan pendidikan, pengajaran, kurikulum berbasis Outcome-Based Education (OBE), serta peningkatan mutu akademik dan akreditasi program studi di lingkungan Universitas Ibnu Sina.
+Sebagai Wakil Rektor I, beliau bertanggung jawab dalam memimpin pelaksanaan dan pengembangan pendidikan, pengajaran, kurikulum berbasis Outcome-Based Education (OBE), serta peningkatan mutu akademik dan akreditasi program studi di lingkungan Penerbit Yapista Ibnu Sina.
 
 Beliau aktif dalam berbagai kegiatan penelitian, publikasi ilmiah, serta pengabdian kepada masyarakat khususnya dalam bidang keselamatan dan kesehatan kerja industri.',
     'urutan' => 3,
@@ -122,16 +122,16 @@ Beliau aktif dalam berbagai kegiatan penelitian, publikasi ilmiah, serta pengabd
   array (
     'nama' => 'Dr. Andi Auliya Ramadhany, SE., M.Ak.',
     'slug' => 'profil-andi-auliya-ramadhany',
-    'jabatan' => 'Wakil Rektor II Universitas Ibnu Sina (UIS)',
+    'jabatan' => 'Wakil Rektor II Penerbit Yapista Ibnu Sina',
     'baris' => 2,
     'foto' => 'assets/img/pimpinan/andi-auliya-ramadhany.png',
-    'biografi' => 'Dr. Andi Auliya Ramadhany, S.E., M.Ak. lahir di Batam pada 25 Maret 1991. Sebagai Wakil Rektor II, beliau bertanggung jawab dalam pengelolaan sumber daya, keuangan, serta pengembangan tata kelola institusi yang efektif, akuntabel, dan berkelanjutan untuk mendukung kemajuan Universitas Ibnu Sina.
+    'biografi' => 'Dr. Andi Auliya Ramadhany, S.E., M.Ak. lahir di Batam pada 25 Maret 1991. Sebagai Wakil Rektor II, beliau bertanggung jawab dalam pengelolaan sumber daya, keuangan, serta pengembangan tata kelola institusi yang efektif, akuntabel, dan berkelanjutan untuk mendukung kemajuan Penerbit Yapista Ibnu Sina.
 
 Memiliki kepakaran di bidang Forensic Accounting, beliau aktif mengembangkan tata kelola yang berlandaskan prinsip transparansi, akuntabilitas, dan profesionalisme. Keahliannya diperkuat dengan keterlibatan sebagai anggota aktif Ikatan Akuntan Indonesia (IAI), yang menjadi wadah untuk terus mengikuti perkembangan profesi sekaligus berkontribusi dalam penguatan dunia akuntansi di Indonesia.
 
 Sebagai representasi generasi akademisi muda, Dr. Andi meyakini bahwa usia muda bukanlah penghalang untuk melahirkan perubahan. Dengan semangat inovasi dan integritas, beliau mendorong terciptanya tata kelola kampus yang adaptif terhadap perkembangan zaman, mampu memanfaatkan teknologi, serta berorientasi pada peningkatan kualitas layanan bagi seluruh sivitas akademika.
 
-Dalam pandangannya, Universitas Ibnu Sina merupakan kampus profesional muda yang berintegritas. Nilai tersebut menjadi fondasi dalam membangun budaya kerja yang menjunjung tinggi kejujuran, tanggung jawab, kompetensi, dan semangat untuk terus berkembang di tengah tantangan dunia pendidikan yang semakin dinamis.
+Dalam pandangannya, Penerbit Yapista Ibnu Sina merupakan kampus profesional muda yang berintegritas. Nilai tersebut menjadi fondasi dalam membangun budaya kerja yang menjunjung tinggi kejujuran, tanggung jawab, kompetensi, dan semangat untuk terus berkembang di tengah tantangan dunia pendidikan yang semakin dinamis.
 
 Beliau juga percaya bahwa setiap individu memiliki potensi untuk berkembang, terlepas dari berbagai keterbatasan yang dimiliki. Bagi Dr. Andi, keberhasilan lahir dari kemauan untuk belajar, bekerja keras, dan menjadikan setiap tantangan sebagai peluang untuk bertumbuh.
 
@@ -145,14 +145,14 @@ Terinspirasi dari kisah Thomas Alva Edison, yang semasa kecil pernah dianggap me
   array (
     'nama' => 'Assoc. Prof. Dr. Sumardin, SE., M.Si.',
     'slug' => 'profil-sumardin',
-    'jabatan' => 'Wakil Rektor III Universitas Ibnu Sina (UIS)',
+    'jabatan' => 'Wakil Rektor III Penerbit Yapista Ibnu Sina',
     'baris' => 2,
     'foto' => 'assets/img/pimpinan/sumardin.png',
-    'biografi' => 'Lahir di Wagola pada 4 Oktober 1975, Dr. Sumardin, S.E., M.Si. mengemban amanah sebagai Wakil Rektor III dengan fokus pada pengembangan kemahasiswaan, kerja sama, dan penguatan tata kelola yang mendukung peningkatan mutu Universitas Ibnu Sina.
+    'biografi' => 'Lahir di Wagola pada 4 Oktober 1975, Dr. Sumardin, S.E., M.Si. mengemban amanah sebagai Wakil Rektor III dengan fokus pada pengembangan kemahasiswaan, kerja sama, dan penguatan tata kelola yang mendukung peningkatan mutu Penerbit Yapista Ibnu Sina.
 
 Di bidang akademik, beliau dipercaya sebagai Asesor Nasional Beban Kerja Dosen (BKD), yang menunjukkan kompetensi dan pengakuan profesional dalam menjaga kualitas pelaksanaan Tri Dharma Perguruan Tinggi.
 
-Kontribusinya juga terlihat melalui keterlibatan aktif dalam berbagai organisasi profesi dan pendidikan, di antaranya sebagai Pengurus APTISI Kepulauan Riau, Pengurus ADI Kepulauan Riau, Pengurus ISEI Kota Batam, Pengurus BAPOMI Kepulauan Riau, serta Ketua BPSMI Kepulauan Riau. Jejaring tersebut menjadi modal penting dalam memperluas kolaborasi dan memperkuat posisi Universitas Ibnu Sina di tingkat regional maupun nasional.
+Kontribusinya juga terlihat melalui keterlibatan aktif dalam berbagai organisasi profesi dan pendidikan, di antaranya sebagai Pengurus APTISI Kepulauan Riau, Pengurus ADI Kepulauan Riau, Pengurus ISEI Kota Batam, Pengurus BAPOMI Kepulauan Riau, serta Ketua BPSMI Kepulauan Riau. Jejaring tersebut menjadi modal penting dalam memperluas kolaborasi dan memperkuat posisi Penerbit Yapista Ibnu Sina di tingkat regional maupun nasional.
 
 Dalam arah pengembangan institusi, Dr. Sumardin menempatkan pencapaian kampus unggul sebagai tujuan utama. Menurutnya, keberhasilan sebuah perguruan tinggi tidak hanya ditentukan oleh kebijakan pimpinan, tetapi juga oleh keterlibatan seluruh sivitas akademika dalam membangun budaya kerja yang produktif, inovatif, dan kolaboratif.
 
@@ -162,7 +162,7 @@ Dosen harus memperoleh ruang yang luas untuk mengembangkan kompetensi, melaksana
 
 Selain penguatan sumber daya manusia, beliau juga memandang kemitraan sebagai faktor penting dalam percepatan kemajuan kampus. Kerja sama dengan pemerintah, dunia usaha, dunia industri, organisasi profesi, dan berbagai institusi pendidikan menjadi langkah strategis untuk memperluas peluang belajar, riset, inovasi, dan pengembangan karier bagi sivitas akademika.
 
-“Mewujudkan kampus unggul adalah tanggung jawab bersama. Dengan semangat kolaborasi, integritas, dan inovasi, saya yakin Universitas Ibnu Sina akan terus berkembang menjadi perguruan tinggi yang berkualitas, berdaya saing, serta memberikan kontribusi nyata bagi masyarakat dan pembangunan bangsa.” Katanya.',
+“Mewujudkan kampus unggul adalah tanggung jawab bersama. Dengan semangat kolaborasi, integritas, dan inovasi, saya yakin Penerbit Yapista Ibnu Sina akan terus berkembang menjadi perguruan tinggi yang berkualitas, berdaya saing, serta memberikan kontribusi nyata bagi masyarakat dan pembangunan bangsa.” Katanya.',
     'urutan' => 5,
     'is_active' => true,
   ),
@@ -173,15 +173,15 @@ Selain penguatan sumber daya manusia, beliau juga memandang kemitraan sebagai fa
     'jabatan' => 'Dekan Fakultas Ekonomi dan Bisnis (FEB)',
     'baris' => 3,
     'foto' => 'assets/img/pimpinan/sabri.png',
-    'biografi' => 'Dr. Sabri, S.E., M.M. lahir di Cimpu pada 4 Mei 1969. Sebagai Dekan Fakultas Ekonomi dan Bisnis Universitas Ibnu Sina, beliau mengemban amanah untuk membangun fakultas yang adaptif terhadap perubahan, unggul dalam tata kelola akademik, serta mampu menghasilkan lulusan yang profesional, berintegritas, dan memiliki daya saing global.
+    'biografi' => 'Dr. Sabri, S.E., M.M. lahir di Cimpu pada 4 Mei 1969. Sebagai Dekan Fakultas Ekonomi dan Bisnis Penerbit Yapista Ibnu Sina, beliau mengemban amanah untuk membangun fakultas yang adaptif terhadap perubahan, unggul dalam tata kelola akademik, serta mampu menghasilkan lulusan yang profesional, berintegritas, dan memiliki daya saing global.
 
-Sebagai akademisi dengan jabatan fungsional Lektor Kepala pada Program Studi Magister Manajemen Universitas Ibnu Sina, Dr. Sabri memiliki rekam jejak yang kuat dalam bidang manajemen sumber daya manusia. Kiprahnya tercermin melalui berbagai hibah penelitian, baik internal maupun eksternal, publikasi ilmiah pada jurnal nasional dan internasional bereputasi, penulisan buku ajar, perolehan Hak Kekayaan Intelektual (HKI), serta berbagai kegiatan pengabdian kepada masyarakat yang memberikan kontribusi nyata bagi pengembangan ilmu pengetahuan dan dunia praktik.
+Sebagai akademisi dengan jabatan fungsional Lektor Kepala pada Program Studi Magister Manajemen Penerbit Yapista Ibnu Sina, Dr. Sabri memiliki rekam jejak yang kuat dalam bidang manajemen sumber daya manusia. Kiprahnya tercermin melalui berbagai hibah penelitian, baik internal maupun eksternal, publikasi ilmiah pada jurnal nasional dan internasional bereputasi, penulisan buku ajar, perolehan Hak Kekayaan Intelektual (HKI), serta berbagai kegiatan pengabdian kepada masyarakat yang memberikan kontribusi nyata bagi pengembangan ilmu pengetahuan dan dunia praktik.
 
 Kepakaran beliau berada pada bidang Sustainable Human Resources, sebuah pendekatan strategis dalam pengelolaan sumber daya manusia yang menempatkan manusia sebagai aset utama organisasi sekaligus faktor penentu keberlanjutan. Pendekatan ini mengintegrasikan dimensi ekonomi, sosial, dan lingkungan untuk membangun organisasi yang tangguh, adaptif, serta mampu menciptakan nilai jangka panjang.
 
 Melalui berbagai penelitian dan karya ilmiah, Dr. Sabri mengembangkan kajian mengenai pengembangan sumber daya manusia, kepemimpinan berkelanjutan, budaya organisasi, pengelolaan talenta, employee engagement, kesejahteraan karyawan, keseimbangan kehidupan kerja, hingga peningkatan kinerja organisasi. Fokus tersebut menjadi landasan dalam mendorong organisasi agar mampu menghadapi transformasi digital, perubahan dunia kerja, dan tuntutan pembangunan berkelanjutan (Sustainable Development Goals).
 
-Di bawah kepemimpinannya, Fakultas Ekonomi dan Bisnis Universitas Ibnu Sina diarahkan menjadi fakultas yang unggul dalam pendidikan, penelitian, dan pengabdian kepada masyarakat dengan mengedepankan tata kelola yang profesional, inovatif, dan berorientasi pada mutu.
+Di bawah kepemimpinannya, Fakultas Ekonomi dan Bisnis Penerbit Yapista Ibnu Sina diarahkan menjadi fakultas yang unggul dalam pendidikan, penelitian, dan pengabdian kepada masyarakat dengan mengedepankan tata kelola yang profesional, inovatif, dan berorientasi pada mutu.
 
 Pengembangan fakultas difokuskan pada peningkatan kualitas sumber daya manusia, penguatan budaya akademik yang produktif, pengembangan riset yang memberikan solusi bagi dunia usaha dan industri, serta peningkatan publikasi ilmiah yang bereputasi. Di saat yang sama, fakultas terus memperluas kemitraan dengan pemerintah, dunia usaha, dunia industri, organisasi profesi, dan perguruan tinggi, baik di tingkat nasional maupun internasional.
 
@@ -202,9 +202,9 @@ Beliau meyakini bahwa pendidikan tinggi harus menjadi ruang lahirnya pemimpin ma
     'jabatan' => 'Dekan Fakultas Sains dan Teknologi (FST)',
     'baris' => 3,
     'foto' => 'assets/img/pimpinan/sanusi.png',
-    'biografi' => 'Ir. Sanusi, ST., M.Eng., Ph.D., IPM. menjabat sebagai Dekan Fakultas Sains dan Teknologi (FST) Universitas Ibnu Sina (UIS) Batam. Beliau menyelesaikan pendidikan doktoral (Ph.D.) di bidang teknik serta menyandang gelar Insinyur Profesional Madya (IPM).
+    'biografi' => 'Ir. Sanusi, ST., M.Eng., Ph.D., IPM. menjabat sebagai Dekan Fakultas Sains dan Teknologi (FST) Penerbit Yapista Ibnu Sina Batam. Beliau menyelesaikan pendidikan doktoral (Ph.D.) di bidang teknik serta menyandang gelar Insinyur Profesional Madya (IPM).
 
-Di bawah kepemimpinan beliau, Fakultas Sains dan Teknologi Universitas Ibnu Sina terus mengembangkan lima program studi unggulan yakni S1 Teknik Industri, S1 Teknik Informatika, S1 Sistem Informasi, S1 Teknik Logistik, dan S1 Teknik Perkapalan.
+Di bawah kepemimpinan beliau, Fakultas Sains dan Teknologi Penerbit Yapista Ibnu Sina terus mengembangkan lima program studi unggulan yakni S1 Teknik Industri, S1 Teknik Informatika, S1 Sistem Informasi, S1 Teknik Logistik, dan S1 Teknik Perkapalan.
 
 Beliau berkomitmen mendorong riset terapan, inovasi teknologi, serta kolaborasi erat antara fakultas dengan dunia usaha dan industri manufaktur, maritim, serta teknologi informasi di tingkat nasional maupun internasional.',
     'urutan' => 7,
@@ -217,7 +217,7 @@ Beliau berkomitmen mendorong riset terapan, inovasi teknologi, serta kolaborasi 
     'jabatan' => 'Dekan Fakultas Ilmu Kesehatan (FIKES)',
     'baris' => 3,
     'foto' => 'assets/img/pimpinan/hengky-oktarizal.png',
-    'biografi' => 'Dr. Hengky Oktarizal, S.KM., M.KM. lahir di Dabo Singkep pada tahun 1990. Sebagai Dekan Fakultas Ilmu Kesehatan Universitas Ibnu Sina, beliau mengemban tanggung jawab dalam mengembangkan pendidikan kesehatan yang adaptif terhadap perubahan zaman, berorientasi pada mutu, serta mampu menjawab kebutuhan masyarakat, khususnya di wilayah industri, kepulauan, dan perbatasan.
+    'biografi' => 'Dr. Hengky Oktarizal, S.KM., M.KM. lahir di Dabo Singkep pada tahun 1990. Sebagai Dekan Fakultas Ilmu Kesehatan Penerbit Yapista Ibnu Sina, beliau mengemban tanggung jawab dalam mengembangkan pendidikan kesehatan yang adaptif terhadap perubahan zaman, berorientasi pada mutu, serta mampu menjawab kebutuhan masyarakat, khususnya di wilayah industri, kepulauan, dan perbatasan.
 
 Memiliki kepakaran di bidang Kesehatan Masyarakat, beliau aktif berkontribusi dalam pengembangan profesi sebagai Majelis Pakar Pengurus Pusat Himpunan Ahli Kesehatan Lingkungan Indonesia (HAKLI). Keterlibatan tersebut memperkuat jejaring akademik sekaligus membuka ruang kolaborasi dalam pengembangan pendidikan, penelitian, dan pengabdian kepada masyarakat.
 
@@ -231,7 +231,7 @@ Bismillahirrahmanirrahim.
 
 Assalamu’alaikum warahmatullahi wabarakatuh.
 
-Fakultas Ilmu Kesehatan Universitas Ibnu Sina hadir untuk menyiapkan tenaga kesehatan yang tidak hanya unggul dalam ilmu pengetahuan, tetapi juga memiliki integritas, kepedulian, dan kemampuan menghadapi perubahan yang terus berkembang. Dunia kesehatan membutuhkan sumber daya manusia yang mampu berpikir kritis, bekerja secara profesional, dan memberikan solusi bagi masyarakat.
+Fakultas Ilmu Kesehatan Penerbit Yapista Ibnu Sina hadir untuk menyiapkan tenaga kesehatan yang tidak hanya unggul dalam ilmu pengetahuan, tetapi juga memiliki integritas, kepedulian, dan kemampuan menghadapi perubahan yang terus berkembang. Dunia kesehatan membutuhkan sumber daya manusia yang mampu berpikir kritis, bekerja secara profesional, dan memberikan solusi bagi masyarakat.
 
 Karena itu, kami terus membangun lingkungan akademik yang mendorong lahirnya inovasi, memperkuat budaya riset, meningkatkan kualitas pembelajaran, serta memperluas kolaborasi dengan berbagai mitra. Kami percaya bahwa pendidikan yang berkualitas harus mampu menghasilkan lulusan yang siap berkarya sekaligus memberikan manfaat bagi masyarakat.
 
@@ -239,7 +239,7 @@ Saya mengajak seluruh dosen, tenaga kependidikan, mahasiswa, dan mitra untuk men
 
 Kepada para mahasiswa, manfaatkan setiap kesempatan selama menempuh pendidikan untuk mengembangkan kompetensi, memperluas pengalaman, serta membangun karakter kepemimpinan. Jadilah insan kesehatan yang tidak hanya menguasai ilmu, tetapi juga memiliki empati, semangat melayani, dan kepedulian terhadap persoalan yang dihadapi masyarakat.
 
-Keberhasilan fakultas merupakan hasil kerja bersama. Dengan semangat kolaborasi, inovasi, dan perbaikan berkelanjutan, saya yakin Fakultas Ilmu Kesehatan Universitas Ibnu Sina akan terus berkembang menjadi pusat pendidikan kesehatan yang unggul dan memberikan kontribusi nyata bagi pembangunan kesehatan Indonesia.
+Keberhasilan fakultas merupakan hasil kerja bersama. Dengan semangat kolaborasi, inovasi, dan perbaikan berkelanjutan, saya yakin Fakultas Ilmu Kesehatan Penerbit Yapista Ibnu Sina akan terus berkembang menjadi pusat pendidikan kesehatan yang unggul dan memberikan kontribusi nyata bagi pembangunan kesehatan Indonesia.
 
 “Ilmu menjadikan kita cerdas, integritas menjadikan kita dipercaya, dan pengabdian menjadikan kita bermakna.”
 
@@ -260,7 +260,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'Rektorat',
     'no_urut' => 1,
     'nama' => 'Dr. Sudianto, SE., M.Si',
-    'jabatan' => 'Ka. Senat Universitas Ibnu Sina',
+    'jabatan' => 'Ka. Senat Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   1 => 
@@ -268,7 +268,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'Rektorat',
     'no_urut' => 2,
     'nama' => 'Ir. Hanafi, S.Kom., M.Kom',
-    'jabatan' => 'Sekretaris Senat UIS',
+    'jabatan' => 'Sekretaris Senat Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   2 => 
@@ -556,7 +556,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'Rektorat',
     'no_urut' => 38,
     'nama' => 'Raga Prasandi, SE',
-    'jabatan' => 'Staf Humas UIS',
+    'jabatan' => 'Staf Humas Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   38 => 
@@ -564,7 +564,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'Rektorat',
     'no_urut' => 39,
     'nama' => 'Taslimahudin, S.Sos., M.C.S',
-    'jabatan' => 'Staf Website UIS',
+    'jabatan' => 'Staf Website Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   39 => 
@@ -580,7 +580,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'Rektorat',
     'no_urut' => 41,
     'nama' => 'Amirullah, S.Kom., MM',
-    'jabatan' => 'Kabid Kerjasama UIS',
+    'jabatan' => 'Kabid Kerjasama Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   41 => 
@@ -844,7 +844,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.',
     'kategori' => 'FEB',
     'no_urut' => 13,
     'nama' => 'Mohammad Firnanda, ST',
-    'jabatan' => 'Humas dan Publikasi Web UIS',
+    'jabatan' => 'Humas dan Publikasi Web Penerbit Yapista Ibnu Sina',
     'is_active' => true,
   ),
   74 => 

@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Templat & Layanan Desain Grafis — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Pusat templat desain grafis resmi Universitas Ibnu Sina (UIS) Batam. Templat LED Auditorium, Ruang Sidang, Rapat Dekanat, Banner & Spanduk siap pakai di Canva.')
-@section('meta_keywords', 'desain grafis uis, templat canva uis, template led auditorium uis, spanduk uis, humas uis desain')
+@section('title', 'Templat & Layanan Desain Grafis — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Pusat templat desain grafis resmi Penerbit Yapista Ibnu Sina Batam. Templat LED Auditorium, Ruang Sidang, Rapat Dekanat, Banner & Spanduk siap pakai di Canva.')
+@section('meta_keywords', 'desain grafis penerbit yapista ibnu sina, templat canva penerbit yapista ibnu sina, template led auditorium penerbit yapista ibnu sina, spanduk penerbit yapista ibnu sina, humas penerbit yapista ibnu sina desain')
 
 @section('content')
 @php
@@ -14,7 +14,7 @@
       }
   }
   $defaultWaUrl = !empty($cleanWa) 
-      ? 'https://wa.me/' . $cleanWa . '?text=' . rawurlencode('Halo Tim Humas UIS, saya ingin memesan kebutuhan desain grafis baru yang belum tersedia di templat.') 
+      ? 'https://wa.me/' . $cleanWa . '?text=' . rawurlencode('Halo Tim Humas Penerbit Yapista Ibnu Sina, saya ingin memesan kebutuhan desain grafis baru yang belum tersedia di templat.') 
       : route('homepage.kontak');
 
   $orderWaUrl = !empty($setting->order_box_wa_url) ? $setting->order_box_wa_url : $defaultWaUrl;
@@ -621,7 +621,7 @@
             <span class="highlight-yellow">{{ $setting->hero_highlight ?? 'Siap Digunakan !' }}</span>
           </h1>
           <p class="dg-hero-subtitle">
-            {{ $setting->hero_subtitle ?? 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Universitas Ibnu Sina.' }}
+            {{ $setting->hero_subtitle ?? 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Penerbit Yapista Ibnu Sina.' }}
           </p>
         </div>
 
@@ -633,7 +633,7 @@
             </div>
             <div class="dg-order-card-body">
               <p class="dg-order-card-text">
-                {{ $setting->order_box_text ?? 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi UIS siap membantu mewujudkannya.' }}
+                {{ $setting->order_box_text ?? 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi Penerbit Yapista Ibnu Sina siap membantu mewujudkannya.' }}
               </p>
               <a href="{{ $orderWaUrl }}" target="_blank" class="dg-btn-gold">
                 <i class="bi bi-whatsapp me-1"></i> {{ $setting->order_box_btn_text ?? 'Pesan Sekarang' }}
@@ -738,7 +738,7 @@
           <div class="dg-card-preview" style="@if(!empty($tpl['gambar_preview'])) background: linear-gradient(rgba(0,0,0,0.20), rgba(0,0,0,0.50)), url('{{ $tpl['gambar_preview'] }}') center/cover no-repeat; @else background: {{ $tpl['color'] }}; @endif">
             <span class="dg-card-preview-badge">{{ $tpl['badge'] }}</span>
             <div class="dg-card-preview-header">
-              <i class="bi bi-mortarboard-fill me-1"></i> UIS HUMAS
+              <i class="bi bi-mortarboard-fill me-1"></i> PENERBIT YAPISTA IBNU SINA HUMAS
             </div>
             <div class="dg-card-preview-body">
               {{ $tpl['title'] }}

@@ -38,7 +38,7 @@
                                name="judul"
                                class="form-control @error('judul') is-invalid @enderror"
                                value="{{ old('judul') }}"
-                               placeholder="Contoh: Formulir PPID, Siaran Pers, Booklet Profil UIS, dsb">
+                               placeholder="Contoh: Formulir PPID, Siaran Pers, Booklet Profil Penerbit Yapista Ibnu Sina, dsb">
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

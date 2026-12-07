@@ -134,7 +134,7 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold small">Lokasi Gedung / Lantai</label>
-                                <input type="text" name="lokasi" class="form-control" value="{{ old('lokasi', 'Kampus Terpadu Universitas Ibnu Sina, Batam') }}" placeholder="Contoh: Gedung B Lantai 2">
+                                <input type="text" name="lokasi" class="form-control" value="{{ old('lokasi', 'Kampus Terpadu Penerbit Yapista Ibnu Sina, Batam') }}" placeholder="Contoh: Gedung B Lantai 2">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold small">Jam Operasional</label>
@@ -142,7 +142,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold small">Kepala Lab / Penanggung Jawab</label>
-                                <input type="text" name="penanggung_jawab" class="form-control" value="{{ old('penanggung_jawab', 'Unit Pengelola Laboratorium & Sarana UIS') }}">
+                                <input type="text" name="penanggung_jawab" class="form-control" value="{{ old('penanggung_jawab', 'Unit Pengelola Laboratorium & Sarana Penerbit Yapista Ibnu Sina') }}">
                             </div>
                         </div>
 

@@ -161,7 +161,7 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label small fw-bold mb-1">Jabatan <span class="text-danger">*</span></label>
-                    <input type="text" name="jabatan" class="form-control form-control-sm" placeholder="Contoh: Ka. Senat Universitas Ibnu Sina" required>
+                    <input type="text" name="jabatan" class="form-control form-control-sm" placeholder="Contoh: Ka. Senat Penerbit Yapista Ibnu Sina" required>
                 </div>
                 <div class="col-md-2">
                     <button type="submit" class="btn btn-sm btn-success w-100 fw-semibold" style="background: #046B26; border-color: #046B26;">

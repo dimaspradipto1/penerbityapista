@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Organisasi & Kegiatan Mahasiswa — Universitas Ibnu Sina')
-@section('meta_description', 'Daftar Lembaga, Organisasi Mahasiswa (BEM, HIMA, UKM, Komunitas), serta wadah kreativitas dan kegiatan mahasiswa UIS Universitas Ibnu Sina.')
+@section('title', 'Organisasi & Kegiatan Mahasiswa — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Daftar Lembaga, Organisasi Mahasiswa (BEM, HIMA, UKM, Komunitas), serta wadah kreativitas dan kegiatan mahasiswa Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <!-- HERO SECTION -->
@@ -111,7 +111,7 @@
                 </div>
 
                 <div class="ormawa-desc">
-                  {{ strip_tags($item->deskripsi ?: ($item->visi ?: 'Lembaga kemahasiswaan Universitas Ibnu Sina.')) }}
+                  {{ strip_tags($item->deskripsi ?: ($item->visi ?: 'Lembaga kemahasiswaan Penerbit Yapista Ibnu Sina.')) }}
                 </div>
               </div>
 

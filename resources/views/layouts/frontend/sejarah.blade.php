@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Sejarah & Milestone — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Sejarah perjalanan, pendirian, dan tonggak sejarah milestone Universitas Ibnu Sina.')
-@section('meta_keywords', 'sejarah uis, milestone universitas ibnu sina, pendirian universitas ibnu sina')
+@section('title', 'Sejarah & Milestone — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Sejarah perjalanan, pendirian, dan tonggak sejarah milestone Penerbit Yapista Ibnu Sina.')
+@section('meta_keywords', 'sejarah penerbit yapista ibnu sina, milestone penerbit yapista ibnu sina, pendirian penerbit yapista ibnu sina')
 
 @section('content')
 
@@ -28,8 +28,8 @@
         </h2>
         <div class="divider-line"></div>
         <div class="section-desc" style="text-align: justify; line-height: 1.85; color: #4a5568;">
-          <div class="mb-3" style="white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_deskripsi_1 ?: 'Universitas Ibnu Sina (UIS) Batam berdiri dari tonggak sejarah panjang pengabdian Yayasan Pendidikan Ibnu Sina Batam (YAPISNA) sejak tahun 1993 dalam memajukan kualitas sumber daya manusia di kawasan strategis perbatasan Kepulauan Riau.') }}</div>
-          <div style="white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_deskripsi_2 ?: 'Melalui penggabungan tiga institusi pendidikan tinggi terkemuka—Sekolah Tinggi Teknik (STT), Sekolah Tinggi Ilmu Ekonomi (STIE), dan Sekolah Tinggi Ilmu Kesehatan (STIKES)—lembaga ini resmi bertransformasi menjadi Universitas Ibnu Sina berdasarkan Surat Keputusan Menristekdikti RI. Kini UIS menaungi Fakultas Teknik, Fakultas Ekonomi & Bisnis (FEB), Fakultas Ilmu Kesehatan (FIKES), dan Program Pascasarjana.') }}</div>
+          <div class="mb-3" style="white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_deskripsi_1 ?: 'Penerbit Yapista Ibnu Sina Batam berdiri dari tonggak sejarah panjang pengabdian Yayasan Pendidikan Ibnu Sina Batam (YAPISNA) sejak tahun 1993 dalam memajukan kualitas sumber daya manusia di kawasan strategis perbatasan Kepulauan Riau.') }}</div>
+          <div style="white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_deskripsi_2 ?: 'Melalui penggabungan tiga institusi pendidikan tinggi terkemuka—Sekolah Tinggi Teknik (STT), Sekolah Tinggi Ilmu Ekonomi (STIE), dan Sekolah Tinggi Ilmu Kesehatan (STIKES)—lembaga ini resmi bertransformasi menjadi Penerbit Yapista Ibnu Sina berdasarkan Surat Keputusan Menristekdikti RI. Kini Penerbit Yapista Ibnu Sina menaungi Fakultas Teknik, Fakultas Ekonomi & Bisnis (FEB), Fakultas Ilmu Kesehatan (FIKES), dan Program Pascasarjana.') }}</div>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
 
             {{-- Narasi Utama --}}
             <div class="p-3 rounded-3 mb-4" style="background: #f8faf9; border-left: 4px solid #046B26; border-top: 1px solid #eef5f0; border-right: 1px solid #eef5f0; border-bottom: 1px solid #eef5f0;">
-              <div class="mb-0" style="font-size: 14.5px; line-height: 1.85; color: #2d3748; text-align: justify; white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_card_narasi ?: 'Setiap fase perkembangan Universitas Ibnu Sina diarahkan untuk memperkuat mutu pembelajaran berbasis teknologi informasi, riset terapan bernilai guna bagi industri manufaktur dan maritim, serta membentuk lulusan berjiwa entrepreneur berbasis Imtaq.') }}</div>
+              <div class="mb-0" style="font-size: 14.5px; line-height: 1.85; color: #2d3748; text-align: justify; white-space: pre-wrap;">{{ \App\Models\Milestone::cleanTextWithLineBreaks($about?->sejarah_card_narasi ?: 'Setiap fase perkembangan Penerbit Yapista Ibnu Sina diarahkan untuk memperkuat mutu pembelajaran berbasis teknologi informasi, riset terapan bernilai guna bagi industri manufaktur dan maritim, serta membentuk lulusan berjiwa entrepreneur berbasis Imtaq.') }}</div>
             </div>
 
             {{-- Pilar Fokus Institusi --}}
@@ -87,7 +87,7 @@
       <h2 class="section-title">Milestone & <em>Tonggak Sejarah</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Catatan pencapaian dan peristiwa penting dalam perjalanan Universitas Ibnu Sina UIS.
+        Catatan pencapaian dan peristiwa penting dalam perjalanan PENERBIT YAPISTA IBNU SINA UIS.
       </p>
     </div>
 

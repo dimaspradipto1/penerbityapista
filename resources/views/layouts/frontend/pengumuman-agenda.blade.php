@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Pengumuman & Agenda Akademik — Universitas Ibnu Sina')
-@section('meta_description', 'Informasi pengumuman resmi akademik dan jadwal agenda kegiatan sivitas akademika Universitas Ibnu Sina Batam.')
+@section('title', 'Pengumuman & Agenda Akademik — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Informasi pengumuman resmi akademik dan jadwal agenda kegiatan sivitas akademika Penerbit Yapista Ibnu Sina Batam.')
 
 @section('content')
 <style>

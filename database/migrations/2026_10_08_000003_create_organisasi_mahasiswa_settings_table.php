@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('organisasi_mahasiswa_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('badge_teks')->nullable()->default('LEMBAGA KEMAHASISWAAN · UIS');
-            $table->string('judul')->nullable()->default('Kiprah & Kepemimpinan Mahasiswa UIS');
+            $table->string('badge_teks')->nullable()->default('LEMBAGA KEMAHASISWAAN · Penerbit Yapista Ibnu Sina');
+            $table->string('judul')->nullable()->default('Kiprah & Kepemimpinan Mahasiswa Penerbit Yapista Ibnu Sina');
             $table->string('judul_highlight')->nullable()->default('Kepemimpinan');
             $table->text('deskripsi')->nullable();
             $table->string('tombol_teks')->nullable()->default('Jelajahi Semua Organisasi');

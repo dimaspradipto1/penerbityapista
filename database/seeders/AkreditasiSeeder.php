@@ -15,7 +15,7 @@ class AkreditasiSeeder extends Seeder
     {
         // 1. Akreditasi Institusi / Universitas
         Akreditasi::updateOrCreate(
-            ['tingkat' => 'universitas', 'nama' => 'Universitas Ibnu Sina (UIS)'],
+            ['tingkat' => 'universitas', 'nama' => 'Penerbit Yapista Ibnu Sina'],
             [
                 'kategori_label' => 'Institusi',
                 'jenjang' => 'Institusi',

@@ -28,7 +28,7 @@
                         </div>
                         <div>
                             <h5 class="mb-0 fw-bold" style="color: #2b2f32; font-size: 16px;">Pengaturan Integrasi SIHUMAS</h5>
-                            <small class="text-muted">Konfigurasi tautan Sistem Informasi Humas daring Universitas Ibnu Sina</small>
+                            <small class="text-muted">Konfigurasi tautan Sistem Informasi Humas daring Penerbit Yapista Ibnu Sina</small>
                         </div>
                     </div>
                     <a href="{{ route('layanan-humas.index') }}" class="btn btn-outline-secondary btn-sm">
@@ -44,7 +44,7 @@
                         <div>
                             <h6 class="fw-bold mb-1 text-success" style="font-size: 14px;">Portal Pelayanan Terpadu Humas</h6>
                             <p class="mb-0 text-muted small" style="line-height: 1.5;">
-                                Layanan <strong>Permintaan Rilis Berita</strong> dan <strong>Pendampingan Acara</strong> Universitas Ibnu Sina terpusat secara daring melalui sistem aplikasi <strong>SIHUMAS</strong>. Pengunjung di Beranda Humas akan langsung diarahkan ke portal tersebut.
+                                Layanan <strong>Permintaan Rilis Berita</strong> dan <strong>Pendampingan Acara</strong> Penerbit Yapista Ibnu Sina terpusat secara daring melalui sistem aplikasi <strong>SIHUMAS</strong>. Pengunjung di Beranda Humas akan langsung diarahkan ke portal tersebut.
                             </p>
                         </div>
                     </div>
@@ -158,7 +158,7 @@
                                       name="deskripsi"
                                       rows="3"
                                       class="form-control @error('deskripsi') is-invalid @enderror"
-                                      placeholder="Sistem Informasi Humas Universitas Ibnu Sina">{{ old('deskripsi', $item->deskripsi) }}</textarea>
+                                      placeholder="Sistem Informasi Humas Penerbit Yapista Ibnu Sina">{{ old('deskripsi', $item->deskripsi) }}</textarea>
                             <div class="form-text text-muted small">Deskripsi ringkas mengenai fungsi sistem ini.</div>
                             @error('deskripsi')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -214,7 +214,7 @@
                         <div class="d-inline-flex p-3 rounded-circle bg-success text-white mb-2 shadow-sm">
                             <i class="bi bi-globe2 fs-2"></i>
                         </div>
-                        <h6 class="fw-bold text-dark mb-1">SIHUMAS UIS</h6>
+                        <h6 class="fw-bold text-dark mb-1">SIHUMAS PENERBIT YAPISTA IBNU SINA</h6>
                         <span class="badge bg-success-subtle text-success border border-success-subtle mb-2">
                             <i class="bi bi-check-circle-fill me-1"></i> Sistem Terhubung
                         </span>
@@ -516,7 +516,7 @@
                                 <div class="mb-3">
                                     <label for="poin_bantuan" class="form-label fw-bold text-dark small">Poin-poin Bantuan Humas (Pisahkan dengan baris baru Enter)</label>
                                     <textarea id="poin_bantuan" name="poin_bantuan" rows="5" class="form-control"
-                                              placeholder="Dokumentasi foto & video acara&#10;Peliputan berita kegiatan&#10;Publikasi ke media massa & website UIS">{{ old('poin_bantuan', is_array($pendampinganAcaraSetting->poin_bantuan) ? implode("\n", $pendampinganAcaraSetting->poin_bantuan) : $pendampinganAcaraSetting->poin_bantuan) }}</textarea>
+                                              placeholder="Dokumentasi foto & video acara&#10;Peliputan berita kegiatan&#10;Publikasi ke media massa & website Penerbit Yapista Ibnu Sina">{{ old('poin_bantuan', is_array($pendampinganAcaraSetting->poin_bantuan) ? implode("\n", $pendampinganAcaraSetting->poin_bantuan) : $pendampinganAcaraSetting->poin_bantuan) }}</textarea>
                                 </div>
 
                                 <div class="mb-3">

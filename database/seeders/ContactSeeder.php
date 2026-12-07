@@ -20,7 +20,7 @@ class ContactSeeder extends Seeder
             'map' => '<iframe src="https://www.google.com/maps?q=Universitas+Ibnu+Sina+Batam&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>',
             'no_wa' => '6281234567890',
             'email' => 'info@uis.ac.id',
-            'alamat' => 'Kampus Terpadu Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam, Kepulauan Riau',
+            'alamat' => 'Kampus Terpadu Penerbit Yapista Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam, Kepulauan Riau',
         ]);
     }
 }

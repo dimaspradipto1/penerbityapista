@@ -100,7 +100,7 @@
                                        name="subjudul"
                                        class="form-control @error('subjudul') is-invalid @enderror"
                                        value="{{ old('subjudul', $pmb->subjudul) }}"
-                                       placeholder="Tahun Akademik 2026/2027 — Universitas Ibnu Sina">
+                                       placeholder="Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina">
                                 @error('subjudul')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

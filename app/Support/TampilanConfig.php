@@ -43,12 +43,12 @@ class TampilanConfig
     {
         return [
             'hijau-uis' => [
-                'label' => 'Hijau Khas UIS (Default)',
+                'label' => 'Hijau Khas Penerbit Yapista Ibnu Sina (Default)',
                 'header' => ['nav_bg' => '#046b26', 'nav_text' => '#ffffff', 'nav_accent' => '#fed802', 'pmb_bg' => '#ffffff', 'pmb_text' => '#046b26', 'lang_visible' => true, 'lang_bg' => '#2e743b', 'lang_text' => '#ffffff', 'lang_border' => '#d6bd36'],
                 'footer' => ['footer_bg' => '#023814', 'footer_text' => '#e2efe6', 'footer_heading' => '#ffffff', 'footer_accent' => '#fed802'],
             ],
             'kuning-uis' => [
-                'label' => 'Kuning UIS Elegan',
+                'label' => 'Kuning Penerbit Yapista Ibnu Sina Elegan',
                 'header' => ['nav_bg' => '#f6df68', 'nav_text' => '#174b2b', 'nav_accent' => '#14532d', 'pmb_bg' => '#14532d', 'pmb_text' => '#ffffff', 'lang_visible' => true, 'lang_bg' => '#fff3b0', 'lang_text' => '#174b2b', 'lang_border' => '#14532d'],
                 'footer' => ['footer_bg' => '#174b2b', 'footer_text' => '#e5eee7', 'footer_heading' => '#ffffff', 'footer_accent' => '#f6df68'],
             ],
@@ -58,7 +58,7 @@ class TampilanConfig
                 'footer' => ['footer_bg' => '#103922', 'footer_text' => '#e2ece4', 'footer_heading' => '#ffffff', 'footer_accent' => '#e7c65a'],
             ],
             'putih-bersih' => [
-                'label' => 'Putih Bersih UIS',
+                'label' => 'Putih Bersih Penerbit Yapista Ibnu Sina',
                 'header' => ['nav_bg' => '#f7faf7', 'nav_text' => '#174b2b', 'nav_accent' => '#c7a928', 'pmb_bg' => '#174b2b', 'pmb_text' => '#ffffff', 'lang_visible' => true, 'lang_bg' => '#edf4ee', 'lang_text' => '#174b2b', 'lang_border' => '#c7a928'],
                 'footer' => ['footer_bg' => '#edf4ee', 'footer_text' => '#365342', 'footer_heading' => '#174b2b', 'footer_accent' => '#b89b22'],
             ],
@@ -68,7 +68,7 @@ class TampilanConfig
                 'footer' => ['footer_bg' => '#0d3025', 'footer_text' => '#dce9e2', 'footer_heading' => '#ffffff', 'footer_accent' => '#e8d36b'],
             ],
             'hijau-zamrud' => [
-                'label' => 'Zamrud & Kuning UIS',
+                'label' => 'Zamrud & Kuning Penerbit Yapista Ibnu Sina',
                 'header' => ['nav_bg' => '#08634d', 'nav_text' => '#ffffff', 'nav_accent' => '#f2d45c', 'pmb_bg' => '#ffffff', 'pmb_text' => '#08634d', 'lang_visible' => true, 'lang_bg' => '#18745d', 'lang_text' => '#ffffff', 'lang_border' => '#f2d45c'],
                 'footer' => ['footer_bg' => '#064536', 'footer_text' => '#e0eee8', 'footer_heading' => '#ffffff', 'footer_accent' => '#f2d45c'],
             ],
@@ -87,13 +87,13 @@ class TampilanConfig
         return [
             'header' => array_merge([
                 'logo' => null,
-                'judul' => 'UNIVERSITAS IBNU SINA',
+                'judul' => 'PENERBIT YAPISTA IBNU SINA',
                 'subjudul' => '',
                 'lang_visible' => true,
             ], $preset['header']),
             'footer' => array_merge([
-                'deskripsi' => 'Universitas Ibnu Sina (UIS) Batam — Kampusnya Profesional Muda. Berkomitmen menyelenggarakan pendidikan tinggi unggul, bermartabat, bereputasi nasional dan internasional serta berjiwa entrepreneur berbasis Imtaq.',
-                'copyright' => 'Universitas Ibnu Sina (UIS). All rights reserved.',
+                'deskripsi' => 'Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda. Berkomitmen menyelenggarakan pendidikan tinggi unggul, bermartabat, bereputasi nasional dan internasional serta berjiwa entrepreneur berbasis Imtaq.',
+                'copyright' => 'Penerbit Yapista Ibnu Sina. All rights reserved.',
                 'jam_operasional' => 'Senin – Sabtu: 08.00 – 17.00 WIB',
             ], $preset['footer']),
             'layout' => $sections,
@@ -141,7 +141,7 @@ class TampilanConfig
             'header' => (object) array_merge($header, [
                 'logo_url' => ! empty($header['logo']) && Storage::disk('public')->exists($header['logo'])
                     ? asset('storage/'.$header['logo'])
-                    : asset('assets/img/logouis.png'),
+                    : asset('assets/img/logoyapista.png'),
             ]),
             'footer' => (object) $data['footer'],
             'layout' => $data['layout'],

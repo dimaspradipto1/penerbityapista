@@ -83,7 +83,7 @@
                             </label>
                             <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
                                 <option value="" disabled {{ old('kategori') ? '' : 'selected' }}>-- Pilih Kategori --</option>
-                                <option value="Alumni" {{ old('kategori') === 'Alumni' ? 'selected' : '' }}>Alumni UIS</option>
+                                <option value="Alumni" {{ old('kategori') === 'Alumni' ? 'selected' : '' }}>Alumni Penerbit Yapista Ibnu Sina</option>
                                 <option value="Mahasiswa" {{ old('kategori') === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa Aktif</option>
                                 <option value="Mitra Industri" {{ old('kategori') === 'Mitra Industri' ? 'selected' : '' }}>Mitra Dunia Usaha & Industri (DUDI)</option>
                                 <option value="Dosen & Staff" {{ old('kategori') === 'Dosen & Staff' ? 'selected' : '' }}>Dosen & Tenaga Kependidikan</option>
@@ -121,7 +121,7 @@
                                   name="pesan"
                                   class="form-control @error('pesan') is-invalid @enderror"
                                   rows="4"
-                                  placeholder="Tuliskan testimoni pengalaman belajar, perkuliahan di Universitas Ibnu Sina, bimbingan dosen, suasana kampus, atau kemudahan berkarir..."
+                                  placeholder="Tuliskan testimoni pengalaman belajar, perkuliahan di Penerbit Yapista Ibnu Sina, bimbingan dosen, suasana kampus, atau kemudahan berkarir..."
                                   required>{{ old('pesan') }}</textarea>
                         @error('pesan')
                             <div class="invalid-feedback">{{ $message }}</div>

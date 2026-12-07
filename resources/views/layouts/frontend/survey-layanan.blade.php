@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($setting->judul_hero ?? 'Survey Layanan') . ' — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Kuesioner evaluasi dan survei kepuasan layanan Biro Humas & Informasi Universitas Ibnu Sina (UIS) Batam.')
-@section('meta_keywords', 'survei layanan uis, survei kepuasan humas uis, kuesioner evaluasi uis batam')
+@section('title', ($setting->judul_hero ?? 'Survey Layanan') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Kuesioner evaluasi dan survei kepuasan layanan Biro Humas & Informasi Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'survei layanan penerbit yapista ibnu sina, survei kepuasan humas penerbit yapista ibnu sina, kuesioner evaluasi penerbit yapista ibnu sina batam')
 
 @section('content')
 <style>
@@ -118,7 +118,7 @@
 
 <div class="survey-page pb-5">
 
-  {{-- HERO BANNER (Konsisten dengan Standar Hero UIS) --}}
+  {{-- HERO BANNER (Konsisten dengan Standar Hero Penerbit Yapista Ibnu Sina) --}}
   @include('layouts.frontend.components.breadcrumb-hero', [
       'pageKey' => 'survey-layanan',
       'heroClass' => 'page-hero-banner'

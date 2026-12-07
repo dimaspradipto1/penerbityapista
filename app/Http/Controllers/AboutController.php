@@ -55,7 +55,7 @@ class AboutController extends Controller
     }
 
     /**
-     * Profil "Tentang UIS" hanya satu data, jadi menu langsung membuka form sunting.
+     * Profil "Tentang Penerbit Yapista Ibnu Sina" hanya satu data, jadi menu langsung membuka form sunting.
      */
     public function index(): View
     {
@@ -81,7 +81,7 @@ class AboutController extends Controller
     private function singleton(): About
     {
         return About::orderBy('id')->first()
-            ?? About::create(['judul_profil' => 'UNIVERSITAS IBNU SINA']);
+            ?? About::create(['judul_profil' => 'PENERBIT YAPISTA IBNU SINA']);
     }
 
     public function store(AboutRequest $request): RedirectResponse
@@ -177,7 +177,7 @@ class AboutController extends Controller
 
     public function destroy(About $about): RedirectResponse
     {
-        // Profil tunggal tidak dihapus agar halaman Tentang UIS tidak kosong
+        // Profil tunggal tidak dihapus agar halaman Tentang Penerbit Yapista Ibnu Sina tidak kosong
         return redirect()->route('about.index');
     }
 }

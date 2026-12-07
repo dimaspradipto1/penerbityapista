@@ -49,7 +49,7 @@
                                name="nama"
                                class="form-control @error('nama') is-invalid @enderror"
                                value="{{ old('nama', $layananTerkait->nama) }}"
-                               placeholder="Contoh: SIAKAD UIS / SISTER / SINTA / EDLINK"
+                               placeholder="Contoh: SIAKAD PENERBIT YAPISTA IBNU SINA / SISTER / SINTA / EDLINK"
                                required>
                         <div class="form-text">Nama singkat sistem atau aplikasi yang ditampilkan dengan huruf tebal pada kartu.</div>
                         @error('nama')
@@ -87,7 +87,7 @@
                                   name="deskripsi"
                                   class="form-control @error('deskripsi') is-invalid @enderror"
                                   rows="2"
-                                  placeholder="Contoh: Sistem Informasi Akademik Terpadu Mahasiswa dan Dosen UIS">{{ old('deskripsi', $layananTerkait->deskripsi) }}</textarea>
+                                  placeholder="Contoh: Sistem Informasi Akademik Terpadu Mahasiswa dan Dosen Penerbit Yapista Ibnu Sina">{{ old('deskripsi', $layananTerkait->deskripsi) }}</textarea>
                         <div class="form-text">Deskripsi singkat sistem (opsional, tampil pada tabel admin dan tooltip).</div>
                         @error('deskripsi')
                             <div class="invalid-feedback">{{ $message }}</div>

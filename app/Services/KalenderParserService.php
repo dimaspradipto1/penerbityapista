@@ -87,7 +87,7 @@ class KalenderParserService
                             $currentSemester = 'Genap';
                         }
 
-                        // Tabel Kalender UIS memiliki kolom: [Nama Kegiatan] | [Tanggal] atau [No] | [Nama Kegiatan] | [Tanggal]
+                        // Tabel Kalender Penerbit Yapista Ibnu Sina memiliki kolom: [Nama Kegiatan] | [Tanggal] atau [No] | [Nama Kegiatan] | [Tanggal]
                         if (count($cellTexts) >= 2) {
                             $kegiatan = '';
                             $tanggalStr = '';
@@ -401,7 +401,7 @@ class KalenderParserService
     }
 
     /**
-     * Daftar lengkap kegiatan resmi Kalender Akademik UIS (Persis SK Rektor No. 481/UIS.R/SK/VII/2026)
+     * Daftar lengkap kegiatan resmi Kalender Akademik Penerbit Yapista Ibnu Sina (Persis SK Rektor No. 481/UIS.R/SK/VII/2026)
      */
     public function getDefaultAcademicEvents(): array
     {
@@ -409,7 +409,7 @@ class KalenderParserService
             // Semester Gasal 2026/2027 (Juli - Agustus & Semester Gasal Aktif)
             [
                 'semester' => 'Ganjil',
-                'kegiatan' => 'Family Gathering Universitas Ibnu Sina',
+                'kegiatan' => 'Family Gathering Penerbit Yapista Ibnu Sina',
                 'tanggal_mulai' => '2026-08-01',
                 'tanggal_selesai' => '2026-08-02',
                 'kategori' => 'Kemahasiswaan',
@@ -485,7 +485,7 @@ class KalenderParserService
                 'tanggal_mulai' => '2026-08-21',
                 'tanggal_selesai' => '2026-08-23',
                 'kategori' => 'Kemahasiswaan',
-                'keterangan' => '21 - 23 Agustus 2026 di Kampus UIS',
+                'keterangan' => '21 - 23 Agustus 2026 di Kampus Penerbit Yapista Ibnu Sina',
                 'is_active' => true,
             ],
             [
@@ -508,7 +508,7 @@ class KalenderParserService
             ],
             [
                 'semester' => 'Ganjil',
-                'kegiatan' => 'Pleno Rencana Kerja Anggaran Tahunan (RKAT) UIS',
+                'kegiatan' => 'Pleno Rencana Kerja Anggaran Tahunan (RKAT) Penerbit Yapista Ibnu Sina',
                 'tanggal_mulai' => '2026-08-26',
                 'tanggal_selesai' => '2026-08-26',
                 'kategori' => 'Akademik',
@@ -663,11 +663,11 @@ class KalenderParserService
             ],
             [
                 'semester' => 'Genap',
-                'kegiatan' => 'Wisuda & Yudisium Sarjana & Pascasarjana UIS',
+                'kegiatan' => 'Wisuda & Yudisium Sarjana & Pascasarjana Penerbit Yapista Ibnu Sina',
                 'tanggal_mulai' => '2027-08-21',
                 'tanggal_selesai' => '2027-08-21',
                 'kategori' => 'Wisuda',
-                'keterangan' => 'Sidang Senat Terbuka Wisuda UIS Batam',
+                'keterangan' => 'Sidang Senat Terbuka Wisuda Penerbit Yapista Ibnu Sina Batam',
                 'is_active' => true,
             ],
         ];

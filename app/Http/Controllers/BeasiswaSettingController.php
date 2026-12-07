@@ -18,10 +18,10 @@ class BeasiswaSettingController extends Controller
     {
         $beasiswa = BeasiswaSetting::firstOrCreate([], [
             'hero_badge' => 'PENDAFTARAN BEASISWA T.A. 2026/2027 TELAH DIBUKA',
-            'hero_judul' => 'Raih Impian & Masa Depan Bersama Program Beasiswa Universitas Ibnu Sina',
-            'hero_deskripsi' => "Universitas Ibnu Sina (UIS) Batam berkomitmen memberikan akses pendidikan tinggi bermutu melalui berbagai skema beasiswa penuh (100% Bebas SPP) maupun beasiswa potongan biaya pendidikan bagi calon mahasiswa berprestasi, tahfidz Al-Qur'an, dan mitra industri.",
+            'hero_judul' => 'Raih Impian & Masa Depan Bersama Program Beasiswa Penerbit Yapista Ibnu Sina',
+            'hero_deskripsi' => "Penerbit Yapista Ibnu Sina Batam berkomitmen memberikan akses pendidikan tinggi bermutu melalui berbagai skema beasiswa penuh (100% Bebas SPP) maupun beasiswa potongan biaya pendidikan bagi calon mahasiswa berprestasi, tahfidz Al-Qur'an, dan mitra industri.",
             'tentang_judul' => 'Membuka Akses Pendidikan Tinggi Unggul Tanpa Kendala Biaya',
-            'tentang_deskripsi' => "Sebagai institusi pendidikan tinggi terkemuka di Kota Batam yang berlandaskan nilai-nilai Iman, Ilmu, dan Amal, Universitas Ibnu Sina meyakini bahwa keterbatasan finansial tidak boleh menjadi penghalang bagi putra-putri bangsa untuk meraih gelar Sarjana (S1) maupun Magister (S2).\n\nProgram Beasiswa UIS dirancang secara komprehensif bersama Kementerian Pendidikan, Pemerintah Daerah, Yayasan Pendidikan Ibnu Sina Batam (YAPISNA), serta asosiasi industri multinasional.",
+            'tentang_deskripsi' => "Sebagai institusi pendidikan tinggi terkemuka di Kota Batam yang berlandaskan nilai-nilai Iman, Ilmu, dan Amal, Penerbit Yapista Ibnu Sina meyakini bahwa keterbatasan finansial tidak boleh menjadi penghalang bagi putra-putri bangsa untuk meraih gelar Sarjana (S1) maupun Magister (S2).\n\nProgram Beasiswa Penerbit Yapista Ibnu Sina dirancang secara komprehensif bersama Kementerian Pendidikan, Pemerintah Daerah, Yayasan Pendidikan Ibnu Sina Batam (YAPISNA), serta asosiasi industri multinasional.",
             'link_daftar' => '',
             'is_active' => true,
             'stats' => BeasiswaSetting::defaultStats(),
@@ -176,8 +176,8 @@ class BeasiswaSettingController extends Controller
             $cta = $request->input('cta_data', []);
             $validated['cta_data'] = [
                 'badge' => $cta['badge'] ?? 'Jangan Lewatkan Kesempatan Ini',
-                'judul' => $cta['judul'] ?? 'Siap Meraih Beasiswa Impian Anda di Universitas Ibnu Sina?',
-                'deskripsi' => $cta['deskripsi'] ?? 'Kuota terbatas untuk setiap gelombang pendaftaran. Segera persiapkan dokumen Anda dan bergabunglah bersama ribuan mahasiswa berprestasi UIS Batam!',
+                'judul' => $cta['judul'] ?? 'Siap Meraih Beasiswa Impian Anda di Penerbit Yapista Ibnu Sina?',
+                'deskripsi' => $cta['deskripsi'] ?? 'Kuota terbatas untuk setiap gelombang pendaftaran. Segera persiapkan dokumen Anda dan bergabunglah bersama ribuan mahasiswa berprestasi Penerbit Yapista Ibnu Sina Batam!',
                 'btn_text' => $cta['btn_text'] ?? 'Daftar Online PMB',
             ];
         }

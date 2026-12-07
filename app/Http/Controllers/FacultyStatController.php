@@ -242,7 +242,7 @@ class FacultyStatController extends Controller
 
         $facultyStat->update($data);
 
-        alert()->success('Berhasil!', 'Data statistik UIS dan background berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Data statistik Penerbit Yapista Ibnu Sina dan background berhasil diperbarui.');
 
         return redirect()->route('faculty-stat.index');
     }

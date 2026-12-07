@@ -4,9 +4,9 @@
   $isHumas = ($kategori ?? '') === 'humas';
 @endphp
 
-@section('title', ($isHumas ? 'Galeri & Kegiatan Humas' : 'Galeri & Dokumentasi') . ' — Universitas Ibnu Sina (UIS)')
-@section('meta_description', $isHumas ? 'Galeri foto liputan, publikasi, dan dokumentasi kegiatan Humas Universitas Ibnu Sina (UIS).' : 'Galeri foto kegiatan akademik, praktikum laboratorium, pengabdian masyarakat, dan wisuda Universitas Ibnu Sina (UIS).')
-@section('meta_keywords', 'galeri uis, dokumentasi uis, foto kampus uis, humas uis, universitas ibnu sina batam')
+@section('title', ($isHumas ? 'Galeri & Kegiatan Humas' : 'Galeri & Dokumentasi') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', $isHumas ? 'Galeri foto liputan, publikasi, dan dokumentasi kegiatan Humas Penerbit Yapista Ibnu Sina.' : 'Galeri foto kegiatan akademik, praktikum laboratorium, pengabdian masyarakat, dan wisuda Penerbit Yapista Ibnu Sina.')
+@section('meta_keywords', 'galeri penerbit yapista ibnu sina, dokumentasi penerbit yapista ibnu sina, foto kampus penerbit yapista ibnu sina, humas penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
 
 @section('content')
 
@@ -54,7 +54,7 @@
             <a href="{{ route('homepage.galeri.detail', $item->slug ?? $item->id) }}" class="gallery-card-item d-block text-decoration-none">
               <div class="gallery-img-container">
                 @if(!empty($item->url))
-                  <img src="{{ asset('storage/' . $item->url) }}" alt="{{ $item->judul ?? 'Dokumentasi UIS' }}" class="gallery-card-img" loading="lazy">
+                  <img src="{{ asset('storage/' . $item->url) }}" alt="{{ $item->judul ?? 'Dokumentasi Penerbit Yapista Ibnu Sina' }}" class="gallery-card-img" loading="lazy">
                 @else
                   <div class="gallery-fallback-box">
                     <i class="bi bi-camera-fill fs-1 text-white-50"></i>

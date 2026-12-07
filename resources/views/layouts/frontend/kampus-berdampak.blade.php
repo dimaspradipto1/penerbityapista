@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Kampus Berdampak — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Program Kampus Berdampak dan Merdeka Belajar Kampus Merdeka (MBKM) di Universitas Ibnu Sina (UIS) Batam — Mendorong inovasi dan kontribusi nyata bagi masyarakat.')
-@section('meta_keywords', 'kampus berdampak, mbkm uis, magang industri, pertukaran mahasiswa, studi independen, kkn tematik, universitas ibnu sina batam')
+@section('title', 'Kampus Berdampak — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Program Kampus Berdampak dan Merdeka Belajar Kampus Merdeka (MBKM) di Penerbit Yapista Ibnu Sina Batam — Mendorong inovasi dan kontribusi nyata bagi masyarakat.')
+@section('meta_keywords', 'kampus berdampak, mbkm penerbit yapista ibnu sina, magang industri, pertukaran mahasiswa, studi independen, kkn tematik, penerbit yapista ibnu sina batam')
 
 @push('styles')
 <style>
@@ -149,7 +149,7 @@
 
 @section('content')
 <!-- ═══════════════════════════════════════════════
-     HERO BANNER & BREADCRUMB STANDAR UIS
+     HERO BANNER & BREADCRUMB STANDAR PENERBIT YAPISTA IBNU SINA
 ═══════════════════════════════════════════════ -->
 @include('layouts.frontend.components.breadcrumb-hero', [
     'pageKey' => 'kampus-berdampak',
@@ -207,7 +207,7 @@
 
         <!-- Deskripsi MBKM -->
         <div class="kampus-desc-text">
-          {!! nl2br(e($setting->deskripsi ?: 'Merdeka Belajar Kampus Merdeka (MBKM) digaungkan sebagai upaya peningkatan pemahaman mahasiswa yang lebih teknis. Bekerjasama UIS dan Industry, Lembaga Pendidikan lainnya guna menciptakan program-program magang dan praktek kerja, yang membantu lulusan memperoleh pengalaman praktis dan memahami dunia kerja. Dari semua itu, tentu tujuannya untuk meningkatkan kompetensi lulusan, baik soft skills maupun hard skills, agar lebih siap dan relevan dengan kebutuhan zaman.')) !!}
+          {!! nl2br(e($setting->deskripsi ?: 'Merdeka Belajar Kampus Merdeka (MBKM) digaungkan sebagai upaya peningkatan pemahaman mahasiswa yang lebih teknis. Bekerjasama Penerbit Yapista Ibnu Sina dan Industry, Lembaga Pendidikan lainnya guna menciptakan program-program magang dan praktek kerja, yang membantu lulusan memperoleh pengalaman praktis dan memahami dunia kerja. Dari semua itu, tentu tujuannya untuk meningkatkan kompetensi lulusan, baik soft skills maupun hard skills, agar lebih siap dan relevan dengan kebutuhan zaman.')) !!}
         </div>
 
         <!-- Tombol Download Panduan MBKM -->

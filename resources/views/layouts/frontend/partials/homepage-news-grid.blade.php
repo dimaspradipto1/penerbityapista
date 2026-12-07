@@ -28,7 +28,7 @@
               <img src="{{ $miniThumb }}" alt="{{ $news->title }}" class="news-mini-img" loading="lazy">
             @else
               <div class="news-mini-fallback" style="background-color: #f1f5f9; color: #64748b; display: flex; align-items: center; justify-content: center;">
-                <img src="{{ asset('frontend/img/logouis.png') }}" alt="UIS" style="max-height: 28px; opacity: 0.5;">
+                <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Penerbit Yapista Ibnu Sina" style="max-height: 28px; opacity: 0.5;">
               </div>
             @endif
           </div>

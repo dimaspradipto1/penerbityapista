@@ -6,13 +6,13 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <title>Dashboard Portal — Universitas Ibnu Sina (UIS)</title>
+    <title>Dashboard Portal — Penerbit Yapista Ibnu Sina</title>
     <meta content="" name="description">
     <meta content="" name="keywords">
 
     <!-- Favicons -->
-    <link href="{{ asset('assets/img/logouis.png') }}" rel="icon" type="image/png">
-    <link href="{{ asset('assets/img/logouis.png') }}" rel="apple-touch-icon">
+    <link href="{{ asset('assets/img/logoyapista.png') }}" rel="icon" type="image/png">
+    <link href="{{ asset('assets/img/logoyapista.png') }}" rel="apple-touch-icon">
 
     <!-- Google Fonts -->
     <link href="https://fonts.gstatic.com" rel="preconnect">
@@ -218,7 +218,7 @@
         .back-to-top:hover {
             background: {{ $themeSetting->admin_accent_color ?? '#FED802' }};
         }
-        /* Global Nav Pills & Active Elements UIS Theme (NO BLUE) */
+        /* Global Nav Pills & Active Elements Penerbit Yapista Ibnu Sina Theme (NO BLUE) */
         .nav-pills .nav-link.active,
         .nav-pills .show > .nav-link {
             background-color: #046B26 !important;

@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', $prodi->nama . ' — Program Studi Universitas Ibnu Sina (UIS)')
+@section('title', $prodi->nama . ' — Program Studi Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($prodi->deskripsi_singkat ?: $prodi->deskripsi), 160))
-@section('meta_keywords', strtolower($prodi->nama) . ', ' . strtolower($prodi->fakultas) . ', program studi uis, universitas ibnu sina batam')
+@section('meta_keywords', strtolower($prodi->nama) . ', ' . strtolower($prodi->fakultas) . ', program studi penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
 
 @push('styles')
 <style>
@@ -291,7 +291,7 @@
               <span>Prospek Karir & Profesi Lulusan</span>
             </div>
             <p class="text-muted small mb-3">
-              Lulusan {{ $prodi->nama }} Universitas Ibnu Sina memiliki peluang karir yang luas di berbagai sektor industri, korporasi, maupun instansi:
+              Lulusan {{ $prodi->nama }} Penerbit Yapista Ibnu Sina memiliki peluang karir yang luas di berbagai sektor industri, korporasi, maupun instansi:
             </p>
             <div class="row g-3">
               @foreach($prospekItems as $karir)
@@ -316,7 +316,7 @@
           <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1 rounded-pill">Pendaftaran Mahasiswa Baru</span>
           <h4 class="fw-bold text-white mb-2" style="font-size: 20px;">Bergabung di {{ $prodi->nama }}</h4>
           <p class="text-white-50 small mb-4" style="line-height: 1.65;">
-            Siap mengembangkan potensi Anda bersama Universitas Ibnu Sina? Daftar sekarang secara online atau kunjungi halaman resmi fakultas/prodi.
+            Siap mengembangkan potensi Anda bersama Penerbit Yapista Ibnu Sina? Daftar sekarang secara online atau kunjungi halaman resmi fakultas/prodi.
           </p>
 
           <div class="d-grid gap-2">
@@ -368,7 +368,7 @@
         {{-- Daftar Program Studi Lainnya --}}
         <div class="prodi-sidebar-card p-4">
           <h5 class="fw-bold mb-3" style="font-size: 16px; color: #0b2e19;">
-            <i class="bi bi-journal-bookmark-fill text-success me-2"></i>Program Studi UIS Lainnya
+            <i class="bi bi-journal-bookmark-fill text-success me-2"></i>Program Studi Penerbit Yapista Ibnu Sina Lainnya
           </h5>
 
           @foreach($groupedProdis as $fakultasName => $items)

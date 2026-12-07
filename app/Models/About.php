@@ -211,7 +211,7 @@ class About extends Model
             }
         }
 
-        // Default background gambar Visi Misi resmi UIS (bersih tanpa teks)
+        // Default background gambar Visi Misi resmi Penerbit Yapista Ibnu Sina (bersih tanpa teks)
         if (file_exists(public_path('assets/img/visimisi-campus-clean-bg.jpg'))) {
             $ver = filemtime(public_path('assets/img/visimisi-campus-clean-bg.jpg'));
             return asset('assets/img/visimisi-campus-clean-bg.jpg') . '?v=' . $ver;
@@ -238,7 +238,7 @@ class About extends Model
     }
 
     /**
-     * Daftar butir-butir Tata Nilai UIS CIP dalam bentuk array.
+     * Daftar butir-butir Tata Nilai Penerbit Yapista Ibnu Sina CIP dalam bentuk array.
      */
     public function getTataNilaiListAttribute(): array
     {

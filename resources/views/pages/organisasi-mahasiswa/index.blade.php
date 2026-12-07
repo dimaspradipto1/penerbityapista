@@ -48,8 +48,8 @@
                            id="badge_teks"
                            name="badge_teks"
                            class="form-control @error('badge_teks') is-invalid @enderror"
-                           value="{{ old('badge_teks', $setting->badge_teks ?? 'LEMBAGA KEMAHASISWAAN · UIS') }}"
-                           placeholder="Contoh: LEMBAGA KEMAHASISWAAN · UIS">
+                           value="{{ old('badge_teks', $setting->badge_teks ?? 'LEMBAGA KEMAHASISWAAN · Penerbit Yapista Ibnu Sina') }}"
+                           placeholder="Contoh: LEMBAGA KEMAHASISWAAN · Penerbit Yapista Ibnu Sina">
                     <div class="form-text text-muted" style="font-size: 12px;">Label pill hijau kecil di atas judul utama.</div>
                     @error('badge_teks')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -64,8 +64,8 @@
                            id="judul"
                            name="judul"
                            class="form-control @error('judul') is-invalid @enderror"
-                           value="{{ old('judul', $setting->judul ?? 'Kiprah & Kepemimpinan Mahasiswa UIS') }}"
-                           placeholder="Contoh: Kiprah & Kepemimpinan Mahasiswa UIS"
+                           value="{{ old('judul', $setting->judul ?? 'Kiprah & Kepemimpinan Mahasiswa Penerbit Yapista Ibnu Sina') }}"
+                           placeholder="Contoh: Kiprah & Kepemimpinan Mahasiswa Penerbit Yapista Ibnu Sina"
                            required>
                     <div class="form-text text-muted" style="font-size: 12px;">Kalimat headline judul utama di kolom kiri.</div>
                     @error('judul')
@@ -165,7 +165,7 @@
 <div class="card shadow-sm mb-4">
     <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
         <h5 class="mb-0 fw-semibold text-dark">
-            <i class="bi bi-people-fill me-2 text-primary"></i>Daftar Lembaga & Organisasi Mahasiswa UIS
+            <i class="bi bi-people-fill me-2 text-primary"></i>Daftar Lembaga & Organisasi Mahasiswa Penerbit Yapista Ibnu Sina
         </h5>
         <a href="{{ route('organisasi-mahasiswa.create') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-circle me-1"></i> Tambah Organisasi

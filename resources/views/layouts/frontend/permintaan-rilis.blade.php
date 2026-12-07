@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($setting->judul_hero ?? 'Permintaan Rilis') . ' — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Panduan dan layanan pengajuan rilis berita resmi Universitas Ibnu Sina (UIS) Batam. Ketentuan 5W+1H, minimal 250 kata, foto resolusi tinggi, dan alur publikasi.')
-@section('meta_keywords', 'permintaan rilis uis, siaran pers uis, berita humas uis, panduan rilis uis batam')
+@section('title', ($setting->judul_hero ?? 'Permintaan Rilis') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Panduan dan layanan pengajuan rilis berita resmi Penerbit Yapista Ibnu Sina Batam. Ketentuan 5W+1H, minimal 250 kata, foto resolusi tinggi, dan alur publikasi.')
+@section('meta_keywords', 'permintaan rilis penerbit yapista ibnu sina, siaran pers penerbit yapista ibnu sina, berita humas penerbit yapista ibnu sina, panduan rilis penerbit yapista ibnu sina batam')
 
 @section('content')
 <style>
@@ -173,7 +173,7 @@
       <div class="divider-line-gold"></div>
 
       <div class="text-muted mx-auto mb-0" style="max-width: 860px; font-size: 15px; line-height: 1.8;">
-        {!! $setting->deskripsi_seksi ?? 'Layanan ini disediakan oleh Biro Humas Universitas Ibnu Sina (UIS) guna memfasilitasi sivitas akademika dalam mengajukan rilis berita kegiatan atau siaran pers untuk dipublikasikan pada portal berita resmi uis.ac.id dan media massa mitra universitas.' !!}
+        {!! $setting->deskripsi_seksi ?? 'Layanan ini disediakan oleh Biro Humas Penerbit Yapista Ibnu Sina guna memfasilitasi sivitas akademika dalam mengajukan rilis berita kegiatan atau siaran pers untuk dipublikasikan pada portal berita resmi uis.ac.id dan media massa mitra universitas.' !!}
       </div>
     </div>
 
@@ -195,7 +195,7 @@
             @php
               $rilisForm = trim($setting->link_form ?? '');
               $isInvalidRilisForm = in_array(rtrim($rilisForm, '/'), ['https://forms.gle', 'http://forms.gle', 'forms.gle', ''], true);
-              $waRilisApplyText = rawurlencode('Halo Tim Humas UIS, saya ingin mengajukan permohonan penerbitan rilis berita / siaran pers.');
+              $waRilisApplyText = rawurlencode('Halo Tim Humas Penerbit Yapista Ibnu Sina, saya ingin mengajukan permohonan penerbitan rilis berita / siaran pers.');
             @endphp
             @if(!$isInvalidRilisForm)
               <a href="{{ $rilisForm }}" target="_blank" rel="noopener noreferrer" class="btn btn-success w-100 fw-bold py-2 shadow-sm" style="background-color: #0b6828; border-color: #0b6828; border-radius: 8px;">
@@ -225,7 +225,7 @@
           <div>
             @php
               $waTarget = !empty($cleanWa) ? $cleanWa : '6281234567890';
-              $waMessage = rawurlencode('Halo Tim Humas UIS, saya ingin mengajukan draf berita/siaran pers acara untuk dipublikasikan.');
+              $waMessage = rawurlencode('Halo Tim Humas Penerbit Yapista Ibnu Sina, saya ingin mengajukan draf berita/siaran pers acara untuk dipublikasikan.');
             @endphp
             <a href="https://wa.me/{{ $waTarget }}?text={{ $waMessage }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success w-100 fw-bold py-2" style="border-radius: 8px; color: #0b6828; border-color: #0b6828;">
               <i class="bi bi-chat-dots-fill me-1"></i> Chat WhatsApp Humas
@@ -266,7 +266,7 @@
     </div>
 
     {{-- ═══════════════════════════════════════════════
-         BAGIAN 1: KETENTUAN PENULISAN BERITA (Sesuai UIS)
+         BAGIAN 1: KETENTUAN PENULISAN BERITA (Sesuai Penerbit Yapista Ibnu Sina)
     ═══════════════════════════════════════════════ --}}
     <div id="ketentuan-naskah" class="mb-5" data-aos="fade-up">
       <div class="d-flex align-items-center gap-3 mb-4">
@@ -308,7 +308,7 @@
             <div class="rule-number-badge">3</div>
             <div class="rule-title">Tujuan & Citra Institusi</div>
             <p class="rule-desc">
-              Informasi yang disampaikan harus berorientasi pada <strong>peningkatan reputasi institusi</strong> UIS serta bernilai informatif bagi publik internal civitas akademika maupun khalayak eksternal.
+              Informasi yang disampaikan harus berorientasi pada <strong>peningkatan reputasi institusi</strong> Penerbit Yapista Ibnu Sina serta bernilai informatif bagi publik internal civitas akademika maupun khalayak eksternal.
             </p>
           </div>
         </div>
@@ -330,7 +330,7 @@
             <div class="rule-number-badge">5</div>
             <div class="rule-title">Judul SPO & Penjelasan Singkatan</div>
             <p class="rule-desc">
-              Judul berita harus memuat unsur Subjek, Predikat, dan Objek (SPO). Setiap singkatan wajib dijelaskan kepanjangannya pada penyebutan pertama (contoh: <em>UIS dijabarkan Universitas Ibnu Sina</em>).
+              Judul berita harus memuat unsur Subjek, Predikat, dan Objek (SPO). Setiap singkatan wajib dijelaskan kepanjangannya pada penyebutan pertama (contoh: <em>Penerbit Yapista Ibnu Sina dijabarkan Penerbit Yapista Ibnu Sina</em>).
             </p>
           </div>
         </div>
@@ -483,7 +483,7 @@
         <div class="col-lg-8 col-12">
           <h6 class="fw-bold text-dark mb-1">Butuh bantuan atau koordinasi peliputan langsung?</h6>
           <p class="text-muted small mb-0">
-            Hubungi Biro Humas & Protokoler Universitas Ibnu Sina:
+            Hubungi Biro Humas & Protokoler Penerbit Yapista Ibnu Sina:
             <strong class="text-dark ms-1"><i class="bi bi-envelope me-1"></i>{{ $setting->email_tujuan ?? 'info@uis.ac.id' }}</strong>
             <span class="mx-2">•</span>
             <strong class="text-dark"><i class="bi bi-telephone me-1"></i>{{ $setting->no_wa ?? '07784083113' }}</strong>

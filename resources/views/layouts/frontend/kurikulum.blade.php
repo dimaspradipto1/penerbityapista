@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', ($pageTitle ?? 'Kurikulum Program Studi') . ' — Universitas Ibnu Sina')
-@section('meta_description', 'Struktur kurikulum lengkap per semester dan unduhan silabus RPS program studi Universitas Ibnu Sina (UIS) Universitas Ibnu Sina.')
+@section('title', ($pageTitle ?? 'Kurikulum Program Studi') . ' — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Struktur kurikulum lengkap per semester dan unduhan silabus RPS program studi Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <!-- Header Hero -->
@@ -27,7 +27,7 @@
     <!-- Header Banner Kuning / Gold Sesuai Permintaan -->
     <div class="text-center" data-aos="fade-up">
       <div class="prodi-header-pill">
-        Kurikulum {{ $currentProdi->judul ?? 'Program Studi Universitas Ibnu Sina' }}
+        Kurikulum {{ $currentProdi->judul ?? 'Program Studi Penerbit Yapista Ibnu Sina' }}
       </div>
     </div>
 
@@ -130,7 +130,7 @@
     <div class="mt-5 p-4 rounded-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background: #032e12; border: 1px solid rgba(255,255,255,0.2);" data-aos="fade-up">
       <div>
         <h5 class="fw-bold text-white mb-1"><i class="bi bi-question-circle-fill me-2 text-warning"></i>Butuh Informasi Kurikulum & Konversi SKS?</h5>
-        <p class="text-white-50 small mb-0">Hubungi Bagian Akademik & Tata Usaha Universitas Ibnu Sina untuk panduan registrasi mata kuliah dan bimbingan akademik.</p>
+        <p class="text-white-50 small mb-0">Hubungi Bagian Akademik & Tata Usaha Penerbit Yapista Ibnu Sina untuk panduan registrasi mata kuliah dan bimbingan akademik.</p>
       </div>
       <a href="{{ route('homepage.kontak') }}" class="btn btn-warning rounded-pill px-4 fw-bold" style="color: #032e12;">
         <i class="bi bi-telephone-fill me-1"></i> Hubungi Kami

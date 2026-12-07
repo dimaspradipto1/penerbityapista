@@ -89,7 +89,7 @@
                                name="nama_admin"
                                class="form-control @error('nama_admin') is-invalid @enderror"
                                value="{{ old('nama_admin', $setting->nama_admin) }}"
-                               placeholder="Contoh: Admin Universitas Ibnu Sina">
+                               placeholder="Contoh: Admin Penerbit Yapista Ibnu Sina">
                         @error('nama_admin')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror

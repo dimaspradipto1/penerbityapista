@@ -5,7 +5,7 @@
   $labelTipe = $isAgenda ? 'Agenda Akademik' : 'Pengumuman Resmi';
 @endphp
 
-@section('title', $item->judul . ' — ' . $labelTipe . ' Universitas Ibnu Sina')
+@section('title', $item->judul . ' — ' . $labelTipe . ' Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($item->konten ?: $item->judul), 160))
 
 @section('content')
@@ -152,7 +152,7 @@
             </div>
           @else
             <p style="line-height: 1.85; font-size: 15.5px; color: #334155;">
-              Diberitahukan kepada seluruh mahasiswa dan sivitas akademika Universitas Ibnu Sina terkait <strong>{{ $item->judul }}</strong> yang dijadwalkan pada <strong>{{ $item->waktu }}</strong>.
+              Diberitahukan kepada seluruh mahasiswa dan sivitas akademika Penerbit Yapista Ibnu Sina terkait <strong>{{ $item->judul }}</strong> yang dijadwalkan pada <strong>{{ $item->waktu }}</strong>.
             </p>
           @endif
 
@@ -192,7 +192,7 @@
 
             @php
               $shareUrl = urlencode(url()->current());
-              $shareText = urlencode($labelTipe . ' UIS: ' . $item->judul);
+              $shareText = urlencode($labelTipe . ' Penerbit Yapista Ibnu Sina: ' . $item->judul);
             @endphp
             <div class="d-flex align-items-center gap-2">
               <span class="text-muted small fw-semibold">Bagikan:</span>

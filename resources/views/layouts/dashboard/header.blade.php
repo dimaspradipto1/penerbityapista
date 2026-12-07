@@ -3,8 +3,8 @@
 
         <div class="d-flex align-items-center justify-content-between">
             <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
-                <img src="{{ asset('frontend/img/logouis.png') }}" alt="Logo Universitas Ibnu Sina" style="height: 38px; max-height: 38px;">
-                <span class="d-none d-lg-block ms-2 fw-bold" style="font-size: 16px; color: {{ $themeSetting->admin_header_brand_color ?? '#FED802' }}; letter-spacing: 0.5px;">Portal UIS</span>
+                <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Logo Penerbit Yapista Ibnu Sina" style="height: 38px; max-height: 38px;">
+                <span class="d-none d-lg-block ms-2 fw-bold" style="font-size: 16px; color: {{ $themeSetting->admin_header_brand_color ?? '#FED802' }}; letter-spacing: 0.5px;">Portal Penerbit Yapista Ibnu Sina</span>
             </a>
             <i class="bi bi-list toggle-sidebar-btn ms-2" style="color: {{ $themeSetting->admin_header_text_color ?? '#ffffff' }}; font-size: 26px; cursor: pointer;"></i>
         </div><!-- End Logo -->
@@ -30,7 +30,7 @@
                     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                         <li class="dropdown-header text-start">
                             <h6 class="mb-0 fw-bold" style="color: {{ $themeSetting->admin_primary_color ?? '#046B26' }};">{{ Auth::user()->name ?? 'Admin' }}</h6>
-                            <span class="text-muted small">{{ ucfirst(Auth::user()->roles ?? 'admin') }} — UIS</span>
+                            <span class="text-muted small">{{ ucfirst(Auth::user()->roles ?? 'admin') }} — Penerbit Yapista Ibnu Sina</span>
                         </li>
                         <li>
                             <hr class="dropdown-divider">

@@ -100,7 +100,7 @@
                                    name="lokasi"
                                    class="form-control"
                                    value="{{ old('lokasi', $pengumumanAgenda->lokasi) }}"
-                                   placeholder="Contoh: Auditorium Kampus UIS / Portal SIAKAD">
+                                   placeholder="Contoh: Auditorium Kampus Penerbit Yapista Ibnu Sina / Portal SIAKAD">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Tautan Eksternal / Link Pendaftaran (Opsional)</label>

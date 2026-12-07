@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Dokumen Panduan PMB (PDF) — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Unduh dan pelajari buku panduan resmi Penerimaan Mahasiswa Baru (PMB) Universitas Ibnu Sina (UIS) Batam format PDF.')
-@section('meta_keywords', 'panduan pmb uis, buku panduan pmb universitas ibnu sina, syarat daftar uis, pdf pmb uis batam')
+@section('title', 'Dokumen Panduan PMB (PDF) — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Unduh dan pelajari buku panduan resmi Penerimaan Mahasiswa Baru (PMB) Penerbit Yapista Ibnu Sina Batam format PDF.')
+@section('meta_keywords', 'panduan pmb penerbit yapista ibnu sina, buku panduan pmb penerbit yapista ibnu sina, syarat daftar penerbit yapista ibnu sina, pdf pmb penerbit yapista ibnu sina batam')
 
 @push('styles')
 <style>
@@ -136,7 +136,7 @@
           <i class="bi bi-file-earmark-pdf-fill"></i> Dokumen Resmi Admisi PMB
         </div>
         <h1 class="fw-bold mb-2 text-white" style="font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.3px;">
-          Buku Panduan PMB (PDF) Universitas Ibnu Sina
+          Buku Panduan PMB (PDF) Penerbit Yapista Ibnu Sina
         </h1>
         <p class="text-white-50 mb-0" style="font-size: 14.5px; max-width: 820px; line-height: 1.6;">
           Unduh dan pelajari dokumen resmi buku panduan admisi mahasiswa baru Tahun Akademik 2026/2027 yang memuat alur pendaftaran, rincian biaya, tata tertib, dan kontak panitia.
@@ -171,7 +171,7 @@
                   </span>
                 @endif
                 <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-0.5 small fw-semibold">
-                  <i class="bi bi-shield-check me-1"></i> Terverifikasi Panitia UIS
+                  <i class="bi bi-shield-check me-1"></i> Terverifikasi Panitia Penerbit Yapista Ibnu Sina
                 </span>
               </div>
 
@@ -233,7 +233,7 @@
           <div class="chapter-box">
             <div class="d-flex align-items-center gap-3 mb-3">
               <div class="chapter-number">01</div>
-              <h6 class="fw-bold text-dark mb-0">Profil & Keunggulan UIS</h6>
+              <h6 class="fw-bold text-dark mb-0">Profil & Keunggulan Penerbit Yapista Ibnu Sina</h6>
             </div>
             <p class="text-muted small mb-0" style="line-height: 1.6;">
               Informasi visi misi universitas, akreditasi institusi dan program studi, fasilitas kampus, serta kemitraan industri.

@@ -52,7 +52,7 @@ class ProfilPimpinan extends Model
     public function getFotoUrlAttribute(): string
     {
         if (empty($this->foto)) {
-            return asset('assets/img/logouis.png');
+            return asset('assets/img/logoyapista.png');
         }
         if (str_starts_with($this->foto, 'http')) {
             return $this->foto;

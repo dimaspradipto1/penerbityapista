@@ -170,7 +170,7 @@
                                 @else
                                     <div class="d-inline-flex align-items-center gap-1 rounded-2 px-2 py-1" style="background: #eaf6ec; color: #046b26; font-size: 11px;">
                                         <span class="rounded-circle" style="width: 8px; height: 8px; background: #046b26; display: inline-block;"></span>
-                                        Warna Standar UIS
+                                        Warna Standar Penerbit Yapista Ibnu Sina
                                     </div>
                                 @endif
                             </td>

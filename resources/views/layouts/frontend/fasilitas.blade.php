@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Fasilitas & Laboratorium — Universitas Ibnu Sina')
-@section('meta_description', 'Daftar lengkap fasilitas kampus, laboratorium riset, smart classroom, perpustakaan digital, dan studio praktikum di Universitas Ibnu Sina Batam.')
+@section('title', 'Fasilitas & Laboratorium — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Daftar lengkap fasilitas kampus, laboratorium riset, smart classroom, perpustakaan digital, dan studio praktikum di Penerbit Yapista Ibnu Sina Batam.')
 
 @section('content')
 <style>

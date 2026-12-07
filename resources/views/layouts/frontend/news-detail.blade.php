@@ -1,12 +1,12 @@
 @extends('layouts.frontend.template')
 
-@section('title', $news->title . ' — Universitas Ibnu Sina')
+@section('title', $news->title . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit($news->description ?? strip_tags($news->content), 160))
-@section('meta_keywords', 'berita uis, universitas ibnu sina, ' . ($news->category ?? 'artikel kesehatan'))
-@section('meta_author', $news->user?->name ?? 'Admin UIS')
+@section('meta_keywords', 'berita penerbit yapista ibnu sina, penerbit yapista ibnu sina, ' . ($news->category ?? 'artikel kesehatan'))
+@section('meta_author', $news->user?->name ?? 'Admin Penerbit Yapista Ibnu Sina')
 
 @php
-  $ogImage = !empty($news->thumbnail) ? asset('storage/' . $news->thumbnail) : asset('assets/img/logouis.png');
+  $ogImage = !empty($news->thumbnail) ? asset('storage/' . $news->thumbnail) : asset('assets/img/logoyapista.png');
   $ogWidth = '1200';
   $ogHeight = '630';
   $ogType = 'image/jpeg';
@@ -162,7 +162,7 @@
       <div class="d-flex flex-wrap align-items-center gap-3 text-white-50 small mb-3">
         <span><i class="bi bi-calendar3 me-1" style="color:var(--uis-orange);"></i> {{ ($news->published_at ?? $news->created_at)->translatedFormat('d F Y • H:i') }} WIB</span>
         <span>•</span>
-        <span><i class="bi bi-person me-1" style="color:var(--uis-orange);"></i> {{ $news->user?->name ?? 'Redaksi Universitas Ibnu Sina' }}</span>
+        <span><i class="bi bi-person me-1" style="color:var(--uis-orange);"></i> {{ $news->user?->name ?? 'Redaksi Penerbit Yapista Ibnu Sina' }}</span>
         <span>•</span>
         <span><i class="bi bi-clock me-1" style="color:var(--uis-orange);"></i> {{ ceil(str_word_count(strip_tags($news->content ?? '')) / 200) ?: 1 }} menit baca</span>
       </div>
@@ -276,8 +276,8 @@
             <div class="author-avatar">{{ strtoupper(substr($news->user?->name ?? 'A', 0, 1)) }}</div>
             <div>
               <div class="small text-muted">Diterbitkan oleh:</div>
-              <div class="fw-bold text-dark">{{ $news->user?->name ?? 'Redaksi Universitas Ibnu Sina' }}</div>
-              <div class="small text-muted">Universitas Ibnu Sina — Universitas Ibnu Sina</div>
+              <div class="fw-bold text-dark">{{ $news->user?->name ?? 'Redaksi Penerbit Yapista Ibnu Sina' }}</div>
+              <div class="small text-muted">Penerbit Yapista Ibnu Sina — Penerbit Yapista Ibnu Sina</div>
             </div>
           </div>
 
@@ -377,7 +377,7 @@
             <i class="bi bi-mortarboard-fill me-1"></i> PMB 2026/2027
           </span>
           <h5 class="fw-bold mb-2 text-white" style="font-size: 19px; line-height: 1.35; color: #ffffff !important;">
-            Ingin Kuliah di Universitas Ibnu Sina?
+            Ingin Kuliah di Penerbit Yapista Ibnu Sina?
           </h5>
           <p class="small mb-4" style="color: rgba(255, 255, 255, 0.9) !important; line-height: 1.6; font-size: 13.5px;">
             Tersedia Fakultas Teknik, Fakultas Ekonomi & Bisnis, Fakultas Ilmu Kesehatan, dan Program Pascasarjana (S2).

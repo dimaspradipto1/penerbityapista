@@ -6,7 +6,7 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item">Profil & Konten UIS</li>
+            <li class="breadcrumb-item">Profil & Konten Penerbit Yapista Ibnu Sina</li>
             <li class="breadcrumb-item active">Sambutan Rektor</li>
         </ol>
     </nav>
@@ -58,7 +58,7 @@
                             <label for="jabatan_dekan" class="form-label fw-semibold text-dark">
                                 Jabatan Resmi
                             </label>
-                            <input type="text" id="jabatan_dekan" name="jabatan_dekan" class="form-control @error('jabatan_dekan') is-invalid @enderror" value="{{ old('jabatan_dekan', $sambutanDekan->jabatan_dekan ?? 'Rektor Universitas Ibnu Sina (UIS) Batam') }}" placeholder="Rektor Universitas Ibnu Sina (UIS) Batam">
+                            <input type="text" id="jabatan_dekan" name="jabatan_dekan" class="form-control @error('jabatan_dekan') is-invalid @enderror" value="{{ old('jabatan_dekan', $sambutanDekan->jabatan_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina Batam') }}" placeholder="Rektor Penerbit Yapista Ibnu Sina Batam">
                             @error('jabatan_dekan')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -95,7 +95,7 @@
                         <label for="kutipan_singkat" class="form-label fw-semibold text-dark">
                             Kutipan Singkat Sambutan <span class="badge bg-warning text-dark ms-1">Tampil di Halaman Depan (Homepage)</span>
                         </label>
-                        <textarea id="kutipan_singkat" name="kutipan_singkat" rows="3" class="form-control @error('kutipan_singkat') is-invalid @enderror" placeholder="Contoh: Selamat datang di Universitas Ibnu Sina (UIS) Batam — Kampusnya Profesional Muda. Kami bertekad membentuk generasi intelektual yang unggul, berjiwa entrepreneur, dan berkarakter Imtaq...">{{ old('kutipan_singkat', $sambutanDekan->kutipan_singkat) }}</textarea>
+                        <textarea id="kutipan_singkat" name="kutipan_singkat" rows="3" class="form-control @error('kutipan_singkat') is-invalid @enderror" placeholder="Contoh: Selamat datang di Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda. Kami bertekad membentuk generasi intelektual yang unggul, berjiwa entrepreneur, dan berkarakter Imtaq...">{{ old('kutipan_singkat', $sambutanDekan->kutipan_singkat) }}</textarea>
                         <div class="form-text small text-muted">Kutipan ringkas yang menarik perhatian pengunjung di section 3 halaman depan.</div>
                         @error('kutipan_singkat')
                             <div class="invalid-feedback">{{ $message }}</div>

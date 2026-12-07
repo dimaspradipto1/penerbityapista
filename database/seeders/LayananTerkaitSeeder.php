@@ -18,15 +18,15 @@ class LayananTerkaitSeeder extends Seeder
             ['id' => 1],
             [
                 'judul_seksi' => 'LAYANAN TERKAIT',
-                'subjudul_seksi' => 'Akses cepat ke berbagai sistem dan layanan digital Universitas Ibnu Sina untuk mendukung kegiatan akademik, administrasi, dan kemahasiswaan.',
+                'subjudul_seksi' => 'Akses cepat ke berbagai sistem dan layanan digital Penerbit Yapista Ibnu Sina untuk mendukung kegiatan akademik, administrasi, dan kemahasiswaan.',
             ]
         );
 
         // 2. Data Link & Kartu Layanan
         $services = [
             [
-                'nama' => 'E-ARSIP UIS',
-                'deskripsi' => 'Sistem Informasi Tata Naskah & Pengarsipan Digital Surat Menyurat Universitas Ibnu Sina',
+                'nama' => 'E-ARSIP PENERBIT YAPISTA IBNU SINA',
+                'deskripsi' => 'Sistem Informasi Tata Naskah & Pengarsipan Digital Surat Menyurat Penerbit Yapista Ibnu Sina',
                 'url' => 'https://e-arsip.uis.ac.id/',
                 'logo' => 'assets/img/layanan-terkait/uis.svg',
                 'icon' => 'bi-archive-fill',
@@ -34,8 +34,8 @@ class LayananTerkaitSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'nama' => 'SIAKAD UIS',
-                'deskripsi' => 'Sistem Informasi Akademik Terpadu Mahasiswa dan Dosen Universitas Ibnu Sina',
+                'nama' => 'SIAKAD PENERBIT YAPISTA IBNU SINA',
+                'deskripsi' => 'Sistem Informasi Akademik Terpadu Mahasiswa dan Dosen Penerbit Yapista Ibnu Sina',
                 'url' => 'https://siakad.uis.ac.id/',
                 'logo' => 'assets/img/layanan-terkait/siakad.svg',
                 'icon' => 'bi-mortarboard-fill',

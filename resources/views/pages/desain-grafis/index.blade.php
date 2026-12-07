@@ -106,7 +106,7 @@
                             </div>
                             <div class="col-12">
                                 <label for="hero_subtitle" class="form-label fw-semibold">Subjudul / Deskripsi Hero</label>
-                                <textarea id="hero_subtitle" name="hero_subtitle" rows="2" class="form-control">{{ old('hero_subtitle', $setting->hero_subtitle ?? 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Universitas Ibnu Sina.') }}</textarea>
+                                <textarea id="hero_subtitle" name="hero_subtitle" rows="2" class="form-control">{{ old('hero_subtitle', $setting->hero_subtitle ?? 'Kami menyediakan template desain resmi untuk keperluan presentasi LED, ruang sidang, agenda rapat, dan spanduk acara di lingkungan Penerbit Yapista Ibnu Sina.') }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -129,7 +129,7 @@
                             </div>
                             <div class="col-12">
                                 <label for="order_box_text" class="form-label fw-semibold">Deskripsi Pesan Khusus</label>
-                                <textarea id="order_box_text" name="order_box_text" rows="2" class="form-control">{{ old('order_box_text', $setting->order_box_text ?? 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi UIS siap membantu mewujudkannya.') }}</textarea>
+                                <textarea id="order_box_text" name="order_box_text" rows="2" class="form-control">{{ old('order_box_text', $setting->order_box_text ?? 'Butuh desain yang belum tersedia dalam template? Sampaikan kebutuhan acara Anda, dan tim Humas & Promosi Penerbit Yapista Ibnu Sina siap membantu mewujudkannya.') }}</textarea>
                             </div>
                             <div class="col-12">
                                 <label for="order_box_wa_url" class="form-label fw-semibold">Custom WhatsApp URL / Link Form (Opsional)</label>

@@ -65,7 +65,7 @@
                                class="form-control form-control-lg @error('judul') is-invalid @enderror"
                                value="{{ old('judul', $breadcrumb->judul) }}" 
                                required
-                               placeholder="Contoh: Tentang &lt;em&gt;UIS&lt;/em&gt;"
+                               placeholder="Contoh: Tentang &lt;em&gt;Penerbit Yapista Ibnu Sina&lt;/em&gt;"
                                oninput="updateLivePreview()">
                         <div class="form-text small">
                             <i class="bi bi-info-circle me-1"></i> Gunakan tag <code>&lt;em&gt;Kata&lt;/em&gt;</code> untuk memberikan warna aksen kuning emas pada kata tertentu.
@@ -312,7 +312,7 @@
                     <form action="{{ route('breadcrumb-setting.reset', $breadcrumb->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin mengembalikan teks dan background breadcrumb menu ini ke standar awal?');">
                         @csrf
                         <button type="submit" class="btn btn-outline-secondary btn-sm w-100 rounded-pill">
-                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset ke Standar Awal UIS
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset ke Standar Awal Penerbit Yapista Ibnu Sina
                         </button>
                     </form>
                 </div>

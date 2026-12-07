@@ -5,7 +5,7 @@
 
     // Fallbacks
     $badge = $bc?->badge_text ?? ($defaultBadge ?? null);
-    $title = $bc?->judul ?? ($defaultTitle ?? 'Universitas Ibnu Sina (UIS)');
+    $title = $bc?->judul ?? ($defaultTitle ?? 'Penerbit Yapista Ibnu Sina');
     $subtitle = $bc?->subjudul ?? ($defaultSubtitle ?? null);
     $item1 = $bc?->breadcrumb_item_1 ?: ($defaultItem1 ?? 'Beranda');
     $url1 = $bc?->breadcrumb_url_1 ?: ($defaultUrl1 ?? route('homepage'));

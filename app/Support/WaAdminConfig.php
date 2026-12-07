@@ -18,8 +18,8 @@ class WaAdminConfig
             'is_active' => true,
             'no_wa' => $defaultPhone,
             'label_tombol' => 'Chat WA Admin',
-            'nama_admin' => 'Admin Universitas Ibnu Sina',
-            'pesan_default' => 'Halo Admin Universitas Ibnu Sina, saya ingin bertanya mengenai informasi akademik dan pendaftaran mahasiswa baru.',
+            'nama_admin' => 'Admin Penerbit Yapista Ibnu Sina',
+            'pesan_default' => 'Halo Admin Penerbit Yapista Ibnu Sina, saya ingin bertanya mengenai informasi akademik dan pendaftaran mahasiswa baru.',
         ];
 
         try {
@@ -59,7 +59,7 @@ class WaAdminConfig
             'is_active' => ! empty($data['is_active']),
             'no_wa' => trim((string) ($data['no_wa'] ?? '')),
             'label_tombol' => trim((string) ($data['label_tombol'] ?? 'Chat WA Admin')) ?: 'Chat WA Admin',
-            'nama_admin' => trim((string) ($data['nama_admin'] ?? 'Admin Universitas Ibnu Sina')) ?: 'Admin Universitas Ibnu Sina',
+            'nama_admin' => trim((string) ($data['nama_admin'] ?? 'Admin Penerbit Yapista Ibnu Sina')) ?: 'Admin Penerbit Yapista Ibnu Sina',
             'pesan_default' => trim((string) ($data['pesan_default'] ?? '')),
             'updated_at' => now()->toIso8601String(),
         ];

@@ -1,5 +1,5 @@
 <!-- ═══════════════════════════════════════════════
-     FOOTER — UNIVERSITAS IBNU SINA (UIS)
+     FOOTER — PENERBIT YAPISTA IBNU SINA
 ═══════════════════════════════════════════════ -->
 <footer class="footer-main">
   <div class="container">
@@ -7,16 +7,16 @@
       <!-- Brand -->
       <div class="col-lg-4">
         <a href="{{ route('homepage') }}" class="footer-logo mb-3 d-inline-flex align-items-center gap-2 text-decoration-none">
-          <img src="{{ $tampilan->header->logo_url ?? asset('assets/img/logouis.png') }}" alt="Logo {{ $tampilan->header->judul ?? 'Universitas Ibnu Sina' }}" style="height: 48px; width: auto; object-fit: contain;">
+          <img src="{{ $tampilan->header->logo_url ?? asset('assets/img/logoyapista.png') }}" alt="Logo {{ $tampilan->header->judul ?? 'Penerbit Yapista Ibnu Sina' }}" style="height: 48px; width: auto; object-fit: contain;">
           <span class="d-flex flex-column">
-            <span class="footer-brand-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: #ffffff; letter-spacing: 0.5px;">{{ $tampilan->header->judul ?? 'UNIVERSITAS IBNU SINA' }}</span>
+            <span class="footer-brand-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: #ffffff; letter-spacing: 0.5px;">{{ $tampilan->header->judul ?? 'PENERBIT YAPISTA IBNU SINA' }}</span>
             @if(!empty($tampilan->header->subjudul))
               <span class="footer-desc mb-0" style="font-size: 12px; line-height: 1.3;">{{ $tampilan->header->subjudul }}</span>
             @endif
           </span>
         </a>
         <p class="footer-desc">
-          {{ $tampilan->footer->deskripsi ?? 'Universitas Ibnu Sina (UIS) Batam — Kampusnya Profesional Muda.' }}
+          {{ $tampilan->footer->deskripsi ?? 'Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda.' }}
         </p>
         <div class="footer-social">
           <a href="https://www.instagram.com/universitasibnusina/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
@@ -34,7 +34,7 @@
           <li><a href="{{ route('homepage.layanan') }}"><i class="bi bi-chevron-right"></i> Program Studi</a></li>
           <li><a href="{{ route('homepage.galeri') }}"><i class="bi bi-chevron-right"></i> Galeri Kegiatan</a></li>
           <li><a href="{{ route('homepage.news') }}"><i class="bi bi-chevron-right"></i> Berita Kampus</a></li>
-          <li><a href="{{ route('homepage.tentang') }}"><i class="bi bi-chevron-right"></i> Tentang UIS</a></li>
+          <li><a href="{{ route('homepage.tentang') }}"><i class="bi bi-chevron-right"></i> Tentang Penerbit Yapista Ibnu Sina</a></li>
           <li><a href="{{ route('homepage.humas') }}"><i class="bi bi-chevron-right"></i> Layanan Humas</a></li>
           <li><a href="{{ route('homepage.kontak') }}"><i class="bi bi-chevron-right"></i> Hubungi Kami</a></li>
         </ul>
@@ -89,7 +89,7 @@
     <div class="footer-divider"></div>
 
     <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 footer-bottom">
-      <span>© {{ date('Y') }} {{ $tampilan->footer->copyright ?? 'Universitas Ibnu Sina (UIS). All rights reserved.' }}</span>
+      <span>© {{ date('Y') }} {{ $tampilan->footer->copyright ?? 'Penerbit Yapista Ibnu Sina. All rights reserved.' }}</span>
       <div class="d-flex gap-3">
         <a href="#">Kebijakan Privasi</a>
         <a href="#">Syarat &amp; Ketentuan</a>

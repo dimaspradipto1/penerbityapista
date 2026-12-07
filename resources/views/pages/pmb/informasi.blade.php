@@ -58,7 +58,7 @@
 
                 <div class="mb-3">
                     <label for="subjudul" class="form-label fw-bold text-dark small">Subjudul / Keterangan Institusi</label>
-                    <input type="text" id="subjudul" name="subjudul" class="form-control" value="{{ old('subjudul', $pmb->subjudul) }}" placeholder="Tahun Akademik 2026/2027 — Universitas Ibnu Sina">
+                    <input type="text" id="subjudul" name="subjudul" class="form-control" value="{{ old('subjudul', $pmb->subjudul) }}" placeholder="Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina">
                 </div>
 
                 <div class="row g-3 mb-3">
@@ -106,7 +106,7 @@
                     <label for="persyaratan_info" class="form-label fw-bold text-dark small">
                         Daftar Dokumen / Syarat Berkas Pendaftaran <span class="text-danger">*</span>
                     </label>
-                    <textarea id="persyaratan_info" name="persyaratan_info" class="form-control" rows="6" placeholder="Contoh:&#10;1. Salinan Ijazah / SKL SMA/SMK/MA/Sederajat yang dilegalisir (2 lembar)&#10;2. Salinan Kartu Keluarga (KK) dan KTP calon mahasiswa (2 lembar)&#10;3. Pas foto berwarna ukuran 3x4 (3 lembar)&#10;4. Mengisi formulir pendaftaran daring di portal resmi PMB UIS" required>{{ old('persyaratan_info', $pmb->persyaratan_info) }}</textarea>
+                    <textarea id="persyaratan_info" name="persyaratan_info" class="form-control" rows="6" placeholder="Contoh:&#10;1. Salinan Ijazah / SKL SMA/SMK/MA/Sederajat yang dilegalisir (2 lembar)&#10;2. Salinan Kartu Keluarga (KK) dan KTP calon mahasiswa (2 lembar)&#10;3. Pas foto berwarna ukuran 3x4 (3 lembar)&#10;4. Mengisi formulir pendaftaran daring di portal resmi PMB Penerbit Yapista Ibnu Sina" required>{{ old('persyaratan_info', $pmb->persyaratan_info) }}</textarea>
                     <div class="form-text small text-muted mt-2">
                         Gunakan penomoran (1, 2, 3...) agar di halaman frontend tampil dalam bentuk checklist dokumen interaktif.
                     </div>

@@ -102,7 +102,7 @@
                                    name="judul"
                                    class="form-control @error('judul') is-invalid @enderror"
                                    value="{{ old('judul', $visiMisi->judul) }}"
-                                   placeholder="Contoh: Visi UIS, Misi Fakultas, Sasaran Strategis">
+                                   placeholder="Contoh: Visi Penerbit Yapista Ibnu Sina, Misi Fakultas, Sasaran Strategis">
                             <div class="form-text text-muted small">Label kecil di bawah gambar (bisa dikosongkan).</div>
                             @error('judul')
                                 <div class="invalid-feedback">{{ $message }}</div>

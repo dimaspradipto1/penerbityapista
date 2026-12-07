@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-pencil-square me-2 text-warning"></i>Form Edit Post & Berita UIS
+                    <i class="bi bi-pencil-square me-2 text-warning"></i>Form Edit Post & Berita Penerbit Yapista Ibnu Sina
                 </h5>
             </div>
             <div class="card-body pt-4">

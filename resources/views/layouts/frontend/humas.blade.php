@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Biro Humas & Protokoler — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Portal Resmi Biro Hubungan Masyarakat dan Protokoler Universitas Ibnu Sina (UIS) Batam — Informasi publik, rilis pers, majalah profil, media sosial, dan layanan aduan.')
-@section('meta_keywords', 'humas uis, biro humas universitas ibnu sina, ppid uis, siaran pers uis, berita kampus uis')
+@section('title', 'Biro Humas & Protokoler — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Portal Resmi Biro Hubungan Masyarakat dan Protokoler Penerbit Yapista Ibnu Sina Batam — Informasi publik, rilis pers, majalah profil, media sosial, dan layanan aduan.')
+@section('meta_keywords', 'humas penerbit yapista ibnu sina, biro humas penerbit yapista ibnu sina, ppid penerbit yapista ibnu sina, siaran pers penerbit yapista ibnu sina, berita kampus penerbit yapista ibnu sina')
 
 @section('content')
 @php
@@ -627,14 +627,14 @@
 @php
   $heroBgUrl = $heroHumas?->background_image_url ?: asset('frontend/img/gedung-uis.jpg');
   $heroJudul = $heroHumas?->judul ?: 'Selamat Datang';
-  $heroSubjudul = $heroHumas?->subjudul ?: 'di Biro Hubungan Masyarakat dan Protokoler Universitas Ibnu Sina';
+  $heroSubjudul = $heroHumas?->subjudul ?: 'di Biro Hubungan Masyarakat dan Protokoler Penerbit Yapista Ibnu Sina';
   $heroBadge = $heroHumas?->badge_text ?: 'Layanan';
   $pillText1 = $heroHumas?->pill_text_1 ?: 'Informasi Khusus PMB TA 2026/2027';
   $pillUrl1 = $heroHumas?->pill_url_1 ?: route('homepage.informasi-pmb');
 @endphp
 
 <!-- ══════════════════════════════════════════════════════
-     1. HERO BANNER HUMAS UIS
+     1. HERO BANNER HUMAS PENERBIT YAPISTA IBNU SINA
 ══════════════════════════════════════════════════════ -->
 <section class="humas-hero-section text-center" style="background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.20) 50%, rgba(0, 0, 0, 0.55) 100%), url('{{ $heroBgUrl }}') center/cover no-repeat;">
   <div class="container position-relative">
@@ -768,7 +768,7 @@
                 $previewIcon  = 'bi-camera-reels text-danger';
                 $btnText      = 'Ikuti';
                 $btnIcon      = 'bi-instagram';
-                $defaultLabel = 'Instagram Resmi UIS';
+                $defaultLabel = 'Instagram Resmi Penerbit Yapista Ibnu Sina';
                 $defaultHandle= '@universitasibnusina';
             } elseif (str_contains($lowerName, 'tiktok')) {
                 $brandIcon    = 'bi-tiktok';
@@ -789,7 +789,7 @@
                 $btnText      = 'Kunjungi';
                 $btnIcon      = 'bi-facebook';
                 $defaultLabel = 'Facebook & YouTube Humas';
-                $defaultHandle= 'Universitas Ibnu Sina';
+                $defaultHandle= 'Penerbit Yapista Ibnu Sina';
             } elseif (str_contains($lowerName, 'youtube')) {
                 $brandIcon    = 'bi-youtube';
                 $brandColor   = '#ff0000';
@@ -798,8 +798,8 @@
                 $previewIcon  = 'bi-play-btn-fill text-danger';
                 $btnText      = 'Kunjungi';
                 $btnIcon      = 'bi-youtube';
-                $defaultLabel = 'YouTube Resmi UIS';
-                $defaultHandle= 'Universitas Ibnu Sina Channel';
+                $defaultLabel = 'YouTube Resmi Penerbit Yapista Ibnu Sina';
+                $defaultHandle= 'Penerbit Yapista Ibnu Sina Channel';
             } elseif (str_contains($lowerName, 'whatsapp') || str_contains($lowerName, 'wa')) {
                 $brandIcon    = 'bi-whatsapp';
                 $brandColor   = '#25D366';
@@ -818,8 +818,8 @@
                 $previewIcon  = 'bi-briefcase-fill text-primary';
                 $btnText      = 'Terhubung';
                 $btnIcon      = 'bi-linkedin';
-                $defaultLabel = 'Jejaring Profesional UIS';
-                $defaultHandle= 'Universitas Ibnu Sina';
+                $defaultLabel = 'Jejaring Profesional Penerbit Yapista Ibnu Sina';
+                $defaultHandle= 'Penerbit Yapista Ibnu Sina';
             } else {
                 $brandIcon    = !empty($sm->icon) ? $sm->icon : 'bi-globe2';
                 $brandColor   = '#046B26';
@@ -828,7 +828,7 @@
                 $previewIcon  = $brandIcon . ' text-success';
                 $btnText      = 'Kunjungi';
                 $btnIcon      = 'bi-box-arrow-up-right';
-                $defaultLabel = $sm->nama . ' Resmi UIS';
+                $defaultLabel = $sm->nama . ' Resmi Penerbit Yapista Ibnu Sina';
                 $defaultHandle= $sm->nama;
             }
 
@@ -856,7 +856,7 @@
             $hasMedia       = !empty($sm->thumbnail_video_url);
             $isVideoFile    = method_exists($sm, 'isVideoFile') ? $sm->isVideoFile() : false;
             $videoTargetUrl = !empty($sm->video_url) ? $sm->video_url : ($sm->url ?? '#');
-            $videoJudul     = !empty($sm->video_judul) ? $sm->video_judul : ('Video & Momen Terbaru ' . $sm->nama . ' UIS');
+            $videoJudul     = !empty($sm->video_judul) ? $sm->video_judul : ('Video & Momen Terbaru ' . $sm->nama . ' Penerbit Yapista Ibnu Sina');
           @endphp
           <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
             <div class="humas-phone-card">
@@ -1056,7 +1056,7 @@
       </div>
       <div class="col">
         <h4 class="fw-bold mb-1 text-white">Ada yang ingin ditanyakan? Kami siap bantu!</h4>
-        <p class="text-white-50 mb-0 small">Tim Layanan Humas & Informasi UIS siap melayani pertanyaan dan permohonan informasi Anda.</p>
+        <p class="text-white-50 mb-0 small">Tim Layanan Humas & Informasi Penerbit Yapista Ibnu Sina siap melayani pertanyaan dan permohonan informasi Anda.</p>
       </div>
       <div class="col-md-auto text-md-end">
         @if(!empty($cleanWa))

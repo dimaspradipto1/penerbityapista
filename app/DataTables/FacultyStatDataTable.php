@@ -24,13 +24,13 @@ class FacultyStatDataTable extends DataTable
             ->addColumn('DT_RowIndex', '')
             ->addColumn('preview', function ($stat) {
                 return '<img src="'.e($stat->bg_image_url).'"
-                             alt="Background UIS"
+                             alt="Background Penerbit Yapista Ibnu Sina"
                              style="width:140px;height:70px;object-fit:cover;border-radius:8px;border:1px solid #dee2e6"
                              loading="lazy">';
             })
             ->addColumn('title', function ($stat) {
                 return '<div>
-                            <div class="fw-semibold">'.e($stat->title ?? 'Universitas Ibnu Sina').'</div>
+                            <div class="fw-semibold">'.e($stat->title ?? 'Penerbit Yapista Ibnu Sina').'</div>
                         </div>';
             })
             ->addColumn('stats_summary', function ($stat) {

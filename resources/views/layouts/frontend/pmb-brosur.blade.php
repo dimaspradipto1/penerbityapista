@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Galeri Brosur & Poster PMB — Universitas Ibnu Sina')
-@section('meta_description', 'Galeri brosur promosi dan poster infografis resmi Penerimaan Mahasiswa Baru (PMB) Universitas Ibnu Sina serta seluruh fakultas. Unduh materi publikasi resolusi HD dan dokumen PDF gratis.')
+@section('title', 'Galeri Brosur & Poster PMB — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Galeri brosur promosi dan poster infografis resmi Penerimaan Mahasiswa Baru (PMB) Penerbit Yapista Ibnu Sina serta seluruh fakultas. Unduh materi publikasi resolusi HD dan dokumen PDF gratis.')
 
 @push('styles')
 <style>
@@ -294,7 +294,7 @@
           Galeri Brosur & Poster PMB Seluruh Fakultas
         </h1>
         <p class="text-white-50 mb-0" style="font-size: 14.5px; max-width: 840px; line-height: 1.6;">
-          Eksplorasi kumpulan brosur dan infografis resmi Penerimaan Mahasiswa Baru Universitas Ibnu Sina serta seluruh fakultas. Anda dapat memfilter berdasarkan fakultas, melihat pratinjau, dan mengunduh gambar resolusi tinggi (HD) secara gratis.
+          Eksplorasi kumpulan brosur dan infografis resmi Penerimaan Mahasiswa Baru Penerbit Yapista Ibnu Sina serta seluruh fakultas. Anda dapat memfilter berdasarkan fakultas, melihat pratinjau, dan mengunduh gambar resolusi tinggi (HD) secara gratis.
         </p>
       </div>
     </div>
@@ -445,9 +445,9 @@
       <span class="badge rounded-pill px-3 py-1 fw-bold mb-2 text-dark" style="background-color: #FED802; font-size: 11px;">
         Pendaftaran Daring
       </span>
-      <h3 class="fw-bold mb-2 text-white">Daftar Sekarang Sebagai Mahasiswa Baru UIS</h3>
+      <h3 class="fw-bold mb-2 text-white">Daftar Sekarang Sebagai Mahasiswa Baru Penerbit Yapista Ibnu Sina</h3>
       <p class="text-white-50 small mx-auto mb-4" style="max-width: 620px; line-height: 1.7;">
-        Proses pendaftaran cepat, transparan, dan dapat diakses dari mana saja melalui portal resmi PMB online Universitas Ibnu Sina.
+        Proses pendaftaran cepat, transparan, dan dapat diakses dari mana saja melalui portal resmi PMB online Penerbit Yapista Ibnu Sina.
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a href="{{ $pmbPortalUrl }}" target="_blank" rel="noopener noreferrer" class="btn fw-bold px-4 py-2.5 rounded-pill shadow" style="background-color: #FED802; color: #111827;">
@@ -504,7 +504,7 @@
 
       {{-- Footer Modal --}}
       <div class="modal-footer bg-dark border-top border-secondary py-2 px-3 d-flex justify-content-between flex-wrap gap-2">
-        <span class="text-white-50 small"><i class="bi bi-shield-check text-success me-1"></i> Materi Resmi Admisi & PMB UIS</span>
+        <span class="text-white-50 small"><i class="bi bi-shield-check text-success me-1"></i> Materi Resmi Admisi & PMB PENERBIT YAPISTA IBNU SINA</span>
         <div class="d-flex align-items-center gap-2">
           <a id="lightboxNewTabBtn" href="#" target="_blank" class="btn btn-outline-light btn-sm px-3 rounded-pill fw-semibold">
             <i class="bi bi-box-arrow-up-right me-1"></i> Buka Gambar Penuh
@@ -623,7 +623,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.btn-trigger-lightbox').forEach(el => {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      const title = this.getAttribute('data-title') || 'Brosur PMB UIS';
+      const title = this.getAttribute('data-title') || 'Brosur PMB Penerbit Yapista Ibnu Sina';
       const kategori = this.getAttribute('data-kategori') || 'Universitas';
       const imgSrc = this.getAttribute('data-img') || '';
       const downloadSrc = this.getAttribute('data-download') || imgSrc;

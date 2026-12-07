@@ -45,7 +45,7 @@
                         </label>
                         <select name="kategori" id="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
                             <option value="universitas" {{ old('kategori', $kategori ?? 'universitas') === 'universitas' ? 'selected' : '' }}>
-                                🏛️ Media Sosial Universitas (Tampil di Beranda Utama UIS)
+                                🏛️ Media Sosial Universitas (Tampil di Beranda Utama Penerbit Yapista Ibnu Sina)
                             </option>
                             <option value="humas" {{ old('kategori', $kategori ?? '') === 'humas' ? 'selected' : '' }}>
                                 📢 Media Sosial Humas (Tampil di Beranda Humas & Smartphone Video Mockup)
@@ -211,7 +211,7 @@
                                    name="video_judul"
                                    class="form-control @error('video_judul') is-invalid @enderror"
                                    value="{{ old('video_judul') }}"
-                                   placeholder="Contoh: Highlight Dies Natalis & Prestasi Mahasiswa UIS 2026">
+                                   placeholder="Contoh: Highlight Dies Natalis & Prestasi Mahasiswa Penerbit Yapista Ibnu Sina 2026">
                             <div class="form-text">Judul atau deskripsi singkat yang muncul pada overlay layar card smartphone.</div>
                             @error('video_judul')
                                 <div class="invalid-feedback">{{ $message }}</div>

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('informasi_pmb_humas', function (Blueprint $table) {
             $table->id();
             $table->string('judul')->default('Informasi Khusus Penerimaan Mahasiswa Baru');
-            $table->string('subjudul')->nullable()->default('Tahun Akademik 2026/2027 — Universitas Ibnu Sina');
+            $table->string('subjudul')->nullable()->default('Tahun Akademik 2026/2027 — Penerbit Yapista Ibnu Sina');
             $table->string('badge_text')->nullable()->default('PMB TA 2026/2027');
             $table->text('deskripsi_singkat')->nullable();
             $table->string('file_pdf')->nullable();

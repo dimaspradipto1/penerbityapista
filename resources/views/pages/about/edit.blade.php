@@ -2,12 +2,12 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tentang UIS</h1>
+    <h1>Tentang Penerbit Yapista Ibnu Sina</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
             <li class="breadcrumb-item">Profil</li>
-            <li class="breadcrumb-item active">Tentang UIS</li>
+            <li class="breadcrumb-item active">Tentang Penerbit Yapista Ibnu Sina</li>
         </ol>
     </nav>
 </div>
@@ -25,7 +25,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-pencil-square me-2 text-primary"></i>Form Sunting Profil Tentang UIS
+                    <i class="bi bi-pencil-square me-2 text-primary"></i>Form Sunting Profil Tentang Penerbit Yapista Ibnu Sina
                 </h5>
                 <a href="{{ route('homepage.tentang') }}" target="_blank" class="btn btn-sm btn-outline-success">
                     <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Halaman
@@ -56,7 +56,7 @@
                         
                         <div class="mb-3">
                             <label for="judul_profil" class="form-label fw-semibold">Judul Profil Universitas</label>
-                            <input type="text" id="judul_profil" name="judul_profil" class="form-control @error('judul_profil') is-invalid @enderror" value="{{ old('judul_profil', $about->judul_profil) }}" placeholder="Contoh: Kampusnya Profesional Muda — Universitas Ibnu Sina">
+                            <input type="text" id="judul_profil" name="judul_profil" class="form-control @error('judul_profil') is-invalid @enderror" value="{{ old('judul_profil', $about->judul_profil) }}" placeholder="Contoh: Kampusnya Profesional Muda — Penerbit Yapista Ibnu Sina">
                             @error('judul_profil')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -64,7 +64,7 @@
 
                         <div class="mb-4">
                             <label for="deskripsi_profil_1" class="form-label fw-semibold">Deskripsi Profil Universitas</label>
-                            <textarea id="deskripsi_profil_1" name="deskripsi_profil_1" rows="6" class="form-control tinymce-editor @error('deskripsi_profil_1') is-invalid @enderror" placeholder="Tuliskan deskripsi profil resmi Universitas Ibnu Sina">{{ old('deskripsi_profil_1', $about->deskripsi_profil_1) }}</textarea>
+                            <textarea id="deskripsi_profil_1" name="deskripsi_profil_1" rows="6" class="form-control tinymce-editor @error('deskripsi_profil_1') is-invalid @enderror" placeholder="Tuliskan deskripsi profil resmi Penerbit Yapista Ibnu Sina">{{ old('deskripsi_profil_1', $about->deskripsi_profil_1) }}</textarea>
                             @error('deskripsi_profil_1')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -94,7 +94,7 @@
                                     <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm" style="max-height: 240px; max-width: 420px;">
                                         <iframe 
                                             src="{{ $about->youtube_embed_url }}" 
-                                            title="Video Profil UIS" 
+                                            title="Video Profil Penerbit Yapista Ibnu Sina" 
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                                             referrerpolicy="strict-origin-when-cross-origin" 
                                             allowfullscreen>
@@ -123,7 +123,7 @@
 
                                 <div class="col-md-6">
                                     <label for="dokumen_nama" class="form-label fw-semibold small">Label / Nama Tombol Dokumen</label>
-                                    <input type="text" id="dokumen_nama" name="dokumen_nama" class="form-control @error('dokumen_nama') is-invalid @enderror" value="{{ old('dokumen_nama', $about->dokumen_nama) }}" placeholder="Contoh: Dokumen Profil Lengkap Universitas Ibnu Sina">
+                                    <input type="text" id="dokumen_nama" name="dokumen_nama" class="form-control @error('dokumen_nama') is-invalid @enderror" value="{{ old('dokumen_nama', $about->dokumen_nama) }}" placeholder="Contoh: Dokumen Profil Lengkap Penerbit Yapista Ibnu Sina">
                                     @error('dokumen_nama')
                                         <div class="text-danger small mt-1">{{ $message }}</div>
                                     @enderror

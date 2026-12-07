@@ -230,7 +230,7 @@
                 <button type="button" class="preset-badge" onclick="applyFullPreset('uis_green')">
                     <span class="preset-dot" style="background: #046B26;"></span>
                     <span class="preset-dot" style="background: #FED802; margin-left:-4px;"></span>
-                    Hijau & Kuning UIS (Standar)
+                    Hijau & Kuning Penerbit Yapista Ibnu Sina (Standar)
                 </button>
                 <button type="button" class="preset-badge" onclick="applyFullPreset('gold_dark')">
                     <span class="preset-dot" style="background: #111827;"></span>
@@ -303,9 +303,9 @@
                             <!-- Navbar Preview -->
                             <div id="pvHeaderNav" class="preview-header-nav" style="background: {{ $theme->header_bg_color }}; border-bottom: 3px solid {{ $theme->header_border_color }};">
                                 <div class="d-flex align-items-center gap-2">
-                                    <img src="{{ asset('frontend/img/logouis.png') }}" alt="Logo" style="height: 36px;" onerror="this.style.display='none'">
+                                    <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Logo" style="height: 36px;" onerror="this.style.display='none'">
                                     <div style="line-height: 1.15;">
-                                        <div id="pvHeaderBrand" style="font-weight: 800; font-size: 0.9rem; color: {{ $theme->header_text_color }};">UNIVERSITAS IBNU SINA</div>
+                                        <div id="pvHeaderBrand" style="font-weight: 800; font-size: 0.9rem; color: {{ $theme->header_text_color }};">PENERBIT YAPISTA IBNU SINA</div>
                                         <div id="pvHeaderSubBrand" style="font-size: 0.72rem; opacity: 0.85; color: {{ $theme->header_text_color }};">Unggul, Bermartabat & Berintegritas</div>
                                     </div>
                                 </div>
@@ -323,7 +323,7 @@
                             <div id="pvHeroBanner" style="background: {{ $theme->hero_bg_color }}; border-bottom: 4px solid {{ $theme->hero_border_color }}; padding: 20px 24px; color: #fff;">
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                                     <div>
-                                        <span id="pvSecondaryBadge" style="background: {{ $theme->secondary_color }}; color: {{ $theme->primary_color }}; font-size: 0.68rem; font-weight: 800; padding: 3px 10px; border-radius: 50px; text-transform: uppercase;">UNIVERSITAS IBNU SINA</span>
+                                        <span id="pvSecondaryBadge" style="background: {{ $theme->secondary_color }}; color: {{ $theme->primary_color }}; font-size: 0.68rem; font-weight: 800; padding: 3px 10px; border-radius: 50px; text-transform: uppercase;">PENERBIT YAPISTA IBNU SINA</span>
                                         <h6 class="fw-bold mb-0 mt-2 text-white">Banner Hero Halaman & Warna Brand Utama</h6>
                                     </div>
                                     <div class="d-flex gap-2">
@@ -504,7 +504,7 @@
                             <div id="pvFooterBox" class="preview-footer-box" style="background: {{ $theme->footer_bg_color }}; color: {{ $theme->footer_text_color }}; border-top: 4px solid {{ $theme->footer_border_top_color }};">
                                 <div class="row g-3">
                                     <div class="col-md-5">
-                                        <div id="pvFooterHeading1" style="color: {{ $theme->footer_heading_color }}; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px;">UNIVERSITAS IBNU SINA</div>
+                                        <div id="pvFooterHeading1" style="color: {{ $theme->footer_heading_color }}; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px;">PENERBIT YAPISTA IBNU SINA</div>
                                         <p id="pvFooterDesc" style="font-size: 0.78rem; opacity: 0.9; margin-bottom: 12px; color: {{ $theme->footer_text_color }};">
                                             Mewujudkan Perguruan Tinggi Terkemuka Berdaya Saing Global, Inovatif, dan Berakhlak Mulia.
                                         </p>
@@ -611,8 +611,8 @@
                             <!-- Admin Topbar Preview -->
                             <div id="pvAdminHeader" style="background: {{ $theme->admin_header_bg_color }}; border-bottom: 3px solid {{ $theme->admin_header_border_color }}; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between;">
                                 <div class="d-flex align-items-center gap-2">
-                                    <img src="{{ asset('frontend/img/logouis.png') }}" alt="Logo" style="height: 28px;" onerror="this.style.display='none'">
-                                    <span id="pvAdminBrand" style="color: {{ $theme->admin_header_brand_color }}; font-weight: 800; font-size: 0.9rem;">Portal UIS</span>
+                                    <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Logo" style="height: 28px;" onerror="this.style.display='none'">
+                                    <span id="pvAdminBrand" style="color: {{ $theme->admin_header_brand_color }}; font-weight: 800; font-size: 0.9rem;">Portal Penerbit Yapista Ibnu Sina</span>
                                     <i id="pvAdminToggle" class="bi bi-list ms-2" style="color: {{ $theme->admin_header_text_color }}; font-size: 1.2rem;"></i>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">

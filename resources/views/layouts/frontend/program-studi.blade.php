@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Program Studi — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Temukan Program Studi (Prodi) pilihan Anda di Universitas Ibnu Sina (UIS) Batam. Program Pascasarjana (S2) dan Program Sarjana (S1) di FEB, FST, dan FIKES.')
-@section('meta_keywords', 'program studi uis, prodi universitas ibnu sina, s2 magister manajemen, s2 kesehatan masyarakat, s1 manajemen, s1 akuntansi, s1 teknik industri, s1 teknik informatika, s1 sistem informasi, s1 teknik logistik, s1 teknik perkapalan, s1 k3, s1 kesehatan lingkungan')
+@section('title', 'Program Studi — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Temukan Program Studi (Prodi) pilihan Anda di Penerbit Yapista Ibnu Sina Batam. Program Pascasarjana (S2) dan Program Sarjana (S1) di FEB, FST, dan FIKES.')
+@section('meta_keywords', 'program studi penerbit yapista ibnu sina, prodi penerbit yapista ibnu sina, s2 magister manajemen, s2 kesehatan masyarakat, s1 manajemen, s1 akuntansi, s1 teknik industri, s1 teknik informatika, s1 sistem informasi, s1 teknik logistik, s1 teknik perkapalan, s1 k3, s1 kesehatan lingkungan')
 
 @push('styles')
 <style>
@@ -254,7 +254,7 @@
           Temukan Prodi Pilihan Anda
         </h2>
         <p class="text-secondary mb-0" style="font-size: 15.5px; line-height: 1.85; text-align: justify;">
-          Kami hadir dengan berbagai Program Studi (Prodi) yang dapat Anda pilih. Kenali potensi Anda, kemudian lihat program yang kami tawarkan dan selaraskan keterampilan yang dimiliki untuk dikembangkan lebih lanjut di perguruan tinggi. Komitmen kami terus mengembangkan program studi sesuai kemajuan zaman yang dapat dimanfaatkan bagi kita semua. Selamat bergabung di Universitas Ibnu Sina.
+          Kami hadir dengan berbagai Program Studi (Prodi) yang dapat Anda pilih. Kenali potensi Anda, kemudian lihat program yang kami tawarkan dan selaraskan keterampilan yang dimiliki untuk dikembangkan lebih lanjut di perguruan tinggi. Komitmen kami terus mengembangkan program studi sesuai kemajuan zaman yang dapat dimanfaatkan bagi kita semua. Selamat bergabung di Penerbit Yapista Ibnu Sina.
         </p>
       </div>
 
@@ -263,7 +263,7 @@
           <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1 rounded-pill">Penerimaan Mahasiswa Baru</span>
           <h3 class="fw-bold text-white mb-2" style="font-size: 24px;">Sudah memiliki pilihan?</h3>
           <p class="text-white-50 small mb-4" style="line-height: 1.65;">
-            Daftarkan diri Anda sekarang melalui portal resmi Penerimaan Mahasiswa Baru (PMB) Universitas Ibnu Sina.
+            Daftarkan diri Anda sekarang melalui portal resmi Penerimaan Mahasiswa Baru (PMB) Penerbit Yapista Ibnu Sina.
           </p>
           <div class="d-flex flex-wrap gap-2">
             <a href="{{ $pmbUrl }}" target="_blank" rel="noopener noreferrer" class="uis-btn-pmb-gold">

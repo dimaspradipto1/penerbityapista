@@ -66,12 +66,12 @@
 
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Paragraf Narasi 1</label>
-                                        <textarea name="sejarah_deskripsi_1" rows="4" class="form-control">{{ old('sejarah_deskripsi_1', $about?->sejarah_deskripsi_1 ?: 'Universitas Ibnu Sina (UIS) Batam berdiri dari tonggak sejarah panjang pengabdian Yayasan Pendidikan Ibnu Sina Batam (YAPISNA) sejak tahun 1993 dalam memajukan kualitas sumber daya manusia di kawasan strategis perbatasan Kepulauan Riau.') }}</textarea>
+                                        <textarea name="sejarah_deskripsi_1" rows="4" class="form-control">{{ old('sejarah_deskripsi_1', $about?->sejarah_deskripsi_1 ?: 'Penerbit Yapista Ibnu Sina Batam berdiri dari tonggak sejarah panjang pengabdian Yayasan Pendidikan Ibnu Sina Batam (YAPISNA) sejak tahun 1993 dalam memajukan kualitas sumber daya manusia di kawasan strategis perbatasan Kepulauan Riau.') }}</textarea>
                                     </div>
 
                                     <div class="mb-0">
                                         <label class="form-label fw-semibold small">Paragraf Narasi 2</label>
-                                        <textarea name="sejarah_deskripsi_2" rows="4" class="form-control">{{ old('sejarah_deskripsi_2', $about?->sejarah_deskripsi_2 ?: 'Melalui penggabungan tiga institusi pendidikan tinggi terkemuka—Sekolah Tinggi Teknik (STT), Sekolah Tinggi Ilmu Ekonomi (STIE), dan Sekolah Tinggi Ilmu Kesehatan (STIKES)—lembaga ini resmi bertransformasi menjadi Universitas Ibnu Sina berdasarkan Surat Keputusan Menristekdikti RI. Kini UIS menaungi Fakultas Teknik, Fakultas Ekonomi & Bisnis (FEB), Fakultas Ilmu Kesehatan (FIKES), dan Program Pascasarjana.') }}</textarea>
+                                        <textarea name="sejarah_deskripsi_2" rows="4" class="form-control">{{ old('sejarah_deskripsi_2', $about?->sejarah_deskripsi_2 ?: 'Melalui penggabungan tiga institusi pendidikan tinggi terkemuka—Sekolah Tinggi Teknik (STT), Sekolah Tinggi Ilmu Ekonomi (STIE), dan Sekolah Tinggi Ilmu Kesehatan (STIKES)—lembaga ini resmi bertransformasi menjadi Penerbit Yapista Ibnu Sina berdasarkan Surat Keputusan Menristekdikti RI. Kini Penerbit Yapista Ibnu Sina menaungi Fakultas Teknik, Fakultas Ekonomi & Bisnis (FEB), Fakultas Ilmu Kesehatan (FIKES), dan Program Pascasarjana.') }}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -99,7 +99,7 @@
 
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Kutipan / Narasi Dalam Kartu</label>
-                                        <textarea name="sejarah_card_narasi" rows="4" class="form-control">{{ old('sejarah_card_narasi', $about?->sejarah_card_narasi ?: 'Setiap fase perkembangan Universitas Ibnu Sina diarahkan untuk memperkuat mutu pembelajaran berbasis teknologi informasi, riset terapan bernilai guna bagi industri manufaktur dan maritim, serta membentuk lulusan berjiwa entrepreneur berbasis Imtaq.') }}</textarea>
+                                        <textarea name="sejarah_card_narasi" rows="4" class="form-control">{{ old('sejarah_card_narasi', $about?->sejarah_card_narasi ?: 'Setiap fase perkembangan Penerbit Yapista Ibnu Sina diarahkan untuk memperkuat mutu pembelajaran berbasis teknologi informasi, riset terapan bernilai guna bagi industri manufaktur dan maritim, serta membentuk lulusan berjiwa entrepreneur berbasis Imtaq.') }}</textarea>
                                     </div>
 
                                     <div class="row g-2">

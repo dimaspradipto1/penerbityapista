@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Mitra & Kerjasama — Universitas Ibnu Sina')
-@section('meta_description', 'Jelajahi jejaring mitra dan data program kerjasama Universitas Ibnu Sina (MOU, MOA, dan IA).')
+@section('title', 'Mitra & Kerjasama — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Jelajahi jejaring mitra dan data program kerjasama Penerbit Yapista Ibnu Sina (MOU, MOA, dan IA).')
 
 @section('content')
 <style>

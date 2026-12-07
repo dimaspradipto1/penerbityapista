@@ -26,7 +26,7 @@ return new class extends Migration
         // 2. Tabel Pengaturan Judul & Subjudul Header Seksi Media Sosial
         Schema::create('social_media_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('judul_seksi')->default('IKUTI UIS DI MEDIA SOSIAL');
+            $table->string('judul_seksi')->default('IKUTI PENERBIT YAPISTA IBNU SINA DI MEDIA SOSIAL');
             $table->text('subjudul_seksi')->nullable();
             $table->timestamps();
         });

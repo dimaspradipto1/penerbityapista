@@ -5,7 +5,7 @@
   $newsCategory = $gallery->kategori_berita ?: ($gallery->news->category ?? ($isHumas ? 'Dokumentasi Humas' : 'Berita Universitas'));
 @endphp
 
-@section('title', ($gallery->judul ?? 'Dokumentasi Visual') . ($isHumas ? ' — Galeri Humas UIS' : ' — Galeri Universitas Ibnu Sina'))
+@section('title', ($gallery->judul ?? 'Dokumentasi Visual') . ($isHumas ? ' — Galeri Humas Penerbit Yapista Ibnu Sina' : ' — Galeri Penerbit Yapista Ibnu Sina'))
 @section('meta_description', Str::limit(strip_tags($gallery->deskripsi ?? $gallery->judul), 160))
 
 @section('content')
@@ -121,7 +121,7 @@
       </span>
     </div>
     <h1 class="fw-bold mb-0 text-white" style="font-size: 32px; line-height: 1.35; letter-spacing: -0.5px;">
-      {{ $gallery->judul ?? ($isHumas ? 'Dokumentasi Kegiatan Humas UIS' : 'Dokumentasi Kegiatan Universitas Ibnu Sina') }}
+      {{ $gallery->judul ?? ($isHumas ? 'Dokumentasi Kegiatan Humas Penerbit Yapista Ibnu Sina' : 'Dokumentasi Kegiatan Penerbit Yapista Ibnu Sina') }}
     </h1>
   </div>
 </div>
@@ -158,7 +158,7 @@
         <!-- Main Photo Viewer -->
         @if(!empty($mainPhoto))
           <div class="gallery-main-showcase mb-3">
-            <img id="mainGalleryImg" src="{{ asset('storage/' . $mainPhoto) }}" alt="{{ $gallery->judul ?? 'Dokumentasi UIS' }}" class="img-fluid">
+            <img id="mainGalleryImg" src="{{ asset('storage/' . $mainPhoto) }}" alt="{{ $gallery->judul ?? 'Dokumentasi Penerbit Yapista Ibnu Sina' }}" class="img-fluid">
             
             {{-- Counter Pill --}}
             <span class="badge position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm" style="background: rgba(2, 56, 20, 0.88); backdrop-filter: blur(6px); color: #FED802; font-weight: 700; font-size: 12px; z-index: 4;">
@@ -183,7 +183,7 @@
         @else
           <div class="p-5 rounded-4 text-center text-white mb-4 shadow-sm" style="background: #046B26;">
             <i class="bi bi-camera-fill" style="font-size: 64px; color: #FED802;"></i>
-            <h4 class="fw-bold mt-2 mb-0">{{ $isHumas ? 'Dokumentasi Humas UIS' : 'Dokumentasi Universitas Ibnu Sina' }}</h4>
+            <h4 class="fw-bold mt-2 mb-0">{{ $isHumas ? 'Dokumentasi Humas Penerbit Yapista Ibnu Sina' : 'Dokumentasi Penerbit Yapista Ibnu Sina' }}</h4>
           </div>
         @endif
 
@@ -260,7 +260,7 @@
             </div>
           @else
             <p class="text-muted mb-0">
-              Dokumentasi visual kegiatan dan publikasi resmi {{ $isHumas ? 'kehumasan' : 'sivitas akademika' }} Universitas Ibnu Sina (UIS).
+              Dokumentasi visual kegiatan dan publikasi resmi {{ $isHumas ? 'kehumasan' : 'sivitas akademika' }} Penerbit Yapista Ibnu Sina.
             </p>
           @endif
 
@@ -278,7 +278,7 @@
 
             @php
               $shareUrl  = urlencode(url()->current());
-              $shareText = urlencode(($isHumas ? 'Dokumentasi Humas UIS: ' : 'Dokumentasi UIS: ') . ($gallery->judul ?? 'Dokumentasi Visual'));
+              $shareText = urlencode(($isHumas ? 'Dokumentasi Humas Penerbit Yapista Ibnu Sina: ' : 'Dokumentasi Penerbit Yapista Ibnu Sina: ') . ($gallery->judul ?? 'Dokumentasi Visual'));
             @endphp
             <div class="d-flex align-items-center gap-2">
               <span class="text-muted small fw-semibold">Bagikan:</span>
@@ -327,7 +327,7 @@
 
           <div class="info-meta-row">
             <span class="info-meta-label">Unit Penerbit</span>
-            <span class="info-meta-val text-dark">{{ $isHumas ? 'Biro Humas & Promosi' : 'Universitas Ibnu Sina' }}</span>
+            <span class="info-meta-val text-dark">{{ $isHumas ? 'Biro Humas & Promosi' : 'Penerbit Yapista Ibnu Sina' }}</span>
           </div>
 
           <div class="info-meta-row">

@@ -1,14 +1,14 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Visi & Misi — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Visi, Misi, dan Tata Nilai Budaya Institusi Universitas Ibnu Sina.')
-@section('meta_keywords', 'visi misi uis, visi universitas ibnu sina, misi universitas ibnu sina batam, tata nilai uis')
+@section('title', 'Visi & Misi — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Visi, Misi, dan Tata Nilai Budaya Institusi Penerbit Yapista Ibnu Sina.')
+@section('meta_keywords', 'visi misi penerbit yapista ibnu sina, visi penerbit yapista ibnu sina, misi penerbit yapista ibnu sina batam, tata nilai penerbit yapista ibnu sina')
 
 @push('styles')
 <style>
   /* ═══════════════════════════════════════════════
-     BANNER FULLWIDTH VISI, MISI & TATA NILAI UIS
-     (Sesuai Desain Acuan Asli UIS, Fullwidth, Responsif)
+     BANNER FULLWIDTH VISI, MISI & TATA NILAI PENERBIT YAPISTA IBNU SINA
+     (Sesuai Desain Acuan Asli Penerbit Yapista Ibnu Sina, Fullwidth, Responsif)
   ═══════════════════════════════════════════════ */
   .visimisi-fullwidth-wrapper {
     width: 100%;
@@ -52,7 +52,7 @@
     right: 24px;
   }
 
-  /* Section Badge Pills: VISI:, MISI:, TATA NILAI UIS "CIP": */
+  /* Section Badge Pills: VISI:, MISI:, TATA NILAI PENERBIT YAPISTA IBNU SINA "CIP": */
   .visimisi-pill-badge {
     background: #fed802;
     color: #024618;
@@ -212,7 +212,7 @@
 ])
 
 <!-- ═══════════════════════════════════════════════
-     POSTER RESMI VISI, MISI & TATA NILAI UIS
+     POSTER RESMI VISI, MISI & TATA NILAI PENERBIT YAPISTA IBNU SINA
      (Format Fullwidth Sesuai Desain Acuan Resmi)
 ═══════════════════════════════════════════════ -->
 @php
@@ -236,7 +236,7 @@
 
   <div class="container position-relative" style="z-index: 3;">
     
-    {{-- Konten Dinamis Visi, Misi & Tata Nilai UIS --}}
+    {{-- Konten Dinamis Visi, Misi & Tata Nilai Penerbit Yapista Ibnu Sina --}}
     <div class="row justify-content-center">
       <div class="col-xl-9 col-lg-10 col-12" data-aos="fade-up" data-aos-delay="100">
           
@@ -308,7 +308,7 @@
           <div class="visimisi-section-block mb-2">
             <div class="text-center mb-2">
               <div class="visimisi-pill-badge">
-                <i class="bi bi-gem"></i> {{ $about?->visimisi_tatanilai_judul ?? 'TATA NILAI UIS "CIP"' }}:
+                <i class="bi bi-gem"></i> {{ $about?->visimisi_tatanilai_judul ?? 'TATA NILAI PENERBIT YAPISTA IBNU SINA "CIP"' }}:
               </div>
             </div>
             <div class="visimisi-content-card">

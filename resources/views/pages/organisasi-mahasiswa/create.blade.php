@@ -40,7 +40,7 @@
 
                 <div class="col-md-4">
                     <label for="singkatan" class="form-label fw-semibold text-dark">Singkatan / Akronim</label>
-                    <input type="text" name="singkatan" id="singkatan" class="form-control @error('singkatan') is-invalid @enderror" placeholder="Contoh: BEM UIS / HMTI" value="{{ old('singkatan') }}">
+                    <input type="text" name="singkatan" id="singkatan" class="form-control @error('singkatan') is-invalid @enderror" placeholder="Contoh: BEM PENERBIT YAPISTA IBNU SINA / HMTI" value="{{ old('singkatan') }}">
                     @error('singkatan')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

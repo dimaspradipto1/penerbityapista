@@ -1,6 +1,6 @@
 @extends('layouts.frontend.template')
 
-@section('title', $feature->judul . ' — Universitas Ibnu Sina (UIS)')
+@section('title', $feature->judul . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($feature->deskripsi), 160))
 
 @push('styles')
@@ -45,7 +45,7 @@
     <div class="breadcrumb-custom mb-3">
       <a href="{{ route('homepage') }}"><i class="bi bi-house-door-fill me-1"></i>Beranda</a>
       <span>/</span>
-      <a href="{{ route('homepage') }}#keunggulan-beranda">Keunggulan UIS</a>
+      <a href="{{ route('homepage') }}#keunggulan-beranda">Keunggulan Penerbit Yapista Ibnu Sina</a>
       <span>/</span>
       <span class="active">{{ Str::limit($feature->judul, 40) }}</span>
     </div>

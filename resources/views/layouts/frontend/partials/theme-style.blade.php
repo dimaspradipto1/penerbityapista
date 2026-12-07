@@ -2,7 +2,7 @@
   $th = $tampilan->header ?? (object) [];
   $tf = $tampilan->footer ?? (object) [];
 
-  // Ambil dari $themeSetting bila ada, atau fallback ke $tampilan / default UIS
+  // Ambil dari $themeSetting bila ada, atau fallback ke $tampilan / default Penerbit Yapista Ibnu Sina
   $primaryColor        = $themeSetting->primary_color ?? '#046B26';
   $primaryDarkColor    = $themeSetting->primary_dark_color ?? '#03521d';
   $secondaryColor      = $themeSetting->secondary_color ?? '#FED802';

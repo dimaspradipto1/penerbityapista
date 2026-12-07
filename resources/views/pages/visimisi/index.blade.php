@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Kelola Visi, Misi & Tata Nilai UIS</h1>
+    <h1>Kelola Visi, Misi & Tata Nilai Penerbit Yapista Ibnu Sina</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
@@ -106,7 +106,7 @@
                             <div class="position-absolute bottom-0 end-0 p-3">
                                 <button type="button" 
                                         class="btn btn-sm btn-danger shadow-sm fw-semibold" 
-                                        onclick="if(confirm('Yakin ingin mereset background ke latar belakang default resmi UIS?')) document.getElementById('form-delete-bg').submit();">
+                                        onclick="if(confirm('Yakin ingin mereset background ke latar belakang default resmi Penerbit Yapista Ibnu Sina?')) document.getElementById('form-delete-bg').submit();">
                                     <i class="bi bi-trash-fill me-1"></i> Reset ke Default
                                 </button>
                             </div>
@@ -209,13 +209,13 @@
 </form>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     FORM 2: KELOLA KONTEN TEKS VISI, MISI & TATA NILAI UIS
+     FORM 2: KELOLA KONTEN TEKS VISI, MISI & TATA NILAI PENERBIT YAPISTA IBNU SINA
      (Format Standar Form POST — Murni Konten Teks, Bebas Block WAF LiteSpeed)
      ═══════════════════════════════════════════════════════════════ --}}
 <form action="{{ route('visimisi.update-content') }}" method="POST">
     @csrf
 
-    {{-- KARTU 2: KONTEN TEKS VISI, MISI & TATA NILAI UIS --}}
+    {{-- KARTU 2: KONTEN TEKS VISI, MISI & TATA NILAI PENERBIT YAPISTA IBNU SINA --}}
     <div class="card shadow-sm border-0 mb-4" style="border-radius: 12px;">
         <div class="card-header bg-white py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-top: 3px solid #046B26; border-radius: 12px 12px 0 0;">
             <div class="d-flex align-items-center gap-3">
@@ -223,8 +223,8 @@
                     <i class="bi bi-card-text fs-5"></i>
                 </div>
                 <div>
-                    <h5 class="mb-0 fw-bold" style="color: #1e293b; font-size: 16px;">Konten Teks Visi, Misi & Tata Nilai UIS</h5>
-                    <small class="text-muted">Kelola isi teks Visi Institusi, butir-butir Misi, dan Tata Nilai Budaya UIS yang tampil pada halaman profil frontend.</small>
+                    <h5 class="mb-0 fw-bold" style="color: #1e293b; font-size: 16px;">Konten Teks Visi, Misi & Tata Nilai Penerbit Yapista Ibnu Sina</h5>
+                    <small class="text-muted">Kelola isi teks Visi Institusi, butir-butir Misi, dan Tata Nilai Budaya Penerbit Yapista Ibnu Sina yang tampil pada halaman profil frontend.</small>
                 </div>
             </div>
             <span class="badge" style="background-color: #046B26; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 6px 14px; border-radius: 6px;">
@@ -233,7 +233,7 @@
         </div>
         <div class="card-body p-4">
             <div class="row g-4">
-                {{-- Kolom 1: Visi UIS --}}
+                {{-- Kolom 1: Visi Penerbit Yapista Ibnu Sina --}}
                 <div class="col-lg-4 col-12">
                     <div class="p-3 rounded-3 border h-100" style="background: #fbfdfb; border-color: #d1e7dd !important;">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
@@ -261,19 +261,19 @@
                     </div>
                 </div>
 
-                {{-- Kolom 2: Misi UIS --}}
+                {{-- Kolom 2: Misi Penerbit Yapista Ibnu Sina --}}
                 <div class="col-lg-4 col-12">
                     <div class="p-3 rounded-3 border h-100" style="background: #fbfdfb; border-color: #d1e7dd !important;">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
                             <span class="badge" style="background: #fed802; color: #024618; font-weight: 800; font-size: 12px; padding: 6px 14px; border-radius: 50px; letter-spacing: 0.5px;">
                                 <i class="bi bi-bullseye me-1"></i> MISI:
                             </span>
-                            <small class="text-muted fw-semibold" style="font-size: 11.5px;">Butir-Butir Misi UIS</small>
+                            <small class="text-muted fw-semibold" style="font-size: 11.5px;">Butir-Butir Misi Penerbit Yapista Ibnu Sina</small>
                         </div>
 
                         <div class="mb-3">
                             <label for="visimisi_misi_items" class="form-label fw-bold small text-dark">
-                                Butir-Butir Misi UIS <span class="text-danger">*</span>
+                                Butir-Butir Misi Penerbit Yapista Ibnu Sina <span class="text-danger">*</span>
                             </label>
                             <textarea class="form-control tinymce-visimisi @error('visimisi_misi_items') is-invalid @enderror" 
                                       id="visimisi_misi_items" 
@@ -290,14 +290,14 @@
                     </div>
                 </div>
 
-                {{-- Kolom 3: Tata Nilai UIS CIP --}}
+                {{-- Kolom 3: Tata Nilai Penerbit Yapista Ibnu Sina CIP --}}
                 <div class="col-lg-4 col-12">
                     <div class="p-3 rounded-3 border h-100" style="background: #fbfdfb; border-color: #d1e7dd !important;">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
                             <span class="badge" style="background: #fed802; color: #024618; font-weight: 800; font-size: 12px; padding: 6px 14px; border-radius: 50px; letter-spacing: 0.5px;">
                                 <i class="bi bi-gem me-1"></i> TATA NILAI "CIP":
                             </span>
-                            <small class="text-muted fw-semibold" style="font-size: 11.5px;">Budaya Nilai UIS</small>
+                            <small class="text-muted fw-semibold" style="font-size: 11.5px;">Budaya Nilai Penerbit Yapista Ibnu Sina</small>
                         </div>
 
                         <div class="mb-3">
@@ -308,7 +308,7 @@
                                    class="form-control form-control-sm @error('visimisi_tatanilai_judul') is-invalid @enderror" 
                                    id="visimisi_tatanilai_judul" 
                                    name="visimisi_tatanilai_judul" 
-                                   value="{{ old('visimisi_tatanilai_judul', $about->visimisi_tatanilai_judul ?? 'TATA NILAI UIS "CIP"') }}" 
+                                   value="{{ old('visimisi_tatanilai_judul', $about->visimisi_tatanilai_judul ?? 'TATA NILAI PENERBIT YAPISTA IBNU SINA "CIP"') }}" 
                                    required>
                             @error('visimisi_tatanilai_judul')
                                 <div class="invalid-feedback">{{ $message }}</div>

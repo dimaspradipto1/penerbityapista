@@ -73,12 +73,12 @@ class NewsExcelService
         $sampleData = [
             [
                 1,
-                'Mahasiswa UIS Berhasil Meraih Juara 1 Kompetisi Inovasi Nasional 2026',
+                'Mahasiswa Penerbit Yapista Ibnu Sina Berhasil Meraih Juara 1 Kompetisi Inovasi Nasional 2026',
                 'Berita Universitas',
                 'published',
                 'Ya',
-                'Prestasi membanggakan kembali ditorehkan mahasiswa Universitas Ibnu Sina dalam kompetisi inovasi tingkat nasional.',
-                '<p>Universitas Ibnu Sina kembali menorehkan prestasi gemilang di tingkat nasional. Tim mahasiswa berhasil meraih juara pertama setelah menyisihkan puluhan kampus lainnya dalam ajang inovasi teknologi terapan...</p>',
+                'Prestasi membanggakan kembali ditorehkan mahasiswa Penerbit Yapista Ibnu Sina dalam kompetisi inovasi tingkat nasional.',
+                '<p>Penerbit Yapista Ibnu Sina kembali menorehkan prestasi gemilang di tingkat nasional. Tim mahasiswa berhasil meraih juara pertama setelah menyisihkan puluhan kampus lainnya dalam ajang inovasi teknologi terapan...</p>',
                 '',
             ],
             [
@@ -136,7 +136,7 @@ class NewsExcelService
         $sheetGuide = $spreadsheet->createSheet();
         $sheetGuide->setTitle('Petunjuk & Panduan');
 
-        $sheetGuide->setCellValue('A1', 'PANDUAN & PETUNJUK PENGISIAN IMPORT BERITA UIS');
+        $sheetGuide->setCellValue('A1', 'PANDUAN & PETUNJUK PENGISIAN IMPORT BERITA PENERBIT YAPISTA IBNU SINA');
         $sheetGuide->getStyle('A1')->getFont()->setBold(true)->setSize(14)->getColor()->setRGB('046B26');
         $sheetGuide->getRowDimension(1)->setRowHeight(26);
 

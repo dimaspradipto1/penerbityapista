@@ -5,9 +5,9 @@
   $prestasiThumb = $prestasi->thumbnail ?? $prestasi->foto ?? null;
   $prestasiDesc  = $prestasi->content ?? $prestasi->description ?? $prestasi->deskripsi ?? '';
   $prestasiDate  = ($prestasi->published_at ?? $prestasi->created_at)?->format('d F Y, H:i') . ' WIB';
-  $prestasiAuthor = $prestasi->user?->name ?? 'Admin UIS';
+  $prestasiAuthor = $prestasi->user?->name ?? 'Admin Penerbit Yapista Ibnu Sina';
 @endphp
-@section('title', $prestasiTitle . ' — Universitas Ibnu Sina')
+@section('title', $prestasiTitle . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($prestasi->description ?? $prestasiDesc ?: $prestasiTitle), 160))
 
 @section('content')
@@ -62,7 +62,7 @@
             </div>
           @else
             <p class="text-muted">
-              Selamat dan sukses atas keberhasilan mahasiswa Universitas Ibnu Sina dalam meraih prestasi pada <strong>{{ $prestasiTitle }}</strong>.
+              Selamat dan sukses atas keberhasilan mahasiswa Penerbit Yapista Ibnu Sina dalam meraih prestasi pada <strong>{{ $prestasiTitle }}</strong>.
             </p>
           @endif
 
@@ -91,7 +91,7 @@
 
             @php
               $shareUrl  = urlencode(url()->current());
-              $shareText = urlencode("Prestasi Mahasiswa Universitas Ibnu Sina: " . $prestasiTitle);
+              $shareText = urlencode("Prestasi Mahasiswa Penerbit Yapista Ibnu Sina: " . $prestasiTitle);
             @endphp
             <div class="d-flex align-items-center gap-2">
               <span class="text-muted small fw-semibold">Bagikan:</span>

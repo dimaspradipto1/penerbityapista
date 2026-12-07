@@ -16,7 +16,7 @@ class HeroHumasController extends Controller
         if (! $hero) {
             $hero = HeroHumas::create([
                 'judul' => 'Selamat Datang',
-                'subjudul' => 'di Biro Hubungan Masyarakat dan Protokoler Universitas Ibnu Sina',
+                'subjudul' => 'di Biro Hubungan Masyarakat dan Protokoler Penerbit Yapista Ibnu Sina',
                 'badge_text' => 'Layanan',
                 'background_image' => 'frontend/img/gedung-uis.jpg',
                 'pill_text_1' => 'Informasi Khusus PMB TA 2026/2027',

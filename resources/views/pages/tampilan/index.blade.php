@@ -170,7 +170,7 @@
                                     @if(!empty($h->logo))
                                         <div class="form-check mt-1">
                                             <input class="form-check-input" type="checkbox" name="hapus_logo" value="1" id="hapusLogo">
-                                            <label class="form-check-label small text-danger" for="hapusLogo">Kembalikan ke logo bawaan UIS</label>
+                                            <label class="form-check-label small text-danger" for="hapusLogo">Kembalikan ke logo bawaan Penerbit Yapista Ibnu Sina</label>
                                         </div>
                                     @endif
                                 </div>
@@ -179,7 +179,7 @@
                         <div class="col-lg-4">
                             <label class="form-label fw-semibold small" for="judul"><span class="text-primary me-1">H1</span>Judul Utama Header <span class="text-danger">*</span></label>
                             <input type="text" name="judul" id="judul" class="form-control fw-bold" value="{{ old('judul', $h->judul) }}" maxlength="80" required>
-                            <div class="form-text" style="font-size:11px">Contoh: <strong>UNIVERSITAS IBNU SINA</strong> (baris atas tebal)</div>
+                            <div class="form-text" style="font-size:11px">Contoh: <strong>PENERBIT YAPISTA IBNU SINA</strong> (baris atas tebal)</div>
                         </div>
                         <div class="col-lg-4">
                             <label class="form-label fw-semibold small" for="subjudul"><span class="text-primary me-1">Aa</span>Subjudul (Opsional)</label>

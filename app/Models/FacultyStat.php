@@ -75,7 +75,7 @@ class FacultyStat extends Model
     {
         $cleaned = trim((string) preg_replace('/\bFIKES\b\s*/i', '', $value ?? ''));
 
-        return $cleaned !== '' ? $cleaned : 'UIS Dalam Angka';
+        return $cleaned !== '' ? $cleaned : 'Penerbit Yapista Ibnu Sina Dalam Angka';
     }
 
     /**

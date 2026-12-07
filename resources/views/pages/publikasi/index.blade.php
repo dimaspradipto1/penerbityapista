@@ -88,7 +88,7 @@
                                                    name="publikasis[{{ $index }}][judul]"
                                                    class="form-control publikasi-judul-input"
                                                    value="{{ old("publikasis.{$index}.judul", $pub->judul) }}"
-                                                   placeholder="Contoh: E-Journal UIS / LPPM / SINTA"
+                                                   placeholder="Contoh: E-Journal Penerbit Yapista Ibnu Sina / LPPM / SINTA"
                                                    required>
                                         </div>
 
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <input type="text"
                                    name="publikasis[${newIndex}][judul]"
                                    class="form-control publikasi-judul-input"
-                                   placeholder="Contoh: E-Journal UIS / SINTA Kemendikbud"
+                                   placeholder="Contoh: E-Journal Penerbit Yapista Ibnu Sina / SINTA Kemendikbud"
                                    required>
                         </div>
 

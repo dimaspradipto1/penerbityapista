@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Sambutan Rektor — Universitas Ibnu Sina (UIS)')
-@section('meta_description', 'Sambutan resmi Rektor Universitas Ibnu Sina (UIS) Batam — Kampusnya Profesional Muda.')
-@section('meta_keywords', 'sambutan rektor uis, rektor universitas ibnu sina, pimpinan universitas ibnu sina, uis batam')
+@section('title', 'Sambutan Rektor — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Sambutan resmi Rektor Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda.')
+@section('meta_keywords', 'sambutan rektor penerbit yapista ibnu sina, rektor penerbit yapista ibnu sina, pimpinan penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
 
 @section('content')
 
@@ -25,7 +25,7 @@
       <div class="col-lg-4" data-aos="fade-right">
         <div class="rektor-portrait-box">
           @if(!empty($sambutanDekan?->foto_dekan))
-            <img src="{{ asset('storage/' . $sambutanDekan->foto_dekan) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Rektor Universitas Ibnu Sina' }}" class="rektor-portrait-img">
+            <img src="{{ asset('storage/' . $sambutanDekan->foto_dekan) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina' }}" class="rektor-portrait-img">
           @else
             <div class="rektor-avatar-fallback">
               <i class="bi bi-person-badge"></i>
@@ -35,12 +35,12 @@
 
           <h3 class="rektor-name-title">{{ $sambutanDekan->nama_dekan ?? 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU., ASEAN Eng.' }}</h3>
           <span class="rektor-role-badge">
-            <i class="bi bi-award-fill me-1"></i> {{ $sambutanDekan->jabatan_dekan ?? 'Rektor Universitas Ibnu Sina (UIS) Batam' }}
+            <i class="bi bi-award-fill me-1"></i> {{ $sambutanDekan->jabatan_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina Batam' }}
           </span>
 
           <div class="pt-3 border-top mt-3 text-muted small text-start">
-            <div class="mb-2"><i class="bi bi-mortarboard me-2" style="color: #046B26;"></i> Universitas Ibnu Sina (UIS) Batam</div>
-            <div><i class="bi bi-geo-alt me-2 text-danger"></i> Kampus Utama Universitas Ibnu Sina</div>
+            <div class="mb-2"><i class="bi bi-mortarboard me-2" style="color: #046B26;"></i> Penerbit Yapista Ibnu Sina Batam</div>
+            <div><i class="bi bi-geo-alt me-2 text-danger"></i> Kampus Utama Penerbit Yapista Ibnu Sina</div>
           </div>
         </div>
       </div>
@@ -55,7 +55,7 @@
         {{-- Kutipan Singkat --}}
         <div class="rektor-quote-callout">
           <i class="bi bi-quote fs-3 d-block mb-1" style="color: #046B26;"></i>
-          "{{ strip_tags($sambutanDekan->kutipan_singkat ?? ($sambutanDekan->sambutan_dekan ?? 'Selamat datang di Universitas Ibnu Sina (UIS) Batam — Kampusnya Profesional Muda. Kami bertekad membentuk generasi intelektual yang unggul, inovatif, berjiwa entrepreneur, dan berkarakter Imtaq yang siap memimpin industri di kancah nasional maupun global.')) }}"
+          "{{ strip_tags($sambutanDekan->kutipan_singkat ?? ($sambutanDekan->sambutan_dekan ?? 'Selamat datang di Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda. Kami bertekad membentuk generasi intelektual yang unggul, inovatif, berjiwa entrepreneur, dan berkarakter Imtaq yang siap memimpin industri di kancah nasional maupun global.')) }}"
         </div>
 
         {{-- Isi Lengkap Sambutan --}}
@@ -68,20 +68,20 @@
               Salam sejahtera untuk kita semua.
             </p>
             <p>
-              Puji dan syukur senantiasa kita panjatkan ke hadirat Allah SWT, Tuhan Yang Maha Esa, atas limpahan rahmat dan karunia-Nya sehingga <strong>Universitas Ibnu Sina (UIS) Batam</strong> terus tumbuh dan berkembang menjadi institusi pendidikan tinggi terkemuka di kawasan Kepulauan Riau dan Indonesia.
+              Puji dan syukur senantiasa kita panjatkan ke hadirat Allah SWT, Tuhan Yang Maha Esa, atas limpahan rahmat dan karunia-Nya sehingga <strong>Penerbit Yapista Ibnu Sina Batam</strong> terus tumbuh dan berkembang menjadi institusi pendidikan tinggi terkemuka di kawasan Kepulauan Riau dan Indonesia.
             </p>
             <p>
-              Sebagai kampus yang berakar di jantung industri Batam dengan slogan <em>"Kampusnya Profesional Muda"</em>, Universitas Ibnu Sina mengintegrasikan keunggulan akademik di bidang <strong>Fakultas Teknik (Sains & Teknologi)</strong>, <strong>Fakultas Ekonomi dan Bisnis (FEB)</strong>, <strong>Fakultas Ilmu Kesehatan (FIKES)</strong>, dan <strong>Program Pascasarjana</strong> dengan kebutuhan nyata dunia usaha dan industri global.
+              Sebagai kampus yang berakar di jantung industri Batam dengan slogan <em>"Kampusnya Profesional Muda"</em>, Penerbit Yapista Ibnu Sina mengintegrasikan keunggulan akademik di bidang <strong>Fakultas Teknik (Sains & Teknologi)</strong>, <strong>Fakultas Ekonomi dan Bisnis (FEB)</strong>, <strong>Fakultas Ilmu Kesehatan (FIKES)</strong>, dan <strong>Program Pascasarjana</strong> dengan kebutuhan nyata dunia usaha dan industri global.
             </p>
             <p>
-              Kepada seluruh civitas akademika, mahasiswa, alumni, dan masyarakat luas, mari bersama-sama melangkah maju mewujudkan visi UIS 2029 sebagai universitas unggul, bermartabat, dan bereputasi internasional berbasis Imtaq.
+              Kepada seluruh civitas akademika, mahasiswa, alumni, dan masyarakat luas, mari bersama-sama melangkah maju mewujudkan visi Penerbit Yapista Ibnu Sina 2029 sebagai universitas unggul, bermartabat, dan bereputasi internasional berbasis Imtaq.
             </p>
             <p class="fw-bold mt-4 mb-1">
               <em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em>
             </p>
             <p class="text-muted">
               <strong>{{ $sambutanDekan->nama_dekan ?? 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU., ASEAN Eng.' }}</strong><br>
-              <small>{{ $sambutanDekan->jabatan_dekan ?? 'Rektor Universitas Ibnu Sina (UIS) Batam' }}</small>
+              <small>{{ $sambutanDekan->jabatan_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina Batam' }}</small>
             </p>
           @endif
         </div>

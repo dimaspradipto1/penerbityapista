@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-newspaper me-2 text-primary"></i>Form Tambah Post & Berita UIS
+                    <i class="bi bi-newspaper me-2 text-primary"></i>Form Tambah Post & Berita Penerbit Yapista Ibnu Sina
                 </h5>
             </div>
             <div class="card-body pt-4">
@@ -224,7 +224,7 @@
                                       name="thumbnail_caption"
                                       class="form-control @error('thumbnail_caption') is-invalid @enderror"
                                       rows="2"
-                                      placeholder="Tuliskan keterangan/caption foto yang akan tampil tepat di bawah gambar thumbnail (contoh: Workshop Unit Layanan Disabilitas UIS di Ruang Rapat Utama, Selasa 17 Nov 2026. Foto: Dok. Humas UIS)">{{ old('thumbnail_caption') }}</textarea>
+                                      placeholder="Tuliskan keterangan/caption foto yang akan tampil tepat di bawah gambar thumbnail (contoh: Workshop Unit Layanan Disabilitas Penerbit Yapista Ibnu Sina di Ruang Rapat Utama, Selasa 17 Nov 2026. Foto: Dok. Humas Penerbit Yapista Ibnu Sina)">{{ old('thumbnail_caption') }}</textarea>
                             <div class="form-text text-muted small">
                                 <i class="bi bi-info-circle me-1"></i> Teks ini akan ditampilkan sebagai keterangan/caption resmi tepat di bawah gambar thumbnail utama pada artikel berita.
                             </div>

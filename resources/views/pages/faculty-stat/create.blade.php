@@ -54,8 +54,8 @@
                                id="title"
                                name="title"
                                class="form-control @error('title') is-invalid @enderror"
-                               value="{{ old('title', 'Universitas Ibnu Sina') }}"
-                               placeholder="Contoh: Universitas Ibnu Sina">
+                               value="{{ old('title', 'Penerbit Yapista Ibnu Sina') }}"
+                               placeholder="Contoh: Penerbit Yapista Ibnu Sina">
                         <div class="form-text">Teks judul putih di tengah banner statistik.</div>
                         @error('title')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -65,9 +65,9 @@
                     {{-- 2. Background Image Banner --}}
                     <div class="card border border-success-subtle bg-light p-3 mb-4 rounded-3">
                         <label for="background_image" class="form-label fw-bold text-dark mb-1">
-                            <i class="bi bi-image text-success me-1"></i> Background Banner Gedung / Kampus UIS
+                            <i class="bi bi-image text-success me-1"></i> Background Banner Gedung / Kampus Penerbit Yapista Ibnu Sina
                         </label>
-                        <p class="text-muted small mb-2">Foto latar belakang gedung kampus UIS yang menjadi background utama statistik (Foto panoramic kampus UIS). Jika dikosongkan akan memakai gambar default.</p>
+                        <p class="text-muted small mb-2">Foto latar belakang gedung kampus Penerbit Yapista Ibnu Sina yang menjadi background utama statistik (Foto panoramic kampus Penerbit Yapista Ibnu Sina). Jika dikosongkan akan memakai gambar default.</p>
 
                         <input type="file"
                                id="background_image"

@@ -1,13 +1,13 @@
 <!-- ═══════════════════════════════════════════════
-     NAVBAR HEADER UTAMA — UNIVERSITAS IBNU SINA (UIS)
+     NAVBAR HEADER UTAMA — PENERBIT YAPISTA IBNU SINA
 ═══════════════════════════════════════════════ -->
 <nav class="navbar navbar-expand-xl navbar-main sticky-top">
   <div class="container-fluid px-lg-3 px-xl-3 px-xxl-4">
-    <!-- Logo UIS -->
+    <!-- Logo Penerbit Yapista Ibnu Sina -->
     <a class="navbar-brand navbar-brand-custom me-2 me-xl-3" href="{{ route('homepage') }}">
-      <img src="{{ $tampilan->header->logo_url ?? asset('assets/img/logouis.png') }}" alt="Logo {{ $tampilan->header->judul ?? 'Universitas Ibnu Sina' }}" class="brand-logo-img">
+      <img src="{{ $tampilan->header->logo_url ?? asset('assets/img/logoyapista.png') }}" alt="Logo {{ $tampilan->header->judul ?? 'Penerbit Yapista Ibnu Sina' }}" class="brand-logo-img">
       <span class="d-flex flex-column justify-content-center ms-2">
-        <span class="brand-title-main">{{ $tampilan->header->judul ?? 'UNIVERSITAS IBNU SINA' }}</span>
+        <span class="brand-title-main">{{ $tampilan->header->judul ?? 'PENERBIT YAPISTA IBNU SINA' }}</span>
         @if(!empty($tampilan->header->subjudul))
           <span class="brand-subtitle">{{ $tampilan->header->subjudul }}</span>
         @endif
@@ -91,7 +91,7 @@
                 </li>
               @endforeach
             @else
-              <li><a class="dropdown-item dropdown-item-custom" href="https://journal.uis.ac.id/" target="_blank"><i class="bi bi-journal-richtext" style="color: var(--uis-green);"></i> <span>E-Journal UIS</span></a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="https://journal.uis.ac.id/" target="_blank"><i class="bi bi-journal-richtext" style="color: var(--uis-green);"></i> <span>E-Journal Penerbit Yapista Ibnu Sina</span></a></li>
             @endif
           </ul>
         </li>

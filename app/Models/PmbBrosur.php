@@ -132,7 +132,7 @@ class PmbBrosur extends Model
         }
 
         // Jika nama_file_asli kosong atau hash bawaan, gunakan judul resmi brosur
-        $base = !empty($this->judul) ? $this->judul : 'Brosur PMB UIS';
+        $base = !empty($this->judul) ? $this->judul : 'Brosur PMB Penerbit Yapista Ibnu Sina';
         return 'Brosur PMB - ' . $base . '.' . $ext;
     }
 
@@ -150,7 +150,7 @@ class PmbBrosur extends Model
             return $name;
         }
 
-        $base = !empty($this->judul) ? $this->judul : 'Panduan Brosur PMB UIS';
+        $base = !empty($this->judul) ? $this->judul : 'Panduan Brosur PMB Penerbit Yapista Ibnu Sina';
         return 'Panduan - ' . $base . '.pdf';
     }
 }

@@ -15,7 +15,7 @@ class FacultyStatSeeder extends Seeder
         FacultyStat::truncate();
 
         FacultyStat::create([
-            'title' => 'UIS Dalam Angka',
+            'title' => 'Penerbit Yapista Ibnu Sina Dalam Angka',
             'image' => 'faculty-stats/JKgC4vSssWEvmAyPdYIlazkOQ5Wch9xV8RiJxo2K.png',
             'jumlah_prodi' => 5,
             'total_mahasiswa' => 3450,

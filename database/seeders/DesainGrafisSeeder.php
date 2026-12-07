@@ -26,7 +26,7 @@ class DesainGrafisSeeder extends Seeder
                 'kategori' => 'audit',
                 'badge_teks' => 'Landscape (704 x 320 px)',
                 'spesifikasi' => 'Ukuran: LED TENGAH untuk gedung Auditorium lt. 4 gedung H. Rasit Kurnain (Format 704 x 320 px / Landscape)',
-                'deskripsi' => 'Tema Modern Hijau UIS',
+                'deskripsi' => 'Tema Modern Hijau Penerbit Yapista Ibnu Sina',
                 'canva_url' => 'https://www.canva.com',
                 'warna_gradient' => 'linear-gradient(135deg, #044b1c 0%, #066d2a 100%)',
                 'urutan' => 2,
