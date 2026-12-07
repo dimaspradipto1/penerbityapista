@@ -93,21 +93,11 @@
                         @enderror
                     </div>
 
-                    {{-- Logo Upload & Current Logo --}}
+                    {{-- Cover Buku Upload --}}
                     <div class="mb-3">
                         <label for="logo" class="form-label fw-bold text-dark">
-                            Ganti Logo / Icon Layanan
+                            Ganti Cover Buku
                         </label>
-
-                        @if($layananTerkait->logo_url)
-                            <div class="mb-2 p-3 rounded-3 d-inline-flex align-items-center gap-3" style="background: #046B26; border: 1.5px solid rgba(255,255,255,0.25); box-shadow: 0 4px 12px rgba(4, 107, 38, 0.25);">
-                                <img src="{{ $layananTerkait->logo_url }}" alt="Logo Saat Ini" style="max-height: 50px; max-width: 80px; object-fit: contain;">
-                                <div class="text-white small">
-                                    <span class="text-warning fw-bold d-block">Logo Saat Ini Aktif</span>
-                                    <span class="text-white-50" style="font-size: 11px;">Unggah file baru di bawah jika ingin mengganti</span>
-                                </div>
-                            </div>
-                        @endif
 
                         <input type="file"
                                id="logo"
