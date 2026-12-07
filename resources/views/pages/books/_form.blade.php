@@ -98,12 +98,12 @@
                         <input type="number" name="berat_gram" class="form-control" value="{{ old('berat_gram', $b->berat_gram ?? 300) }}" min="0">
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-semibold">Sinopsis / Deskripsi Buku</label>
-                        <textarea name="sinopsis" class="form-control" rows="5" placeholder="Ringkasan isi buku, sasaran pembaca, dan keunggulan buku...">{{ old('sinopsis', $b->sinopsis ?? '') }}</textarea>
+                        <label for="sinopsis" class="form-label fw-semibold">Sinopsis / Deskripsi Buku</label>
+                        <textarea id="sinopsis" name="sinopsis" class="form-control tinymce-editor" rows="6" placeholder="Ringkasan isi buku, sasaran pembaca, dan keunggulan buku...">{{ old('sinopsis', $b->sinopsis ?? '') }}</textarea>
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-semibold">Daftar Isi Ringkas (1 bab per baris)</label>
-                        <textarea name="daftar_isi" class="form-control" rows="4" placeholder="Bab 1: Pendahuluan&#10;Bab 2: Landasan Teori">{{ old('daftar_isi', $b->daftar_isi ?? '') }}</textarea>
+                        <label for="daftar_isi" class="form-label fw-semibold">Daftar Isi Ringkas</label>
+                        <textarea id="daftar_isi" name="daftar_isi" class="form-control tinymce-editor" rows="6" placeholder="Bab 1: Pendahuluan&#10;Bab 2: Landasan Teori">{{ old('daftar_isi', $b->daftar_isi ?? '') }}</textarea>
                     </div>
                 </div>
             </div>

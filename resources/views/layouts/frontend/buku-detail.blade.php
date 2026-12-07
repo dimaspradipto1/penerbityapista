@@ -195,19 +195,27 @@
         <div class="tab-content">
           <div class="tab-pane fade show active" id="tabSinopsis">
             <div class="text-secondary" style="line-height: 1.8;">
-              {!! nl2br(e($book->sinopsis ?: 'Sinopsis buku sedang dilengkapi oleh tim redaksi Penerbit Yapista Ibnu Sina.')) !!}
+              @if(str_contains($book->sinopsis ?? '', '<'))
+                {!! $book->sinopsis !!}
+              @else
+                {!! nl2br(e($book->sinopsis ?: 'Sinopsis buku sedang dilengkapi oleh tim redaksi Penerbit Yapista Ibnu Sina.')) !!}
+              @endif
             </div>
           </div>
 
           @if($book->daftar_isi)
           <div class="tab-pane fade" id="tabDaftarIsi">
-            <ul class="list-group list-group-flush">
-              @foreach(preg_split('/\r\n|\r|\n/', trim($book->daftar_isi)) as $bab)
-                @if(trim($bab) !== '')
-                  <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>{{ trim($bab) }}</li>
-                @endif
-              @endforeach
-            </ul>
+            @if(str_contains($book->daftar_isi, '<'))
+              <div class="text-secondary" style="line-height: 1.8;">{!! $book->daftar_isi !!}</div>
+            @else
+              <ul class="list-group list-group-flush">
+                @foreach(preg_split('/\r\n|\r|\n/', trim($book->daftar_isi)) as $bab)
+                  @if(trim($bab) !== '')
+                    <li class="list-group-item px-0"><i class="bi bi-check2-circle text-success me-2"></i>{{ trim($bab) }}</li>
+                  @endif
+                @endforeach
+              </ul>
+            @endif
           </div>
           @endif
 
