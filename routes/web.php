@@ -25,6 +25,7 @@ use App\Http\Controllers\FeatureController;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HeroHumasController;
+use App\Http\Controllers\IkapiSettingController;
 use App\Http\Controllers\InformasiPmbHumasController;
 use App\Http\Controllers\KampusBerdampakController;
 use App\Http\Controllers\KurikulumController;
@@ -203,6 +204,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
         ->parameters(['admin-alur-penerbitan' => 'alurPenerbitan'])
         ->names('alur-penerbitan')
         ->only(['index', 'store', 'update', 'destroy']);
+    Route::get('admin-ikapi', [IkapiSettingController::class, 'index'])->name('ikapi-setting.index');
+    Route::post('admin-ikapi', [IkapiSettingController::class, 'update'])->name('ikapi-setting.update');
 
     // My Profile & Self Password Management
     Route::get('/my-profile', [UserController::class, 'myProfile'])->name('user.my-profile');

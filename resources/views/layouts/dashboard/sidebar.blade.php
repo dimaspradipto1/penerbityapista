@@ -20,10 +20,10 @@
           @if($isAdmin || $isPenulis)
           <!-- 2. Beranda (Konten Beranda) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('banner.*') || Route::is('layanan-terkait.*') || Route::is('social-media.*') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('banner.*') || Route::is('layanan-terkait.*') || Route::is('ikapi-setting.*') || Route::is('social-media.*') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-house-door"></i><span>Beranda</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="beranda-nav" class="nav-content collapse {{ Route::is('banner.*') || Route::is('layanan-terkait.*') || Route::is('social-media.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="beranda-nav" class="nav-content collapse {{ Route::is('banner.*') || Route::is('layanan-terkait.*') || Route::is('ikapi-setting.*') || Route::is('social-media.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('banner.index') }}" class="{{ Route::is('banner.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Banner Hero</span>
@@ -32,6 +32,11 @@
                   <li>
                       <a href="{{ route('layanan-terkait.index') }}" class="{{ Route::is('layanan-terkait.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Buku Terbaru</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('ikapi-setting.index') }}" class="{{ Route::is('ikapi-setting.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Tanda Anggota IKAPI</span>
                       </a>
                   </li>
                   @if($isAdmin)

@@ -189,11 +189,17 @@ class FrontendController extends Controller
                 ->get();
         }
 
+        $ikapiSetting = null;
+        if (\Illuminate\Support\Facades\Schema::hasTable('ikapi_settings')) {
+            $ikapiSetting = \App\Models\IkapiSetting::current();
+        }
+
         return view('layouts.frontend.homepage', compact(
             'banners',
             'featuredBooks',
             'bookCategories',
             'alurPenerbitans',
+            'ikapiSetting',
             'features',
             'saranas',
             'triDharmas',
@@ -1471,6 +1477,7 @@ class FrontendController extends Controller
             'alur_penerbitans',
             'layanan_terkaits',
             'layanan_terkait_settings',
+            'ikapi_settings',
         ];
 
         $parts = [];

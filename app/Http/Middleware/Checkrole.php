@@ -33,6 +33,7 @@ class Checkrole
         if ($user->hasExactRole('penulis')) {
             $allowedPatterns[] = 'banner.*';
             $allowedPatterns[] = 'layanan-terkait.*';
+            $allowedPatterns[] = 'ikapi-setting.*';
             $allowedPatterns[] = 'news.*';
             $allowedPatterns[] = 'pengumuman-agenda.*';
             $allowedPatterns[] = 'books.*';

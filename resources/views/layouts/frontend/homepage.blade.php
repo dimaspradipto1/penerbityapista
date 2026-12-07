@@ -840,6 +840,61 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
+     TANDA ANGGOTA IKAPI — LEGALITAS RESMI PENERBIT
+═══════════════════════════════════════════════ -->
+@if(isset($ikapiSetting) && $ikapiSetting->is_active && $ikapiSetting->gambar_url)
+@php
+  $keunggulanOrder = (int) ($homeLayoutSections['keunggulan']['order'] ?? 5) + 2;
+@endphp
+<section class="py-5" id="tanda-anggota-ikapi" style="order: {{ $keunggulanOrder }}; background: #ffffff; border-top: 1px solid #eef2f6;">
+  <div class="container py-2">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <h2 class="fw-bold mb-2" style="color: #046B26; font-size: clamp(1.7rem, 3vw, 2.3rem);">
+        {{ $ikapiSetting->judul ?: 'Tanda Anggota IKAPI' }}
+      </h2>
+      <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+        <span style="width: 78px; height: 3px; background: #046B26; border-radius: 2px;"></span>
+        <i class="bi bi-book-fill" style="color: #046B26; font-size: 1.1rem;"></i>
+        <span style="width: 78px; height: 3px; background: #046B26; border-radius: 2px;"></span>
+      </div>
+      @if($ikapiSetting->deskripsi)
+        <p class="text-muted mx-auto mb-0" style="max-width: 680px;">{{ $ikapiSetting->deskripsi }}</p>
+      @endif
+    </div>
+
+    <div class="row justify-content-center" data-aos="zoom-in">
+      <div class="col-lg-9 col-xl-8">
+        <div class="bg-white p-2 p-md-3 rounded-4 border shadow-sm text-center">
+          <a href="{{ $ikapiSetting->gambar_url }}" target="_blank" rel="noopener" title="Klik untuk melihat ukuran penuh">
+            <img src="{{ $ikapiSetting->gambar_url }}" alt="{{ $ikapiSetting->judul ?: 'Tanda Anggota IKAPI' }}" class="img-fluid rounded-3" style="width: 100%; height: auto; display: block;">
+          </a>
+        </div>
+        @if($ikapiSetting->nomor_anggota || $ikapiSetting->nama_penerbit || $ikapiSetting->masa_berlaku)
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          @if($ikapiSetting->nomor_anggota)
+            <span class="badge rounded-pill px-3 py-2" style="background: #dcfce7; color: #166534; font-weight: 700;">
+              <i class="bi bi-patch-check-fill me-1"></i> {{ $ikapiSetting->nomor_anggota }}
+            </span>
+          @endif
+          @if($ikapiSetting->nama_penerbit)
+            <span class="badge rounded-pill px-3 py-2" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-weight: 600;">
+              <i class="bi bi-building me-1 text-success"></i> {{ $ikapiSetting->nama_penerbit }}
+            </span>
+          @endif
+          @if($ikapiSetting->masa_berlaku)
+            <span class="badge rounded-pill px-3 py-2" style="background: #fef3c7; color: #92400e; font-weight: 700;">
+              <i class="bi bi-calendar-check me-1"></i> {{ $ikapiSetting->masa_berlaku }}
+            </span>
+          @endif
+        </div>
+        @endif
+      </div>
+    </div>
+  </div>
+</section>
+@endif
+
+<!-- ═══════════════════════════════════════════════
      PMB BANNER (PENERIMAAN MAHASISWA BARU)
 ═══════════════════════════════════════════════ -->
 @if(!isset($pmbSetting) || $pmbSetting->is_active)
