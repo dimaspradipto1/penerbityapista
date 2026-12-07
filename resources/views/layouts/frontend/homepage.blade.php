@@ -2233,7 +2233,11 @@
 
 @push('scripts')
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+  function initUisHomepageWidgets() {
+    if (window._uisCylinderRafId) {
+      cancelAnimationFrame(window._uisCylinderRafId);
+      window._uisCylinderRafId = null;
+    }
     // ── Hero Banner Carousel Auto Slide & Click / Swipe Interaction ───────────
     const heroCarouselEl = document.getElementById('heroCarousel');
     if (heroCarouselEl && typeof bootstrap !== 'undefined' && bootstrap.Carousel) {
@@ -2830,7 +2834,7 @@
     if (cylinderViewport && cylinderTrack) {
       const cards = Array.from(cylinderTrack.querySelectorAll('.uis-cylinder-card'));
       const totalCards = cards.length;
-      const uniqueCount = {{ $layananTerkaits->count() }};
+      const uniqueCount = cards.length > 0 ? (parseInt(cards[0].getAttribute('data-total'), 10) || totalCards) : 0;
 
       if (totalCards > 0) {
         const counterEl = document.getElementById('mirrorCounter');
@@ -2957,10 +2961,11 @@
             }
           }
 
-          requestAnimationFrame(renderCylinder);
+          if (!document.body.contains(cylinderViewport)) return;
+          window._uisCylinderRafId = requestAnimationFrame(renderCylinder);
         }
 
-        requestAnimationFrame(renderCylinder);
+        window._uisCylinderRafId = requestAnimationFrame(renderCylinder);
 
         // Hover: perlambat halus agar nyaman dibaca dan diklik
         cylinderViewport.addEventListener('mouseenter', () => {
@@ -3109,6 +3114,9 @@
           spawnRipple(e.clientX - rect.left, Math.max(20, Math.min(e.clientY - rect.top, rect.height - 20)), 1.2);
         });
       }
-  });
+  }
+
+  document.addEventListener('DOMContentLoaded', initUisHomepageWidgets);
+  window.addEventListener('uis:realtime-updated', initUisHomepageWidgets);
 </script>
 @endpush

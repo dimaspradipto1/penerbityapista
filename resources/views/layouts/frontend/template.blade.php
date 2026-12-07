@@ -570,6 +570,7 @@
           if (typeof AOS !== 'undefined') {
             AOS.refreshHard();
           }
+          window.dispatchEvent(new CustomEvent('uis:realtime-updated'));
           window.scrollTo({ top: scrollY, behavior: 'instant' });
         }
       } catch (e) {
