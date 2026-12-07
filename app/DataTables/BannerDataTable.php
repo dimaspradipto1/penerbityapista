@@ -25,7 +25,7 @@ class BannerDataTable extends DataTable
             ->addColumn('DT_RowIndex', '')
             ->addColumn('gambar', function ($banner) {
                 if ($banner->url) {
-                    return '<img src="'.asset('storage/'.$banner->url).'"
+                    return '<img src="'.$banner->image_url.'"
                                  alt="'.e($banner->judul ?? 'Banner').'"
                                  style="width:120px;height:60px;object-fit:cover;border-radius:6px;border:1px solid #dee2e6"
                                  loading="lazy">';

@@ -26,7 +26,7 @@ class BannerRequest extends FormRequest
             'aktif' => ['nullable', 'boolean'],
         ];
 
-        if ($this->isMethod('POST')) {
+        if (! $this->route('banner')) {
             // Saat create, gambar wajib
             $rules['foto'] = ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:20480'];
         } else {

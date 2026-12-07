@@ -36,9 +36,8 @@
                     </div>
                 @endif
 
-                <form action="{{ route('banner.update', $banner->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('banner.post-update', $banner->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    @method('PUT')
 
                     {{-- Judul (opsional) --}}
                     <div class="mb-3">
@@ -51,7 +50,7 @@
                                name="judul"
                                class="form-control @error('judul') is-invalid @enderror"
                                value="{{ old('judul', $banner->judul) }}"
-                               placeholder="Contoh: Layanan Riksa Uji K3 BJI">
+                               placeholder="Contoh: Promo Buku Terbaru Penerbit Yapista Ibnu Sina">
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -62,7 +61,7 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Gambar Saat Ini</label>
                             <div>
-                                <img src="{{ asset('storage/' . $banner->url) }}"
+                                <img src="{{ $banner->image_url }}"
                                      alt="{{ $banner->judul ?? 'Banner' }}"
                                      style="max-width:100%;max-height:200px;object-fit:cover;border-radius:8px;border:1px solid #dee2e6">
                             </div>

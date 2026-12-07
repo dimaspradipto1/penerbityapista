@@ -7,6 +7,7 @@ use App\Http\Requests\BannerRequest;
 use App\Models\Banner;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class BannerController extends Controller
@@ -32,7 +33,7 @@ class BannerController extends Controller
      */
     public function store(BannerRequest $request): RedirectResponse
     {
-        $path = $request->file('foto')->store('banners', 'public');
+        $path = $this->storeBannerToPublic($request->file('foto'));
 
         Banner::create([
             'judul' => $request->judul,
@@ -66,12 +67,8 @@ class BannerController extends Controller
         ];
 
         if ($request->hasFile('foto')) {
-            // Hapus foto lama dari storage jika ada
-            if ($banner->url && Storage::disk('public')->exists($banner->url)) {
-                Storage::disk('public')->delete($banner->url);
-            }
-            // Simpan foto baru
-            $data['url'] = $request->file('foto')->store('banners', 'public');
+            $this->deleteBannerFile($banner->url);
+            $data['url'] = $this->storeBannerToPublic($request->file('foto'));
         }
 
         $banner->update($data);
@@ -86,14 +83,37 @@ class BannerController extends Controller
      */
     public function destroy(Banner $banner): RedirectResponse
     {
-        if ($banner->url && Storage::disk('public')->exists($banner->url)) {
-            Storage::disk('public')->delete($banner->url);
-        }
+        $this->deleteBannerFile($banner->url);
 
         $banner->delete();
 
         alert()->success('Berhasil!', 'Banner berhasil dihapus.');
 
         return redirect()->route('banner.index');
+    }
+
+    private function storeBannerToPublic($file): string
+    {
+        $dir = public_path('uploads/banners');
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $filename = Str::random(32) . '.' . strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $file->move($dir, $filename);
+
+        return 'uploads/banners/' . $filename;
+    }
+
+    private function deleteBannerFile(?string $path): void
+    {
+        if (empty($path)) {
+            return;
+        }
+        if (file_exists(public_path($path)) && is_file(public_path($path))) {
+            @unlink(public_path($path));
+        }
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

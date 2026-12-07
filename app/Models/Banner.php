@@ -20,4 +20,23 @@ class Banner extends Model
     protected $casts = [
         'aktif' => 'boolean',
     ];
+
+    public function getImageUrlAttribute(): string
+    {
+        $path = $this->url ?? $this->gambar ?? '';
+        if (empty($path)) {
+            return '';
+        }
+        if (str_starts_with($path, 'http')) {
+            return $path;
+        }
+        if (file_exists(public_path($path))) {
+            return asset($path);
+        }
+        if (file_exists(storage_path('app/public/' . $path))) {
+            return route('book.media', ['path' => $path]);
+        }
+
+        return asset('storage/' . $path);
+    }
 }

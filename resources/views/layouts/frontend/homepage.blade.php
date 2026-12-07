@@ -51,7 +51,7 @@
         @foreach($activeBanners as $index => $banner)
           @php $imgPath = $banner->url ?? $banner->gambar; @endphp
           <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-            <img src="{{ asset('storage/' . $imgPath) }}" alt="{{ $banner->judul ?? 'Banner Promosi Penerbit Yapista Ibnu Sina' }}" class="hero-banner-img">
+            <img src="{{ $banner->image_url }}" alt="{{ $banner->judul ?? 'Banner Promosi Penerbit Yapista Ibnu Sina' }}" class="hero-banner-img">
           </div>
         @endforeach
       @else
