@@ -56,18 +56,6 @@
                         @enderror
                     </div>
 
-                    {{-- Preview gambar saat ini --}}
-                    @if ($banner->url)
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Gambar Saat Ini</label>
-                            <div>
-                                <img src="{{ $banner->image_url }}"
-                                     alt="{{ $banner->judul ?? 'Banner' }}"
-                                     style="max-width:100%;max-height:200px;object-fit:cover;border-radius:8px;border:1px solid #dee2e6">
-                            </div>
-                        </div>
-                    @endif
-
                     {{-- Ganti Gambar (opsional) --}}
                     <div class="mb-3">
                         <label for="foto" class="form-label fw-semibold">
