@@ -1088,6 +1088,40 @@
       max-width: 94%;
     }
   }
+  #layanan-terkait .uis-cylinder-card {
+    width: 310px;
+    height: 256px;
+  }
+  #layanan-terkait .uis-card-body {
+    height: 220px;
+    padding: 0;
+  }
+  #layanan-terkait .uis-card-media {
+    padding: 0;
+    border-radius: 14px;
+    background: transparent;
+  }
+  #layanan-terkait .uis-card-logo {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    display: block;
+    filter: none;
+  }
+  @media (max-width: 768px) {
+    #layanan-terkait .uis-cylinder-card {
+      width: 220px;
+      height: 192px;
+    }
+    #layanan-terkait .uis-card-body {
+      height: 158px;
+      padding: 0;
+    }
+  }
   #organisasi-mahasiswa .uis-card-body {
     padding: 0;
   }
@@ -1993,6 +2027,40 @@
       height: 92%;
       max-height: 145px;
       max-width: 94%;
+    }
+  }
+  #layanan-terkait .uis-cylinder-card {
+    width: 310px;
+    height: 256px;
+  }
+  #layanan-terkait .uis-card-body {
+    height: 220px;
+    padding: 0;
+  }
+  #layanan-terkait .uis-card-media {
+    padding: 0;
+    border-radius: 14px;
+    background: transparent;
+  }
+  #layanan-terkait .uis-card-logo {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    display: block;
+    filter: none;
+  }
+  @media (max-width: 768px) {
+    #layanan-terkait .uis-cylinder-card {
+      width: 220px;
+      height: 192px;
+    }
+    #layanan-terkait .uis-card-body {
+      height: 158px;
+      padding: 0;
     }
   }
   #organisasi-mahasiswa .uis-card-body {
