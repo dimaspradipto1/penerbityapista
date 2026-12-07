@@ -1318,97 +1318,93 @@
   }
   .yp-roadmap-wrap {
     position: relative;
-    padding: 16px 0 8px;
+    padding: 8px 0 8px;
   }
-  /* Winding Green Ribbon Track */
-  .yp-roadmap-track {
+  .yp-roadmap-svg {
     position: absolute;
-    left: 50%;
-    top: 28px;
-    bottom: 92px;
-    width: 24px;
-    transform: translateX(-50%);
-    background: linear-gradient(180deg, #046B26 0%, #068932 50%, #023814 100%);
-    border-radius: 999px;
-    box-shadow: inset 0 2px 6px rgba(0,0,0,0.22), 0 8px 20px rgba(4, 107, 38, 0.22);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
     z-index: 0;
+    overflow: visible;
   }
-  .yp-roadmap-track::after {
-    content: "";
-    position: absolute;
-    inset: 14px 9px;
-    border-left: 3px dashed rgba(254, 216, 2, 0.78);
+  .yp-roadmap-items {
+    position: relative;
+    z-index: 2;
   }
   .yp-roadmap-row {
     display: flex;
     align-items: center;
     position: relative;
-    margin-bottom: 18px;
-    z-index: 1;
+    min-height: 132px;
+    margin-bottom: 16px;
   }
-  .yp-roadmap-row.is-left { justify-content: flex-start; }
-  .yp-roadmap-row.is-right { justify-content: flex-end; }
+  .yp-roadmap-row.is-left { justify-content: flex-start; padding-right: 12%; }
+  .yp-roadmap-row.is-right { justify-content: flex-end; padding-left: 12%; }
   .yp-roadmap-card {
-    width: calc(50% - 28px);
+    width: 68%;
     background: #ffffff;
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 18px 20px;
-    border: 1.5px solid #e2efe6;
-    box-shadow: 0 10px 26px rgba(2, 56, 20, 0.08), 0 4px 0 #d5e8db;
+    border: 1.5px solid #dbece0;
+    box-shadow: 0 14px 30px rgba(2, 56, 20, 0.11), 0 6px 0 #cfe5d6;
     position: relative;
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
   .yp-roadmap-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: #046B26;
-    box-shadow: 0 16px 32px rgba(4, 107, 38, 0.14), 0 4px 0 #046B26;
+    box-shadow: 0 18px 36px rgba(4, 107, 38, 0.18), 0 6px 0 #046B26;
   }
-  .yp-roadmap-node {
+  .yp-roadmap-step-pin {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    top: -14px;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     background: #FED802;
     color: #023814;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 4px solid #ffffff;
     box-shadow: 0 6px 16px rgba(2, 56, 20, 0.25);
-    z-index: 3;
+    z-index: 4;
   }
+  .yp-roadmap-row.is-left .yp-roadmap-step-pin { right: -14px; }
+  .yp-roadmap-row.is-right .yp-roadmap-step-pin { left: -14px; }
   .yp-roadmap-card-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     background: #046B26;
     color: #FED802;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(4, 107, 38, 0.22);
   }
   .yp-roadmap-finish {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     background: linear-gradient(135deg, #023814 0%, #046B26 100%);
     color: #ffffff;
     border-radius: 20px;
     padding: 22px 26px;
-    box-shadow: 0 14px 32px rgba(2, 56, 20, 0.24), 0 5px 0 #FED802;
-    margin-top: 12px;
+    box-shadow: 0 14px 32px rgba(2, 56, 20, 0.24), 0 6px 0 #FED802;
+    margin-top: 18px;
   }
   @media (max-width: 767.98px) {
-    .yp-roadmap-track { left: 20px; transform: none; width: 12px; }
-    .yp-roadmap-track::after { inset: 10px 4px; }
-    .yp-roadmap-node { left: 20px; width: 34px; height: 34px; font-size: 0.85rem; }
-    .yp-roadmap-row.is-left, .yp-roadmap-row.is-right { justify-content: flex-end; }
-    .yp-roadmap-card { width: calc(100% - 48px); }
+    .yp-roadmap-svg { display: none; }
+    .yp-roadmap-row { min-height: auto; padding-left: 0 !important; padding-right: 0 !important; justify-content: flex-end !important; }
+    .yp-roadmap-card { width: 100%; }
+    .yp-roadmap-row.is-left .yp-roadmap-step-pin,
+    .yp-roadmap-row.is-right .yp-roadmap-step-pin { right: 14px; left: auto; top: -14px; }
   }
 </style>
 
@@ -1454,28 +1450,98 @@
         </div>
       </div>
 
-      <!-- Kolom Kanan: Visual Winding Roadmap 3D (Warna UIS Hijau & Kuning) -->
+      <!-- Kolom Kanan: Visual Jalan Berkelok 3D (SVG S-Curve Warna UIS Hijau & Kuning) -->
+      @php
+        $totalSteps = $alurPenerbitans->count();
+        $rowPitch = 148;
+        $svgW = 600;
+        $svgH = max(320, ($totalSteps * $rowPitch) + 40);
+        $xLeft = 110;
+        $xRight = 490;
+        $pathPoints = [];
+        for ($i = 0; $i < $totalSteps; $i++) {
+            $pathPoints[] = [
+                'x' => ($i % 2 === 0) ? $xLeft : $xRight,
+                'y' => 70 + ($i * $rowPitch),
+            ];
+        }
+        // Tambahkan titik akhir ke tengah bawah (menuju banner finish)
+        $pathPoints[] = ['x' => 300, 'y' => $svgH - 12];
+
+        // Bangun kurva S berkelok halus (Cubic Bezier)
+        $d = 'M ' . $pathPoints[0]['x'] . ' ' . $pathPoints[0]['y'];
+        $arrowMarkers = [];
+        for ($i = 0; $i < count($pathPoints) - 1; $i++) {
+            $p1 = $pathPoints[$i];
+            $p2 = $pathPoints[$i + 1];
+            $midY = ($p1['y'] + $p2['y']) / 2;
+            // Kelokan melebar ke sisi luar agar membentuk jalan berliku S-curve yang tegas
+            $bendX1 = ($p1['x'] < 300) ? 565 : 35;
+            $bendX2 = ($p2['x'] < 300) ? 35 : 565;
+            if ($i === count($pathPoints) - 2) {
+                $d .= " C {$p1['x']} {$midY}, {$p2['x']} {$midY}, {$p2['x']} {$p2['y']}";
+            } else {
+                $d .= " C {$bendX1} " . ($p1['y'] + 28) . ", {$bendX2} " . ($p2['y'] - 28) . ", {$p2['x']} {$p2['y']}";
+                $arrowMarkers[] = [
+                    'x' => 300,
+                    'y' => $midY,
+                    'angle' => ($p2['x'] > $p1['x']) ? 22 : 158,
+                ];
+            }
+        }
+      @endphp
       <div class="col-lg-7" data-aos="fade-left">
         <div class="yp-roadmap-wrap">
-          <div class="yp-roadmap-track"></div>
+          <!-- Jalan Berkelok 3D SVG -->
+          <svg class="yp-roadmap-svg" viewBox="0 0 {{ $svgW }} {{ $svgH }}" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ypRoadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#079438"/>
+                <stop offset="50%" stop-color="#046B26"/>
+                <stop offset="100%" stop-color="#03521d"/>
+              </linearGradient>
+              <filter id="ypRoadShadow" x="-10%" y="-5%" width="120%" height="115%">
+                <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#023814" flood-opacity="0.22"/>
+              </filter>
+            </defs>
 
-          @foreach($alurPenerbitans as $idx => $step)
-          <div class="yp-roadmap-row {{ $idx % 2 === 0 ? 'is-left' : 'is-right' }}">
-            <div class="yp-roadmap-node">{{ $step->urutan }}</div>
-            <div class="yp-roadmap-card">
-              <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="yp-roadmap-card-icon">
-                  <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
+            <!-- Lapisan 1: Ketebalan 3D Jalan (Extruded Dark Green) -->
+            <path d="{{ $d }}" fill="none" stroke="#023814" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 10)" filter="url(#ypRoadShadow)"/>
+
+            <!-- Lapisan 2: Permukaan Jalan Hijau UIS -->
+            <path d="{{ $d }}" fill="none" stroke="url(#ypRoadGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Lapisan 3: Garis Marka Putus-Putus Kuning UIS -->
+            <path d="{{ $d }}" fill="none" stroke="#FED802" stroke-width="3.5" stroke-dasharray="11 12" stroke-linecap="round" opacity="0.9"/>
+
+            <!-- Panah Arah di Setiap Kelokan -->
+            @foreach($arrowMarkers as $ar)
+              <g transform="translate({{ $ar['x'] }}, {{ $ar['y'] }}) rotate({{ $ar['angle'] }})">
+                <polygon points="-9,-7 10,0 -9,7 -4,0" fill="#ffffff" opacity="0.95"/>
+              </g>
+            @endforeach
+          </svg>
+
+          <!-- Kartu Langkah Zig-Zag di Atas Jalan Berkelok -->
+          <div class="yp-roadmap-items">
+            @foreach($alurPenerbitans as $idx => $step)
+            <div class="yp-roadmap-row {{ $idx % 2 === 0 ? 'is-left' : 'is-right' }}">
+              <div class="yp-roadmap-card">
+                <div class="yp-roadmap-step-pin">{{ $step->urutan }}</div>
+                <div class="d-flex align-items-center gap-3 mb-2">
+                  <div class="yp-roadmap-card-icon">
+                    <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
+                  </div>
+                  <div>
+                    <span class="badge rounded-pill mb-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 700;">TAHAP {{ $step->urutan }}</span>
+                    <h5 class="fw-bold mb-0 text-dark" style="font-size: 0.98rem; line-height: 1.3;">{{ $step->judul }}</h5>
+                  </div>
                 </div>
-                <div>
-                  <span class="badge rounded-pill mb-1" style="background: #fef3c7; color: #92400e; font-size: 0.68rem; font-weight: 700;">TAHAP {{ $step->urutan }}</span>
-                  <h5 class="fw-bold mb-0 text-dark" style="font-size: 0.96rem; line-height: 1.3;">{{ $step->judul }}</h5>
-                </div>
+                <p class="small text-muted mb-0" style="line-height: 1.55;">{{ $step->deskripsi }}</p>
               </div>
-              <p class="small text-muted mb-0" style="line-height: 1.55;">{{ $step->deskripsi }}</p>
             </div>
+            @endforeach
           </div>
-          @endforeach
 
           <!-- Finish Milestone Banner -->
           <div class="yp-roadmap-finish d-flex flex-wrap align-items-center justify-content-between gap-3">
