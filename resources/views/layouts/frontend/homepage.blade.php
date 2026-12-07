@@ -31,8 +31,17 @@
 <!-- ═══════════════════════════════════════════════
      1. HERO BANNER (FULL IMAGE PROMOTION)
 ═══════════════════════════════════════════════ -->
+<style>
+  #heroCarousel .carousel-item {
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  #heroCarousel .hero-banner-img {
+    transform: none !important;
+    animation: none !important;
+  }
+</style>
 <section class="hero-slider-section p-0" id="hero-banner">
-  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="false" data-bs-wrap="true" data-bs-touch="true">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="false" data-bs-wrap="true" data-bs-touch="true">
     
     @php
       $activeBanners = isset($banners) ? $banners->filter(fn($b) => !empty($b->url) || !empty($b->gambar)) : collect();
