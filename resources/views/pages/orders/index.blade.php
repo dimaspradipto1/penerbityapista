@@ -49,29 +49,25 @@
     <div class="card-body pt-4">
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-5">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari kode pesanan, nama pembeli, atau WA...">
-            </div>
-            <div class="col-md-4">
-                <select name="status" class="form-select">
+                <select name="status" class="form-select" onchange="this.form.submit()">
                     <option value="">Semua Status</option>
                     @foreach($statusLabels as $key => $info)
                         <option value="{{ $key }}" {{ request('status') === $key ? 'selected' : '' }}>{{ $info['label'] }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-3 d-flex gap-1">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel"></i> Filter</button>
+            <div class="col-md-3">
                 @if(request()->hasAny(['q', 'status']))
-                    <a href="{{ route('orders.index') }}" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i></a>
+                    <a href="{{ route('orders.index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filter</a>
                 @endif
             </div>
         </form>
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle">
+            <table id="ordersDataTable" class="table table-striped table-bordered table-hover align-middle w-100">
                 <thead class="table-light">
                     <tr>
-                        <th>Kode & Tanggal</th>
+                        <th>Kode &amp; Tanggal</th>
                         <th>Pembeli</th>
                         <th>Item</th>
                         <th>Total</th>
@@ -80,34 +76,37 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($orders as $order)
-                    @php $st = $order->status_info; @endphp
+                    @foreach($orders as $order)
+                    @php
+                        $st = $order->status_info;
+                        $badgeTextClass = in_array($st['badge'], ['warning', 'info'], true) ? 'text-dark' : 'text-white';
+                    @endphp
                     <tr>
                         <td>
                             <div class="fw-bold text-dark">{{ $order->order_code }}</div>
                             <small class="text-muted">{{ $order->created_at->format('d M Y, H:i') }}</small>
                         </td>
                         <td>
-                            <div class="fw-semibold">{{ $order->nama_pembeli }}</div>
+                            <div class="fw-semibold text-dark">{{ $order->nama_pembeli }}</div>
                             <small class="text-muted">{{ $order->no_wa }}</small>
                         </td>
                         <td>
-                            <span class="badge bg-light text-dark border">{{ $order->items->sum('qty') }} item</span>
+                            <span class="badge" style="background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;font-weight:600;">{{ $order->items->sum('qty') }} item</span>
                             <div class="small text-muted">{{ $order->metode_pengiriman_label }}</div>
                         </td>
                         <td>
                             <div class="fw-bold text-success">Rp {{ number_format($order->total, 0, ',', '.') }}</div>
                             @if($order->bukti_transfer)
-                                <small class="text-info"><i class="bi bi-paperclip"></i> Ada bukti bayar</small>
+                                <small class="text-primary fw-semibold"><i class="bi bi-paperclip"></i> Ada bukti bayar</small>
                             @endif
                         </td>
                         <td>
-                            <span class="badge bg-{{ $st['badge'] }}">{{ $st['label'] }}</span>
+                            <span class="badge bg-{{ $st['badge'] }} {{ $badgeTextClass }}">{{ $st['label'] }}</span>
                             @if($order->nomor_resi)
                                 <div class="small text-muted mt-1">Resi: {{ $order->nomor_resi }}</div>
                             @endif
                         </td>
-                        <td class="text-end">
+                        <td class="text-end text-nowrap">
                             <a href="{{ route('orders.show', $order) }}" class="btn btn-sm btn-outline-primary" title="Kelola">
                                 <i class="bi bi-eye"></i> Detail
                             </a>
@@ -116,16 +115,30 @@
                             </a>
                         </td>
                     </tr>
-                    @empty
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-5">Belum ada pesanan masuk.</td>
-                    </tr>
-                    @endforelse
+                    @endforeach
                 </tbody>
             </table>
         </div>
-
-        <div class="mt-3">{{ $orders->links() }}</div>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+$(document).ready(function () {
+    $('#ordersDataTable').DataTable({
+        pageLength: 10,
+        order: [],
+        columnDefs: [{ orderable: false, targets: [5] }],
+        language: {
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+            info: "Menampilkan _START_ - _END_ dari _TOTAL_ pesanan",
+            infoEmpty: "Belum ada pesanan masuk",
+            zeroRecords: "Tidak ada pesanan yang cocok",
+            paginate: { previous: "Sebelumnya", next: "Berikutnya" }
+        }
+    });
+});
+</script>
+@endpush

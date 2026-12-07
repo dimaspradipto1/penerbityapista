@@ -59,9 +59,9 @@
                                 <td class="fw-semibold">{{ $item->judul_buku }}</td>
                                 <td>
                                     @if($item->format === 'ebook')
-                                        <span class="badge bg-primary-subtle text-primary">E-Book (PDF)</span>
+                                        <span class="badge" style="background:#dbeafe;color:#1e40af;font-weight:600;">E-Book (PDF)</span>
                                     @else
-                                        <span class="badge bg-success-subtle text-success">Buku Cetak</span>
+                                        <span class="badge" style="background:#dcfce7;color:#166534;font-weight:600;">Buku Cetak</span>
                                     @endif
                                 </td>
                                 <td class="text-end">Rp {{ number_format($item->harga, 0, ',', '.') }}</td>

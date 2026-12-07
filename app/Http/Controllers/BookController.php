@@ -31,7 +31,7 @@ class BookController extends Controller
             $query->where('status_stok', $request->status);
         }
 
-        $books = $query->latest()->paginate(15)->withQueryString();
+        $books = $query->latest()->get();
         $categories = BookCategory::orderBy('urutan')->orderBy('name')->get();
         $stats = [
             'total' => Book::count(),

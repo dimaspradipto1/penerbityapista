@@ -25,7 +25,7 @@ class OrderAdminController extends Controller
             });
         }
 
-        $orders = $query->latest()->paginate(20)->withQueryString();
+        $orders = $query->latest()->get();
         $statusLabels = Order::statusLabels();
         $summary = [
             'total_orders' => Order::count(),

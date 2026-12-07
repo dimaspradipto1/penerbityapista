@@ -73,35 +73,35 @@
             <div class="card-body pt-4">
                 <h5 class="card-title pt-0 mb-3">Daftar Kategori Buku ({{ $categories->count() }})</h5>
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle">
+                    <table id="categoriesDataTable" class="table table-striped table-bordered table-hover align-middle w-100">
                         <thead class="table-light">
                             <tr>
                                 <th width="50">#</th>
                                 <th>Kategori</th>
                                 <th>Jumlah Buku</th>
                                 <th>Status</th>
-                                <th width="160" class="text-end">Aksi</th>
+                                <th width="140" class="text-end">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($categories as $cat)
+                            @foreach($categories as $cat)
                             <tr>
                                 <td>{{ $cat->urutan }}</td>
                                 <td>
-                                    <div class="fw-semibold"><i class="bi {{ $cat->icon ?: 'bi-book' }} text-success me-1"></i> {{ $cat->name }}</div>
+                                    <div class="fw-semibold text-dark"><i class="bi {{ $cat->icon ?: 'bi-book' }} text-success me-1"></i> {{ $cat->name }}</div>
                                     @if($cat->description)
                                         <small class="text-muted">{{ Str::limit($cat->description, 75) }}</small>
                                     @endif
                                 </td>
-                                <td><span class="badge bg-light text-dark border">{{ $cat->books_count }} buku</span></td>
+                                <td><span class="badge" style="background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;font-weight:600;">{{ $cat->books_count }} buku</span></td>
                                 <td>
                                     @if($cat->is_active)
-                                        <span class="badge bg-success">Aktif</span>
+                                        <span class="badge bg-success text-white">Aktif</span>
                                     @else
-                                        <span class="badge bg-secondary">Nonaktif</span>
+                                        <span class="badge bg-secondary text-white">Nonaktif</span>
                                     @endif
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end text-nowrap">
                                     <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editCat{{ $cat->id }}">
                                         <i class="bi bi-pencil"></i>
                                     </button>
@@ -112,61 +112,79 @@
                                     </form>
                                 </td>
                             </tr>
-
-                            <div class="modal fade" id="editCat{{ $cat->id }}" tabindex="-1">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <form action="{{ route('book-category.update', $cat) }}" method="POST">
-                                            @csrf
-                                            @method('PUT')
-                                            <div class="modal-header">
-                                                <h5 class="modal-title">Edit Kategori: {{ $cat->name }}</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <div class="mb-3">
-                                                    <label class="form-label fw-semibold">Nama Kategori</label>
-                                                    <input type="text" name="name" class="form-control" value="{{ $cat->name }}" required>
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label fw-semibold">Ikon Bootstrap</label>
-                                                    <input type="text" name="icon" class="form-control" value="{{ $cat->icon }}">
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label fw-semibold">Deskripsi</label>
-                                                    <textarea name="description" class="form-control" rows="2">{{ $cat->description }}</textarea>
-                                                </div>
-                                                <div class="row g-2">
-                                                    <div class="col-6">
-                                                        <label class="form-label fw-semibold">Urutan</label>
-                                                        <input type="number" name="urutan" class="form-control" value="{{ $cat->urutan }}" min="0">
-                                                    </div>
-                                                    <div class="col-6 d-flex align-items-end pb-2">
-                                                        <div class="form-check form-switch">
-                                                            <input class="form-check-input" type="checkbox" name="is_active" value="1" id="editActive{{ $cat->id }}" {{ $cat->is_active ? 'checked' : '' }}>
-                                                            <label class="form-check-label" for="editActive{{ $cat->id }}">Aktif</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                                                <button type="submit" class="btn btn-success">Simpan Perubahan</button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                            @empty
-                            <tr>
-                                <td colspan="5" class="text-center text-muted py-4">Belum ada kategori buku.</td>
-                            </tr>
-                            @endforelse
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
+
+                @foreach($categories as $cat)
+                <div class="modal fade" id="editCat{{ $cat->id }}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form action="{{ route('book-category.update', $cat) }}" method="POST">
+                                @csrf
+                                @method('PUT')
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Kategori: {{ $cat->name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Nama Kategori</label>
+                                        <input type="text" name="name" class="form-control" value="{{ $cat->name }}" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Ikon Bootstrap</label>
+                                        <input type="text" name="icon" class="form-control" value="{{ $cat->icon }}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">Deskripsi</label>
+                                        <textarea name="description" class="form-control" rows="2">{{ $cat->description }}</textarea>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold">Urutan</label>
+                                            <input type="number" name="urutan" class="form-control" value="{{ $cat->urutan }}" min="0">
+                                        </div>
+                                        <div class="col-6 d-flex align-items-end pb-2">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" name="is_active" value="1" id="editActive{{ $cat->id }}" {{ $cat->is_active ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="editActive{{ $cat->id }}">Aktif</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
             </div>
         </div>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+$(document).ready(function () {
+    $('#categoriesDataTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'asc']],
+        columnDefs: [{ orderable: false, targets: [4] }],
+        language: {
+            search: "Cari:",
+            lengthMenu: "Tampilkan _MENU_ data",
+            info: "Menampilkan _START_ - _END_ dari _TOTAL_ kategori",
+            infoEmpty: "Belum ada kategori buku",
+            zeroRecords: "Tidak ada kategori yang cocok",
+            paginate: { previous: "Sebelumnya", next: "Berikutnya" }
+        }
+    });
+});
+</script>
+@endpush
