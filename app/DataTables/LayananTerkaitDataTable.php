@@ -23,13 +23,13 @@ class LayananTerkaitDataTable extends DataTable
             ->addColumn('DT_RowIndex', '')
             ->addColumn('logo', function ($item) {
                 if ($item->logo_url) {
-                    return '<div class="d-flex align-items-center justify-content-center" style="width:52px; height:52px;">
-                                <img src="'.e($item->logo_url).'" alt="'.e($item->nama).'" style="max-width:50px; max-height:50px; width:auto; height:auto; object-fit:contain; display:block;">
+                    return '<div class="d-flex align-items-center justify-content-center mx-auto" style="width:82px; height:56px;">
+                                <img src="'.e($item->logo_url).'" alt="'.e($item->nama).'" class="rounded border shadow-sm" style="max-width:80px; max-height:54px; width:auto; height:auto; object-fit:cover; display:block;">
                             </div>';
                 }
-                $icon = $item->icon ?: 'bi-link-45deg';
+                $icon = $item->icon ?: 'bi-book';
 
-                return '<div class="d-flex align-items-center justify-content-center" style="width:52px; height:52px; font-size:26px; color:#046B26;">
+                return '<div class="d-flex align-items-center justify-content-center mx-auto" style="width:56px; height:56px; font-size:26px; color:#046B26;">
                             <i class="bi '.e($icon).'"></i>
                         </div>';
             })
@@ -76,7 +76,7 @@ class LayananTerkaitDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="'.route('layanan-terkait.destroy', $item->id).'"
                                method="POST" class="m-0"
-                               onsubmit="return confirm(\'Yakin ingin menghapus layanan terkait ini?\')">'
+                               onsubmit="return confirm(\'Yakin ingin menghapus buku terbaru ini?\')">'
                         .csrf_field().method_field('DELETE')
                         .'<button type="submit"
                                    class="btn btn-sm"
@@ -137,8 +137,8 @@ class LayananTerkaitDataTable extends DataTable
     {
         return [
             Column::make('DT_RowIndex')->title('No')->width('5%')->addClass('text-center align-middle')->searchable(false)->orderable(false),
-            Column::computed('logo')->title('Logo / Icon')->width('10%')->addClass('text-center align-middle')->exportable(false)->printable(false),
-            Column::make('nama')->title('Nama Layanan')->addClass('align-middle'),
+            Column::computed('logo')->title('Cover Buku')->width('12%')->addClass('text-center align-middle')->exportable(false)->printable(false),
+            Column::make('nama')->title('Judul Buku')->addClass('align-middle'),
             Column::computed('url')->title('Tautan / URL')->width('22%')->addClass('align-middle'),
             Column::make('urutan')->title('Urutan')->width('8%')->addClass('text-center align-middle'),
             Column::make('is_active')->title('Status')->width('10%')->addClass('text-center align-middle'),
