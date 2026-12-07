@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Layanan;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class LayananSeeder extends Seeder
 {
@@ -13,9 +13,9 @@ class LayananSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         Layanan::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         $layanans = [
             [
