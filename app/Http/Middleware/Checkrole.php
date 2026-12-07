@@ -32,6 +32,8 @@ class Checkrole
 
         if ($user->hasExactRole('penulis')) {
             $allowedPatterns[] = 'news.*';
+            $allowedPatterns[] = 'pengumuman-agenda.*';
+            $allowedPatterns[] = 'books.*';
         }
 
         if ($user->hasExactRole('organisasi')) {

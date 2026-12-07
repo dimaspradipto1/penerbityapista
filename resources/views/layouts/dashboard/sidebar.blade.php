@@ -3,7 +3,7 @@
 
       <ul class="sidebar-nav" id="sidebar-nav">
 
-          <!-- 1. Beranda / Dashboard -->
+          <!-- 1. Dashboard -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('dashboard') ? '' : 'collapsed' }}" href="{{ route('dashboard') }}">
                   <i class="bi bi-grid"></i>
@@ -15,40 +15,15 @@
               $currentUser = Auth::user();
               $isAdmin = $currentUser?->isAdmin();
               $isPenulis = $currentUser?->hasExactRole('penulis');
-              $isOrganisasi = $currentUser?->hasExactRole('organisasi');
           @endphp
 
           @if($isAdmin)
-          <!-- 1B. Toko & Katalog Buku (E-Commerce Penerbit) -->
+          <!-- 2. Beranda (Konten Beranda) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? '' : 'collapsed' }}" data-bs-target="#toko-buku-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-book-half"></i><span>Katalog & Penjualan Buku</span><i class="bi bi-chevron-down ms-auto"></i>
+              <a class="nav-link {{ Route::is('banner.*') || Route::is('feature.*') || Route::is('layanan-terkait.*') || Route::is('social-media.*') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-house-door"></i><span>Beranda</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="toko-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-                  <li>
-                      <a href="{{ route('books.index') }}" class="{{ Route::is('books.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Katalog Buku & E-Book</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('book-category.index') }}" class="{{ Route::is('book-category.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Kategori Buku</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Pesanan & Transaksi</span>
-                      </a>
-                  </li>
-              </ul>
-          </li>
-
-          <!-- 2. Konten Beranda / Landing Page (Urutan Sesuai Tampilan Beranda dari Atas ke Bawah) -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('banner.*') || Route::is('feature.*') || Route::is('layanan-terkait.*') || (Route::is('social-media.*') && request('kategori') !== 'humas') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-layout-text-window-reverse"></i><span>Konten Beranda</span><i class="bi bi-chevron-down ms-auto"></i>
-              </a>
-              <ul id="beranda-nav" class="nav-content collapse {{ Route::is('banner.*') || Route::is('feature.*') || Route::is('layanan-terkait.*') || (Route::is('social-media.*') && request('kategori') !== 'humas') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="beranda-nav" class="nav-content collapse {{ Route::is('banner.*') || Route::is('feature.*') || Route::is('layanan-terkait.*') || Route::is('social-media.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('banner.index') }}" class="{{ Route::is('banner.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Banner Hero</span>
@@ -60,7 +35,7 @@
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('social-media.index', ['kategori' => 'universitas']) }}" class="{{ Route::is('social-media.*') && request('kategori') !== 'humas' ? 'active' : '' }}">
+                      <a href="{{ route('social-media.index', ['kategori' => 'universitas']) }}" class="{{ Route::is('social-media.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Media Sosial</span>
                       </a>
                   </li>
@@ -71,136 +46,63 @@
                   </li>
               </ul>
           </li>
-          @endif
 
-          @if($isAdmin)
-          <!-- 3. Profil (Sesuai Urutan & Dropdown Header) -->
+          <!-- 3. Profil (Sesuai Dropdown Profil di Frontend) -->
           <li class="nav-item">
-            <a class="nav-link {{ Route::is('about.*') || Route::is('visimisi.*') || Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') || Route::is('struktur-organisasi.*') || Route::is('milestone.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
-              <i class="bi bi-building"></i><span>Profil</span><i class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="profil-nav" class="nav-content collapse {{ Route::is('about.*') || Route::is('visimisi.*') || Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') || Route::is('struktur-organisasi.*') || Route::is('milestone.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-              <li>
-                <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Tentang Penerbit Yapista Ibnu Sina</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('visimisi.index') }}" class="{{ Route::is('visimisi.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Visi & Misi</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('sambutan-rektor.index') }}" class="{{ Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Sambutan Rektor</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('struktur-organisasi.index') }}" class="{{ Route::is('struktur-organisasi.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Profil dan Struktur Pimpinan</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('milestone.index') }}" class="{{ Route::is('milestone.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Sejarah Universitas</span>
-                </a>
-              </li>
-            </ul>
-          </li>
-
-
-          <!-- 4. Fakultas (Sesuai Urutan Header Navbar, Langsung tanpa Dropdown) -->
-          <li class="nav-item">
-            <a class="nav-link {{ Route::is('program-studi.*') ? '' : 'collapsed' }}" href="{{ route('program-studi.index') }}">
-              <i class="bi bi-mortarboard"></i><span>Fakultas</span>
-            </a>
-          </li>
-
-          <!-- 5. Kemahasiswaan (Sesuai Urutan Header) -->
-          <li class="nav-item">
-            <a class="nav-link {{ Route::is('beasiswa.*') || Route::is('organisasi-mahasiswa.*') || Route::is('testimonial.*') ? '' : 'collapsed' }}" data-bs-target="#kemahasiswaan-nav" data-bs-toggle="collapse" href="#">
-              <i class="bi bi-people"></i><span>Komunitas &amp; Review</span><i class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="kemahasiswaan-nav" class="nav-content collapse {{ Route::is('beasiswa.*') || Route::is('organisasi-mahasiswa.*') || Route::is('testimonial.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-              <li>
-                <a href="{{ route('beasiswa.admin') }}" class="{{ Route::is('beasiswa.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Program Beasiswa</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('organisasi-mahasiswa.index') }}" class="{{ Route::is('organisasi-mahasiswa.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Organisasi &amp; Komunitas</span>
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
-                  <i class="bi bi-circle"></i><span>Review</span>
-                </a>
-              </li>
-            </ul>
-          </li>
-
-          <!-- 6. Publikasi (Sesuai Urutan Header) -->
-          <li class="nav-item">
-            <a class="nav-link {{ Route::is('publikasi.*') ? '' : 'collapsed' }}" href="{{ route('publikasi.index') }}">
-              <i class="bi bi-file-earmark-medical"></i><span>Publikasi</span>
-            </a>
-          </li>
-          @elseif($isOrganisasi)
-          <!-- Menu Khusus Role Organisasi Mahasiswa -->
-          <li class="nav-item">
-            <a class="nav-link {{ Route::is('organisasi-mahasiswa.*') ? '' : 'collapsed' }}" href="{{ route('organisasi-mahasiswa.index') }}">
-              <i class="bi bi-people-fill"></i><span>Organisasi Mahasiswa</span>
-            </a>
+              <a class="nav-link {{ Route::is('about.*') || Route::is('visimisi.*') || Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') || Route::is('struktur-organisasi.*') || Route::is('milestone.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-building"></i><span>Profil</span><i class="bi bi-chevron-down ms-auto"></i>
+              </a>
+              <ul id="profil-nav" class="nav-content collapse {{ Route::is('about.*') || Route::is('visimisi.*') || Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') || Route::is('struktur-organisasi.*') || Route::is('milestone.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Tentang Penerbit</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('visimisi.index') }}" class="{{ Route::is('visimisi.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Visi &amp; Misi</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('sambutan-rektor.index') }}" class="{{ Route::is('sambutan-dekan.*') || Route::is('sambutan-rektor.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('struktur-organisasi.index') }}" class="{{ Route::is('struktur-organisasi.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Struktur &amp; Dewan Redaksi</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('milestone.index') }}" class="{{ Route::is('milestone.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Sejarah &amp; Legalitas IKAPI</span>
+                      </a>
+                  </li>
+              </ul>
           </li>
           @endif
 
           @if($isAdmin || $isPenulis)
-          <!-- 7. Informasi (Berita & Pengumuman) -->
+          <!-- 4. Katalog Buku & E-Commerce (Sesuai Dropdown Katalog Buku di Frontend) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('news.*') || Route::is('pengumuman-agenda.*') || Route::is('faq.*') || Route::is('partner.*') || Route::is('kampus-berdampak.*') || Route::is('akademik.kalender') || Route::is('akreditasi.*') ? '' : 'collapsed' }}" data-bs-target="#informasi-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-newspaper"></i><span>Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
+              <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? '' : 'collapsed' }}" data-bs-target="#katalog-buku-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-book-half"></i><span>Katalog Buku</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="informasi-nav" class="nav-content collapse {{ Route::is('news.*') || Route::is('pengumuman-agenda.*') || Route::is('faq.*') || Route::is('partner.*') || Route::is('kampus-berdampak.*') || Route::is('akademik.kalender') || Route::is('akreditasi.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="katalog-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
-                      <a href="{{ route('news.index') }}" class="{{ Route::is('news.index') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Semua Berita & Pengumuman</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('news.create') }}" class="{{ Route::is('news.create') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Tulis Berita / Pengumuman</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('pengumuman-agenda.index') }}" class="{{ Route::is('pengumuman-agenda.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Pengumuman & Agenda</span>
+                      <a href="{{ route('books.index') }}" class="{{ Route::is('books.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Katalog Buku &amp; E-Book</span>
                       </a>
                   </li>
                   @if($isAdmin)
                   <li>
-                      <a href="{{ route('faq.index') }}" class="{{ Route::is('faq.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>FAQ Informasi</span>
+                      <a href="{{ route('book-category.index') }}" class="{{ Route::is('book-category.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Kategori Buku</span>
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('partner.index') }}" class="{{ Route::is('partner.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Mitra Kerjasama</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('kampus-berdampak.index') }}" class="{{ Route::is('kampus-berdampak.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Kampus Berdampak</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('akademik.kalender') }}" class="{{ Route::is('akademik.kalender') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Kalender Akademik</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('akreditasi.index') }}" class="{{ Route::is('akreditasi.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Akreditasi</span>
+                      <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pesanan &amp; Transaksi</span>
                       </a>
                   </li>
                   @endif
@@ -209,70 +111,69 @@
           @endif
 
           @if($isAdmin)
-          <li class="nav-heading">Layanan Humas</li>
+          <!-- 5. Untuk Penulis (Sesuai Dropdown Untuk Penulis di Frontend) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('hero-humas.*') || (Route::is('social-media.*') && request('kategori') === 'humas') || Route::is('pusat-informasi.*') || Route::is('emagazine-humas.*') ? '' : 'collapsed' }}" data-bs-target="#humas-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-newspaper"></i><span>Beranda Humas</span><i class="bi bi-chevron-down ms-auto"></i>
+              <a class="nav-link {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('testimonial.*') || Route::is('partner.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-feather"></i><span>Untuk Penulis</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="humas-nav" class="nav-content collapse {{ Route::is('hero-humas.*') || (Route::is('social-media.*') && request('kategori') === 'humas') || Route::is('pusat-informasi.*') || Route::is('emagazine-humas.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-                  <li>
-                      <a href="{{ route('hero-humas.index') }}" class="{{ Route::is('hero-humas.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Hero Humas</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('social-media.index', ['kategori' => 'humas']) }}" class="{{ Route::is('social-media.*') && request('kategori') === 'humas' ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Media Sosial Humas</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('pusat-informasi.index') }}" class="{{ Route::is('pusat-informasi.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Hubungi Kami & Pusat Informasi</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('emagazine-humas.index') }}" class="{{ Route::is('emagazine-humas.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>E-Magazine & Buku Saku</span>
-                      </a>
-                  </li>
-              </ul>
-          </li>
-
-          <!-- Layanan Humas (Dropdown Layanan Sesuai Floating Bar & Tombol Humas) -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('unduhan.*') || Route::is('desain-grafis.*') || Route::is('layanan-humas.*') || Route::is('template-dokumen.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-humas-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-grid-fill"></i><span>Layanan &amp; Unduhan</span><i class="bi bi-chevron-down ms-auto"></i>
-              </a>
-              <ul id="layanan-humas-nav" class="nav-content collapse {{ Route::is('unduhan.*') || Route::is('desain-grafis.*') || Route::is('layanan-humas.*') || Route::is('template-dokumen.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
-                  <li>
-                      <a href="{{ route('unduhan.index') }}" class="{{ Route::is('unduhan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Unduhan</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('desain-grafis.index') }}" class="{{ Route::is('desain-grafis.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Desain Grafis</span>
-                      </a>
-                  </li>
+              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('testimonial.*') || Route::is('partner.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('template-dokumen.index') }}" class="{{ Route::is('template-dokumen.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Template Dokumen</span>
+                          <i class="bi bi-circle"></i><span>Template &amp; Panduan Naskah</span>
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('layanan-humas.edit-item', 'panduan-desain') }}" class="{{ request()->route('kode') === 'panduan-desain' ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Panduan Desain &amp; Video</span>
+                      <a href="{{ route('unduhan.index') }}" class="{{ Route::is('unduhan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Unduhan Berkas Penerbit</span>
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('layanan-humas.edit-item', 'survey-layanan') }}" class="{{ request()->route('kode') === 'survey-layanan' ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Survey Layanan</span>
+                      <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Review</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('partner.index') }}" class="{{ Route::is('partner.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Mitra &amp; Institusi</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('faq.index') }}" class="{{ Route::is('faq.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>FAQ Penerbitan</span>
                       </a>
                   </li>
               </ul>
           </li>
+          @endif
 
-          <!-- 8. Kontak (Sesuai Urutan Header) -->
+          @if($isAdmin || $isPenulis)
+          <!-- 6. Informasi (Sesuai Dropdown Informasi di Frontend) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('news.*') || Route::is('pengumuman-agenda.*') ? '' : 'collapsed' }}" data-bs-target="#informasi-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-newspaper"></i><span>Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
+              </a>
+              <ul id="informasi-nav" class="nav-content collapse {{ Route::is('news.*') || Route::is('pengumuman-agenda.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('news.index') }}" class="{{ Route::is('news.index') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Berita &amp; Artikel</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('news.create') }}" class="{{ Route::is('news.create') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Tulis Berita / Artikel</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('pengumuman-agenda.index') }}" class="{{ Route::is('pengumuman-agenda.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengumuman &amp; Agenda</span>
+                      </a>
+                  </li>
+              </ul>
+          </li>
+          @endif
+
+          @if($isAdmin)
+          <!-- 7. Kontak (Sesuai Menu Kontak di Frontend) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('contact.*') ? '' : 'collapsed' }}" href="{{ route('contact.index') }}">
                   <i class="bi bi-telephone"></i>
@@ -281,8 +182,7 @@
           </li>
           @endif
 
-          <li class="nav-heading">Pengaturan & Administrator</li>
-
+          <li class="nav-heading">Pengaturan &amp; Administrator</li>
 
           <li class="nav-item">
               <a class="nav-link {{ Route::is('user.my-profile') || Route::is('profil.*') ? '' : 'collapsed' }}" href="{{ route('user.my-profile') }}">
@@ -302,7 +202,7 @@
           <li class="nav-item">
               <a class="nav-link {{ Route::is('theme.*') ? '' : 'collapsed' }}" href="{{ route('theme.index') }}">
                   <i class="bi bi-palette-fill"></i>
-                  <span>Warna Frontend & Admin</span>
+                  <span>Warna Frontend &amp; Admin</span>
               </a>
           </li>
 
@@ -314,13 +214,6 @@
           </li>
 
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('user.*') && !Route::is('user.my-profile') ? '' : 'collapsed' }}" href="{{ route('user.index') }}">
-                  <i class="bi bi-people"></i>
-                  <span>Manajemen Pengguna</span>
-              </a>
-          </li>
-
-          <li class="nav-item">
               <a class="nav-link {{ Route::is('wa-admin.*') ? '' : 'collapsed' }}" href="{{ route('wa-admin.index') }}">
                   <i class="bi bi-whatsapp"></i>
                   <span>Pengaturan WA Admin</span>
@@ -328,9 +221,16 @@
           </li>
 
           <li class="nav-item">
+              <a class="nav-link {{ Route::is('user.*') && !Route::is('user.my-profile') ? '' : 'collapsed' }}" href="{{ route('user.index') }}">
+                  <i class="bi bi-people"></i>
+                  <span>Manajemen Pengguna</span>
+              </a>
+          </li>
+
+          <li class="nav-item">
               <a class="nav-link {{ Route::is('backup.*') ? '' : 'collapsed' }}" href="{{ route('backup.index') }}">
                   <i class="bi bi-database-check"></i>
-                  <span>Backup Database & Storage</span>
+                  <span>Backup Database &amp; Storage</span>
               </a>
           </li>
           @endif
