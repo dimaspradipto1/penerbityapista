@@ -1456,6 +1456,9 @@ class FrontendController extends Controller
             'organisasi_mahasiswas',
             'features',
             'contacts',
+            'books',
+            'book_categories',
+            'orders',
         ];
 
         $parts = [];

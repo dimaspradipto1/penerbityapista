@@ -65,7 +65,7 @@ class BookController extends Controller
         $data['slug'] = $slug;
 
         if ($request->hasFile('cover')) {
-            $data['cover'] = $request->file('cover')->store('books/covers', 'public');
+            $data['cover'] = $this->storeCoverToPublic($request->file('cover'));
         }
         if ($request->hasFile('preview_pdf')) {
             $data['preview_pdf'] = $request->file('preview_pdf')->store('books/previews', 'public');
@@ -93,10 +93,8 @@ class BookController extends Controller
         $data = $this->validateBook($request);
 
         if ($request->hasFile('cover')) {
-            if ($book->cover && Storage::disk('public')->exists($book->cover)) {
-                Storage::disk('public')->delete($book->cover);
-            }
-            $data['cover'] = $request->file('cover')->store('books/covers', 'public');
+            $this->deleteBookFile($book->cover);
+            $data['cover'] = $this->storeCoverToPublic($request->file('cover'));
         }
         if ($request->hasFile('preview_pdf')) {
             if ($book->preview_pdf && Storage::disk('public')->exists($book->preview_pdf)) {
@@ -118,7 +116,8 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
-        foreach (['cover', 'preview_pdf', 'ebook_pdf'] as $col) {
+        $this->deleteBookFile($book->cover);
+        foreach (['preview_pdf', 'ebook_pdf'] as $col) {
             if ($book->$col && Storage::disk('public')->exists($book->$col)) {
                 Storage::disk('public')->delete($book->$col);
             }
@@ -126,6 +125,31 @@ class BookController extends Controller
         $book->delete();
 
         return redirect()->route('books.index')->with('success', 'Buku berhasil dihapus dari katalog.');
+    }
+
+    private function storeCoverToPublic($file): string
+    {
+        $dir = public_path('uploads/books/covers');
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $filename = Str::random(32) . '.' . strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $file->move($dir, $filename);
+
+        return 'uploads/books/covers/' . $filename;
+    }
+
+    private function deleteBookFile(?string $path): void
+    {
+        if (empty($path)) {
+            return;
+        }
+        if (file_exists(public_path($path)) && is_file(public_path($path))) {
+            @unlink(public_path($path));
+        }
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 
     private function validateBook(Request $request): array

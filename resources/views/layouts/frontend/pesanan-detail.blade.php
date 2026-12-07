@@ -110,7 +110,7 @@
             <p class="small text-muted mb-2">Setelah transfer sesuai info rekening dari Admin WA, Anda dapat mengunggah bukti transfer di sini untuk mempercepat verifikasi.</p>
             @if($order->bukti_transfer)
               <div class="mb-2">
-                <a href="{{ asset('storage/' . $order->bukti_transfer) }}" target="_blank" class="small text-success fw-semibold">
+                <a href="{{ route('book.media', ['path' => $order->bukti_transfer]) }}" target="_blank" class="small text-success fw-semibold">
                   <i class="bi bi-check-circle-fill me-1"></i> Bukti transfer sudah diunggah (Lihat)
                 </a>
               </div>

@@ -92,11 +92,11 @@ class Book extends Model
             if (str_starts_with($this->cover, 'http')) {
                 return $this->cover;
             }
-            if (file_exists(storage_path('app/public/' . $this->cover))) {
-                return asset('storage/' . $this->cover);
-            }
             if (file_exists(public_path($this->cover))) {
                 return asset($this->cover);
+            }
+            if (file_exists(storage_path('app/public/' . $this->cover))) {
+                return route('book.media', ['path' => $this->cover]);
             }
         }
 

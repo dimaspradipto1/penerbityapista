@@ -64,7 +64,7 @@
 
         <div class="d-grid gap-2 mt-3">
           @if($book->preview_pdf)
-            <a href="{{ asset('storage/' . $book->preview_pdf) }}" target="_blank" class="btn btn-outline-dark fw-semibold">
+            <a href="{{ route('book.media', ['path' => $book->preview_pdf]) }}" target="_blank" class="btn btn-outline-dark fw-semibold">
               <i class="bi bi-file-earmark-pdf text-danger me-1"></i> Baca Preview / Daftar Isi (PDF)
             </a>
           @endif

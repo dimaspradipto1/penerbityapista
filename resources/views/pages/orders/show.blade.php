@@ -169,8 +169,8 @@
             <div class="card-body pt-4">
                 <h5 class="card-title pt-0 mb-3">Bukti Transfer</h5>
                 @if($order->bukti_transfer)
-                    <a href="{{ asset('storage/' . $order->bukti_transfer) }}" target="_blank">
-                        <img src="{{ asset('storage/' . $order->bukti_transfer) }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm">
+                    <a href="{{ route('book.media', ['path' => $order->bukti_transfer]) }}" target="_blank">
+                        <img src="{{ route('book.media', ['path' => $order->bukti_transfer]) }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm">
                     </a>
                     <div class="small text-muted mt-2">Klik gambar untuk memperbesar.</div>
                 @else

@@ -149,6 +149,22 @@ Route::controller(BookStoreController::class)->group(function () {
     Route::get('/pesanan/{orderCode}/ebook/{item}', 'downloadEbook')->name('homepage.pesanan.ebook');
 });
 
+// Dedicated media route untuk cover buku, preview PDF, dan bukti transfer (aman di cPanel tanpa perlu symlink public/storage)
+Route::get('/media-buku/{path}', function (string $path) {
+    $cleanPath = ltrim(urldecode($path), '/');
+    if (str_contains($cleanPath, '..')) {
+        abort(403);
+    }
+    if (\Illuminate\Support\Facades\Storage::disk('public')->exists($cleanPath)) {
+        return \Illuminate\Support\Facades\Storage::disk('public')->response($cleanPath);
+    }
+    $publicFull = public_path($cleanPath);
+    if (file_exists($publicFull) && is_file($publicFull)) {
+        return response()->file($publicFull);
+    }
+    abort(404);
+})->where('path', '.*')->name('book.media');
+
 /*
 |--------------------------------------------------------------------------
 | Auth Routes
