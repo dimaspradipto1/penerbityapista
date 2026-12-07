@@ -11,8 +11,11 @@
   #uisHomeLayout { display: flex; flex-direction: column; }
   #uisHomeLayout > section { width: 100%; }
 @foreach($homeLayoutSections as $sectionKey => $sectionRow)
-  #uisHomeLayout > section#{{ $sectionKey }} { order: {{ (int) ($sectionRow['order'] ?? 1) }};{{ empty($sectionRow['visible']) ? ' display: none !important;' : '' }} }
+  #uisHomeLayout > section#{{ $sectionKey }} { order: {{ (int) ($sectionRow['order'] ?? 1) + 2 }};{{ empty($sectionRow['visible']) ? ' display: none !important;' : '' }} }
 @endforeach
+  #uisHomeLayout > section#hero-banner { order: 0 !important; }
+  #uisHomeLayout > section#layanan-terkait { order: 1 !important; }
+  #uisHomeLayout > section#katalog-buku-beranda { order: 2 !important; }
 </style>
 <div id="uisHomeLayout">
 @php
@@ -295,7 +298,7 @@
      SECTION KATALOG BUKU UNGGULAN — PENERBIT YAPISTA IBNU SINA
 ═══════════════════════════════════════════════ -->
 @if(isset($featuredBooks) && $featuredBooks->count() > 0)
-<section class="py-5" id="katalog-buku-beranda" style="order: 1; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+<section class="py-5" id="katalog-buku-beranda" style="order: 2; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
   <div class="container">
     <div class="row align-items-end justify-content-between g-3 mb-4">
       <div class="col-lg-6">
@@ -1274,7 +1277,7 @@
 ═══════════════════════════════════════════════ -->
 @if(isset($alurPenerbitans) && $alurPenerbitans->count() > 0)
 @php
-  $beritaOrder = (int) ($homeLayoutSections['berita']['order'] ?? 8);
+  $beritaOrder = (int) ($homeLayoutSections['berita']['order'] ?? 8) + 2;
   $waAlurNumber = $cleanWa ?: '6282283958644';
   $waAlurText = urlencode('Halo Admin Penerbit Yapista Ibnu Sina, saya ingin mengajukan naskah buku untuk diterbitkan. Mohon informasi alur dan persyaratannya.');
 @endphp
