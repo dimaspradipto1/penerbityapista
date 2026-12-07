@@ -1468,7 +1468,7 @@
         </p>
 
         <div class="mb-4">
-          @foreach($alurPenerbitans->take(4) as $step)
+          @foreach($alurPenerbitans as $step)
           <div class="yp-alur-list-item">
             <div class="yp-alur-list-icon">
               <i class="bi {{ $step->icon ?: 'bi-check-circle' }}"></i>
