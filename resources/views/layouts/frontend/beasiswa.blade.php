@@ -2,7 +2,7 @@
 
 @section('title', 'Program Beasiswa — Penerbit Yapista Ibnu Sina')
 @section('meta_description', 'Informasi resmi program beasiswa Penerbit Yapista Ibnu Sina Batam: Beasiswa KIP-Kuliah, Prestasi Akademik, Tahfidz Al-Qur\'an, Mitra Industri, dan Afirmasi Daerah.')
-@section('meta_keywords', 'beasiswa penerbit yapista ibnu sina, beasiswa penerbit yapista ibnu sina, kip kuliah penerbit yapista ibnu sina, beasiswa batam, beasiswa tahfidz batam, beasiswa prestasi')
+@section('meta_keywords', 'beasiswa penerbit yapista ibnu sina, kip kuliah penerbit yapista ibnu sina, beasiswa batam, beasiswa tahfidz batam, beasiswa prestasi')
 
 @push('styles')
 <style>

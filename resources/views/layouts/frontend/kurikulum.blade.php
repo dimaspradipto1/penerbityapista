@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', ($pageTitle ?? 'Kurikulum Program Studi') . ' — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Struktur kurikulum lengkap per semester dan unduhan silabus RPS program studi Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina.')
+@section('meta_description', 'Struktur kurikulum lengkap per semester dan unduhan silabus RPS program studi Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <!-- Header Hero -->

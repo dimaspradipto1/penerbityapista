@@ -188,7 +188,7 @@
             </div>
             <h5 class="fw-bold text-dark mb-2">Formulir Pengajuan Daring</h5>
             <p class="text-muted small mb-4" style="line-height: 1.6;">
-              Isi data kegiatan, draf naskah, dan unggah tautan dokumentasi foto melalui formulir daring resmi Biro Humas UIS.
+              Isi data kegiatan, draf naskah, dan unggah tautan dokumentasi foto melalui formulir daring resmi Biro Humas Penerbit Yapista Ibnu Sina.
             </p>
           </div>
           <div>
@@ -219,7 +219,7 @@
             </div>
             <h5 class="fw-bold text-dark mb-2">Kirim via WhatsApp Redaksi</h5>
             <p class="text-muted small mb-4" style="line-height: 1.6;">
-              Konsultasikan naskah atau kirimkan siaran pers langsung ke nomor layanan WhatsApp resmi Tim Humas UIS.
+              Konsultasikan naskah atau kirimkan siaran pers langsung ke nomor layanan WhatsApp resmi Tim Humas Penerbit Yapista Ibnu Sina.
             </p>
           </div>
           <div>
@@ -437,7 +437,7 @@
             <div class="step-num-circle">2</div>
             <h6 class="fw-bold text-dark mb-2">Pengiriman Berkas</h6>
             <p class="text-muted small mb-0">
-              Kirimkan draf melalui Formulir Daring (Google Form) atau via WhatsApp resmi Tim Redaksi Humas UIS.
+              Kirimkan draf melalui Formulir Daring (Google Form) atau via WhatsApp resmi Tim Redaksi Humas Penerbit Yapista Ibnu Sina.
             </p>
           </div>
         </div>
@@ -471,7 +471,7 @@
         <div>
           <h6 class="fw-bold text-dark mb-1">Catatan Redaksi Humas:</h6>
           <div class="mb-0 text-muted small" style="line-height: 1.7;">
-            {!! $setting->catatan_tambahan ?? 'Pastikan naskah telah disetujui oleh pimpinan unit/fakultas/panitia sebelum dikirimkan ke Biro Humas UIS. Berita yang memenuhi seluruh ketentuan di atas akan diprioritaskan untuk diterbitkan dalam waktu 1x24 jam kerja.' !!}
+            {!! $setting->catatan_tambahan ?? 'Pastikan naskah telah disetujui oleh pimpinan unit/fakultas/panitia sebelum dikirimkan ke Biro Humas Penerbit Yapista Ibnu Sina. Berita yang memenuhi seluruh ketentuan di atas akan diprioritaskan untuk diterbitkan dalam waktu 1x24 jam kerja.' !!}
           </div>
         </div>
       </div>

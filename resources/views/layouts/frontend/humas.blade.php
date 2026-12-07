@@ -1168,7 +1168,7 @@
     },
     'buku-saku': {
       'title': {!! json_encode($emagazine?->tab_2_judul ?: 'Buku Saku Panduan Mahasiswa & Akademik') !!},
-      'desc': {!! json_encode($emagazine?->tab_2_deskripsi ?: 'Panduan ringkas dan praktis mengenai kehidupan kampus, tata tertib, hak & kewajiban, serta informasi penting perkuliahan di UIS.') !!},
+      'desc': {!! json_encode($emagazine?->tab_2_deskripsi ?: 'Panduan ringkas dan praktis mengenai kehidupan kampus, tata tertib, hak & kewajiban, serta informasi penting perkuliahan di Penerbit Yapista Ibnu Sina.') !!},
       'badge': {!! json_encode($emagazine?->tab_2_badge_text ?: 'BUKU SAKU') !!},
       'cover': {!! json_encode(!empty($emagazine?->tab_2_cover_image) ? asset('storage/' . $emagazine->tab_2_cover_image) : '') !!},
       'previewUrl': {!! json_encode($emagazine?->tab_2_btn_preview_url ?: asset('frontend/img/gedung-uis.jpg')) !!},

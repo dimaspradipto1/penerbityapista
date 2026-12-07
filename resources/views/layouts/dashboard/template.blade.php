@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>Dashboard Portal — Penerbit Yapista Ibnu Sina</title>
-    <meta content="" name="description">
-    <meta content="" name="keywords">
+    <meta content="Dashboard Admin dan Penulis Penerbit Yapista Ibnu Sina." name="description">
+    <meta content="dashboard penerbit yapista ibnu sina, portal penulis, manajemen penerbitan buku" name="keywords">
 
     <!-- Favicons -->
     <link href="{{ asset('assets/img/logoyapista.png') }}" rel="icon" type="image/png">

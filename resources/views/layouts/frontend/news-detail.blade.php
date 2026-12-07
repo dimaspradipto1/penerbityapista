@@ -2,14 +2,14 @@
 
 @section('title', $news->title . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit($news->description ?? strip_tags($news->content), 160))
-@section('meta_keywords', 'berita penerbit yapista ibnu sina, penerbit yapista ibnu sina, ' . ($news->category ?? 'artikel kesehatan'))
+@section('meta_keywords', 'berita penerbit yapista ibnu sina, penerbit yapista ibnu sina, ' . ($news->category ?? 'artikel penerbitan'))
 @section('meta_author', $news->user?->name ?? 'Admin Penerbit Yapista Ibnu Sina')
 
 @php
   $ogImage = !empty($news->thumbnail) ? asset('storage/' . $news->thumbnail) : asset('assets/img/logoyapista.png');
   $ogWidth = '1200';
   $ogHeight = '630';
-  $ogType = 'image/jpeg';
+  $ogType = !empty($news->thumbnail) ? 'image/jpeg' : 'image/png';
   if (!empty($news->thumbnail)) {
       $localThumbPath = storage_path('app/public/' . $news->thumbnail);
       if (file_exists($localThumbPath)) {

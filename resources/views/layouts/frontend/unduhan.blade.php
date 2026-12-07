@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', 'Downloads & Unduhan Berkas Media — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Pusat unduhan berkas resmi, logo universitas, aset grafis, video promosi, jingle mars, dan dokumen template resmi UIS.')
+@section('meta_description', 'Pusat unduhan berkas resmi, logo universitas, aset grafis, video promosi, jingle mars, dan dokumen template resmi Penerbit Yapista Ibnu Sina.')
 @section('meta_keywords', 'unduhan penerbit yapista ibnu sina, logo penerbit yapista ibnu sina, template penerbit yapista ibnu sina, mars penerbit yapista ibnu sina, audio penerbit yapista ibnu sina, aset media universitas')
 
 @section('content')

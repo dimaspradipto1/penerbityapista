@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', 'Organisasi & Kegiatan Mahasiswa — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Daftar Lembaga, Organisasi Mahasiswa (BEM, HIMA, UKM, Komunitas), serta wadah kreativitas dan kegiatan mahasiswa Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina.')
+@section('meta_description', 'Daftar Lembaga, Organisasi Mahasiswa (BEM, HIMA, UKM, Komunitas), serta wadah kreativitas dan kegiatan mahasiswa Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <!-- HERO SECTION -->

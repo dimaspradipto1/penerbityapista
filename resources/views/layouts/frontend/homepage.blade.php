@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Penerbit Yapista Ibnu Sina — Unggul, Profesional & Berintegritas')
-@section('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina Batam — Mewujudkan Perguruan Tinggi Terkemuka Berdaya Saing Global, Inovatif, dan Berakhlak Mulia.')
+@section('title', 'Penerbit Yapista Ibnu Sina — Penerbit Buku Ilmiah, Akademik & Referensi')
+@section('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina Batam — Layanan penerbitan buku ilmiah, buku ajar, monograf, referensi akademik, dan pengurusan ISBN berstandar nasional.')
 
 @section('content')
 @php

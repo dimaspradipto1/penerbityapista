@@ -4,8 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Login — Portal Penerbit Yapista Ibnu Sina</title>
-  <meta name="description" content="Portal Login Resmi Penerbit Yapista Ibnu Sina Batam — Sistem Informasi Terpadu Mahasiswa, Dosen, dan Tenaga Kependidikan.">
+  <meta name="description" content="Portal Login Resmi Penerbit Yapista Ibnu Sina — Akses Dashboard Admin dan Penulis.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('frontend/img/logoyapista.png') }}">

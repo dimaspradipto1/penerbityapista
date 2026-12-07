@@ -317,7 +317,7 @@
             </div>
             <h4 class="fw-bold text-dark mb-2">Galeri Brosur PMB Sedang Dipersiapkan</h4>
             <p class="text-muted small mx-auto mb-4" style="max-width: 540px; line-height: 1.7;">
-              Materi brosur dan poster infografis PMB untuk universitas dan tiap fakultas sedang dalam proses pembaharuan materi visual oleh tim Humas dan Panitia PMB UIS.
+              Materi brosur dan poster infografis PMB untuk universitas dan tiap fakultas sedang dalam proses pembaharuan materi visual oleh tim Humas dan Panitia PMB Penerbit Yapista Ibnu Sina.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
               <a href="{{ route('homepage.pmb-panduan') }}" class="btn btn-download-action">

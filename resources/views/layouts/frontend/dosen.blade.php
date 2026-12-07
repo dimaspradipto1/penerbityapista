@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', ($pageTitle ?? 'Dosen Pengajar') . ' — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Direktori staf pengajar dan dosen tetap program studi Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina.')
+@section('meta_description', 'Direktori staf pengajar dan dosen tetap program studi Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <!-- Header Hero -->

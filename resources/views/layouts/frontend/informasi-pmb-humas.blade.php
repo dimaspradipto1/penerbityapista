@@ -462,7 +462,7 @@
         </span>
         <h3 class="fw-bold text-dark mt-2 mb-1">Syarat Berkas & Alur Pendaftaran PMB</h3>
         <p class="text-muted small mx-auto mb-0" style="max-width: 650px;">
-          Persiapkan kelengkapan dokumen administrasi Anda dan ikuti 4 langkah mudah alur registrasi mahasiswa baru UIS.
+          Persiapkan kelengkapan dokumen administrasi Anda dan ikuti 4 langkah mudah alur registrasi mahasiswa baru Penerbit Yapista Ibnu Sina.
         </p>
       </div>
 

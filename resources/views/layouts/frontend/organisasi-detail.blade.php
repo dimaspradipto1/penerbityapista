@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', ($organisasi->singkatan ? $organisasi->singkatan . ' — ' : '') . $organisasi->nama_organisasi . ' | Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Profil lengkap ' . $organisasi->nama_organisasi . ' Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina: Visi, Misi, Susunan Pengurus, Program Kerja dan Kegiatan Kemahasiswaan.')
+@section('meta_description', 'Profil lengkap ' . $organisasi->nama_organisasi . ' Penerbit Yapista Ibnu Sina: Visi, Misi, Susunan Pengurus, Program Kerja dan Kegiatan Kemahasiswaan.')
 
 @section('content')
 <!-- HERO SECTION -->

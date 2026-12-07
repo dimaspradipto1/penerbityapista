@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
 @section('title', 'Prestasi Mahasiswa — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Daftar capaian prestasi, kejuaraan, dan penghargaan mahasiswa Penerbit Yapista Ibnu Sina Penerbit Yapista Ibnu Sina di tingkat regional, nasional, dan internasional.')
+@section('meta_description', 'Daftar capaian prestasi, kejuaraan, dan penghargaan mahasiswa Penerbit Yapista Ibnu Sina di tingkat regional, nasional, dan internasional.')
 
 @section('content')
 <!-- Header Banner -->

@@ -87,7 +87,7 @@
       <h2 class="section-title">Milestone & <em>Tonggak Sejarah</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Catatan pencapaian dan peristiwa penting dalam perjalanan PENERBIT YAPISTA IBNU SINA UIS.
+        Catatan pencapaian dan peristiwa penting dalam perjalanan PENERBIT YAPISTA IBNU SINA Penerbit Yapista Ibnu Sina.
       </p>
     </div>
 

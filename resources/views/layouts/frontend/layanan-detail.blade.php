@@ -2,7 +2,7 @@
 
 @section('title', $layanan->judul . ' — Penerbit Yapista Ibnu Sina')
 @section('meta_description', Str::limit(strip_tags($layanan->deskripsi), 160))
-@section('meta_keywords', 'penerbit yapista ibnu sina, ' . strtolower($layanan->judul) . ', penerbit yapista ibnu sina')
+@section('meta_keywords', 'penerbit yapista ibnu sina, ' . strtolower($layanan->judul))
 
 @section('content')
 @php

@@ -18,28 +18,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>@yield('title', 'Penerbit Yapista Ibnu Sina | Unggul, Profesional & Berintegritas')</title>
-  <meta name="description" content="@yield('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Menyelenggarakan Pendidikan Tinggi Berkualitas, Riset Terapan, dan Pengabdian Masyarakat Berdaya Saing Global.')">
-  <meta name="keywords" content="@yield('meta_keywords', 'penerbit yapista ibnu sina, penerbit yapista ibnu sina, pmb penerbit yapista ibnu sina, pendaftaran penerbit yapista ibnu sina, kampus batam, perguruan tinggi batam, pendidikan tinggi, riset terpadu')">
+  <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+  <meta name="theme-color" content="{{ $themeSetting->primary_color ?? '#046B26' }}">
+  <link rel="canonical" href="{{ url()->current() }}">
+  <title>@yield('title', 'Penerbit Yapista Ibnu Sina | Penerbit Buku Ilmiah, Akademik & Referensi')</title>
+  <meta name="description" content="@yield('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Layanan penerbitan buku ilmiah, buku ajar, monograf, referensi akademik, dan pengurusan ISBN berstandar nasional.')">
+  <meta name="keywords" content="@yield('meta_keywords', 'penerbit yapista ibnu sina, penerbit buku batam, penerbit buku ilmiah, penerbit buku ajar, pengurusan isbn, penerbitan buku akademik, monograf, buku referensi')">
   <meta name="author" content="@yield('meta_author', 'Penerbit Yapista Ibnu Sina')">
 
   <!-- Open Graph / Facebook / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="@yield('og_type', 'website')">
+  <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="{{ url()->current() }}">
-  <meta property="og:title" content="@yield('og_title', View::yieldContent('title', 'Penerbit Yapista Ibnu Sina | Unggul, Profesional & Berintegritas'))">
-  <meta property="og:description" content="@yield('og_description', View::yieldContent('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Menyelenggarakan Pendidikan Tinggi Berkualitas, Riset Terapan, dan Pengabdian Masyarakat Berdaya Saing Global.'))">
+  <meta property="og:title" content="@yield('og_title', View::yieldContent('title', 'Penerbit Yapista Ibnu Sina | Penerbit Buku Ilmiah, Akademik & Referensi'))">
+  <meta property="og:description" content="@yield('og_description', View::yieldContent('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Layanan penerbitan buku ilmiah, buku ajar, monograf, referensi akademik, dan pengurusan ISBN berstandar nasional.'))">
   <meta property="og:image" content="@yield('og_image', asset('assets/img/logoyapista.png'))">
   <meta property="og:image:secure_url" content="@yield('og_image', asset('assets/img/logoyapista.png'))">
+  <meta property="og:image:alt" content="@yield('og_title', View::yieldContent('title', 'Penerbit Yapista Ibnu Sina'))">
   <meta property="og:image:width" content="@yield('og_image_width', '1200')">
   <meta property="og:image:height" content="@yield('og_image_height', '630')">
-  <meta property="og:image:type" content="@yield('og_image_type', 'image/jpeg')">
+  <meta property="og:image:type" content="@yield('og_image_type', 'image/png')">
   <meta property="og:site_name" content="Penerbit Yapista Ibnu Sina">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="{{ url()->current() }}">
-  <meta name="twitter:title" content="@yield('og_title', View::yieldContent('title', 'Penerbit Yapista Ibnu Sina | Unggul, Profesional & Berintegritas'))">
-  <meta name="twitter:description" content="@yield('og_description', View::yieldContent('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Menyelenggarakan Pendidikan Tinggi Berkualitas, Riset Terapan, dan Pengabdian Masyarakat Berdaya Saing Global.'))">
+  <meta name="twitter:title" content="@yield('og_title', View::yieldContent('title', 'Penerbit Yapista Ibnu Sina | Penerbit Buku Ilmiah, Akademik & Referensi'))">
+  <meta name="twitter:description" content="@yield('og_description', View::yieldContent('meta_description', 'Portal Resmi Penerbit Yapista Ibnu Sina — Layanan penerbitan buku ilmiah, buku ajar, monograf, referensi akademik, dan pengurusan ISBN berstandar nasional.'))">
   <meta name="twitter:image" content="@yield('og_image', asset('assets/img/logoyapista.png'))">
 
   <!-- Favicon -->

@@ -848,7 +848,7 @@
     } else {
       const code = prompt('Masukkan ID Pesanan atau Nomor WA Anda:');
       if (code) {
-        alert('Pesanan ' + code + ' sedang diproses oleh Tim Desain Humas UIS.');
+        alert('Pesanan ' + code + ' sedang diproses oleh Tim Desain Humas Penerbit Yapista Ibnu Sina.');
       }
     }
   }
