@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Review</h1>
+    <h1>Review Pembeli</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">Review</li>
+            <li class="breadcrumb-item active">Review Pembeli</li>
         </ol>
     </nav>
 </div>
@@ -14,10 +14,10 @@
 <div class="card shadow-sm">
     <div class="card-header d-flex align-items-center justify-content-between py-3">
         <h5 class="mb-0 fw-semibold">
-            <i class="bi bi-chat-square-quote-fill me-2 text-primary"></i>Daftar Review Pembaca &amp; Penulis
+            <i class="bi bi-chat-square-quote-fill me-2 text-primary"></i>Daftar Review Pembeli
         </h5>
         <a href="{{ route('testimonial.create') }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg me-1"></i> Tambah Review
+            <i class="bi bi-plus-lg me-1"></i> Tambah Review Pembeli
         </a>
     </div>
     <div class="card-body pt-3">

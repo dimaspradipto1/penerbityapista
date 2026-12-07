@@ -113,10 +113,10 @@
           @if($isAdmin)
           <!-- 5. Untuk Penulis (Sesuai Dropdown Untuk Penulis di Frontend) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('testimonial.*') || Route::is('partner.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('partner.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-feather"></i><span>Untuk Penulis</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('testimonial.*') || Route::is('partner.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('partner.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('template-dokumen.index') }}" class="{{ Route::is('template-dokumen.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Template &amp; Panduan Naskah</span>
@@ -125,11 +125,6 @@
                   <li>
                       <a href="{{ route('unduhan.index') }}" class="{{ Route::is('unduhan.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Unduhan Berkas Penerbit</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Review</span>
                       </a>
                   </li>
                   <li>
@@ -169,6 +164,14 @@
                       </a>
                   </li>
               </ul>
+          </li>
+
+          <!-- 6B. Review Pembeli (Tepat di Bawah Menu Informasi) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('testimonial.*') ? '' : 'collapsed' }}" href="{{ route('testimonial.index') }}">
+                  <i class="bi bi-chat-square-quote"></i>
+                  <span>Review Pembeli</span>
+              </a>
           </li>
           @endif
 

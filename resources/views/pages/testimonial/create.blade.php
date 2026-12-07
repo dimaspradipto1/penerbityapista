@@ -83,11 +83,11 @@
                             </label>
                             <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
                                 <option value="" disabled {{ old('kategori') ? '' : 'selected' }}>-- Pilih Kategori --</option>
-                                <option value="Alumni" {{ old('kategori') === 'Alumni' ? 'selected' : '' }}>Alumni Penerbit Yapista Ibnu Sina</option>
-                                <option value="Mahasiswa" {{ old('kategori') === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa Aktif</option>
-                                <option value="Mitra Industri" {{ old('kategori') === 'Mitra Industri' ? 'selected' : '' }}>Mitra Dunia Usaha & Industri (DUDI)</option>
-                                <option value="Dosen & Staff" {{ old('kategori') === 'Dosen & Staff' ? 'selected' : '' }}>Dosen & Tenaga Kependidikan</option>
-                                <option value="Pengguna Lulusan / Stakeholder" {{ old('kategori') === 'Pengguna Lulusan / Stakeholder' ? 'selected' : '' }}>Pengguna Lulusan / Stakeholder</option>
+                                <option value="Pembeli Buku Cetak" {{ old('kategori') === 'Pembeli Buku Cetak' ? 'selected' : '' }}>Pembeli Buku Cetak</option>
+                                <option value="Pembeli E-Book" {{ old('kategori') === 'Pembeli E-Book' ? 'selected' : '' }}>Pembeli E-Book</option>
+                                <option value="Dosen / Akademisi" {{ old('kategori') === 'Dosen / Akademisi' ? 'selected' : '' }}>Dosen / Akademisi</option>
+                                <option value="Perpustakaan / Institusi" {{ old('kategori') === 'Perpustakaan / Institusi' ? 'selected' : '' }}>Perpustakaan / Institusi</option>
+                                <option value="Mahasiswa" {{ old('kategori') === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
                             </select>
                             @error('kategori')
                                 <div class="invalid-feedback">{{ $message }}</div>

@@ -86,12 +86,12 @@
                                 $currentKat = old('kategori', $testimonial->kategori);
                             @endphp
                             <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
-                                <option value="Alumni" {{ str_contains(strtolower($currentKat), 'alumni') ? 'selected' : '' }}>Alumni Penerbit Yapista Ibnu Sina</option>
-                                <option value="Mahasiswa" {{ str_contains(strtolower($currentKat), 'mahasiswa') ? 'selected' : '' }}>Mahasiswa Aktif</option>
-                                <option value="Mitra Industri" {{ (str_contains(strtolower($currentKat), 'mitra') || str_contains(strtolower($currentKat), 'industri')) ? 'selected' : '' }}>Mitra Dunia Usaha & Industri (DUDI)</option>
-                                <option value="Dosen & Staff" {{ (str_contains(strtolower($currentKat), 'dosen') || str_contains(strtolower($currentKat), 'staff')) ? 'selected' : '' }}>Dosen & Tenaga Kependidikan</option>
-                                <option value="Pengguna Lulusan / Stakeholder" {{ (str_contains(strtolower($currentKat), 'pengguna') || str_contains(strtolower($currentKat), 'stakeholder')) ? 'selected' : '' }}>Pengguna Lulusan / Stakeholder</option>
-                                @if(!empty($currentKat) && !in_array($currentKat, ['Alumni', 'Mahasiswa', 'Mitra Industri', 'Dosen & Staff', 'Pengguna Lulusan / Stakeholder']))
+                                <option value="Pembeli Buku Cetak" {{ $currentKat === 'Pembeli Buku Cetak' ? 'selected' : '' }}>Pembeli Buku Cetak</option>
+                                <option value="Pembeli E-Book" {{ $currentKat === 'Pembeli E-Book' ? 'selected' : '' }}>Pembeli E-Book</option>
+                                <option value="Dosen / Akademisi" {{ $currentKat === 'Dosen / Akademisi' ? 'selected' : '' }}>Dosen / Akademisi</option>
+                                <option value="Perpustakaan / Institusi" {{ $currentKat === 'Perpustakaan / Institusi' ? 'selected' : '' }}>Perpustakaan / Institusi</option>
+                                <option value="Mahasiswa" {{ $currentKat === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
+                                @if(!empty($currentKat) && !in_array($currentKat, ['Pembeli Buku Cetak', 'Pembeli E-Book', 'Dosen / Akademisi', 'Perpustakaan / Institusi', 'Mahasiswa']))
                                     <option value="{{ $currentKat }}" selected>{{ $currentKat }}</option>
                                 @endif
                             </select>

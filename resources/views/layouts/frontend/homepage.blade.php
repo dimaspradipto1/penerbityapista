@@ -1459,11 +1459,11 @@
 <section class="section-bg-white py-5" id="alumni">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto">Review</div>
-      <h2 class="section-title">Review <em>Pembaca &amp; Penulis</em></h2>
+      <div class="section-label mx-auto">Review Pembeli</div>
+      <h2 class="section-title">Apa Kata <em>Pembeli Buku Kami</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Simak ulasan dan pengalaman para penulis, akademisi, serta pembaca mengenai kualitas layanan penerbitan dan koleksi buku terbitan Penerbit Yapista Ibnu Sina.
+        Simak ulasan dan pengalaman para pembeli buku cetak maupun e-book mengenai kualitas cetak, isi buku, pengemasan, serta layanan pemesanan di Penerbit Yapista Ibnu Sina.
       </p>
     </div>
 
