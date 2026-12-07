@@ -78,7 +78,6 @@
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news') }}"><i class="bi bi-newspaper"></i> Berita &amp; Artikel</a></li>
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.pengumuman-agenda', ['tipe' => 'pengumuman']) }}"><i class="bi bi-megaphone"></i> Pengumuman &amp; Call for Chapter</a></li>
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.pengumuman-agenda', ['tipe' => 'agenda']) }}"><i class="bi bi-calendar-event"></i> Agenda &amp; Bedah Buku</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.galeri*') ? 'active' : '' }}" href="{{ route('homepage.galeri') }}"><i class="bi bi-camera"></i> Galeri Dokumentasi</a></li>
           </ul>
         </li>
 
