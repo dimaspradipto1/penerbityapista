@@ -162,8 +162,29 @@ class FrontendController extends Controller
             ];
         }
 
+        $featuredBooks = collect();
+        $bookCategories = collect();
+        if (\Illuminate\Support\Facades\Schema::hasTable('books')) {
+            $featuredBooks = \App\Models\Book::with('category')
+                ->where('is_active', true)
+                ->orderByDesc('is_featured')
+                ->orderByDesc('tahun_terbit')
+                ->orderByDesc('id')
+                ->take(8)
+                ->get();
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('book_categories')) {
+            $bookCategories = \App\Models\BookCategory::where('is_active', true)
+                ->withCount(['books' => fn ($q) => $q->where('is_active', true)])
+                ->orderBy('urutan')
+                ->take(6)
+                ->get();
+        }
+
         return view('layouts.frontend.homepage', compact(
             'banners',
+            'featuredBooks',
+            'bookCategories',
             'features',
             'saranas',
             'triDharmas',

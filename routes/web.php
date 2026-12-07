@@ -9,6 +9,9 @@ use App\Http\Controllers\BackupController;
 use App\Http\Controllers\BahasaSettingController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\BeasiswaSettingController;
+use App\Http\Controllers\BookCategoryController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookStoreController;
 use App\Http\Controllers\BreadcrumbController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -30,6 +33,7 @@ use App\Http\Controllers\LayananTerkaitController;
 use App\Http\Controllers\MilestoneController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\NilaiPerusahaanController;
+use App\Http\Controllers\OrderAdminController;
 use App\Http\Controllers\OrganisasiMahasiswaController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PartnerAgreementController;
@@ -128,6 +132,25 @@ Route::controller(FrontendController::class)->group(function () {
 
 /*
 |--------------------------------------------------------------------------
+| Frontend Katalog Buku & E-Commerce (Penerbit Yapista Ibnu Sina)
+|--------------------------------------------------------------------------
+*/
+Route::controller(BookStoreController::class)->group(function () {
+    Route::get('/katalog', 'katalog')->name('homepage.katalog');
+    Route::get('/buku/{slug}', 'detail')->name('homepage.buku.detail');
+    Route::get('/keranjang', 'cart')->name('homepage.cart');
+    Route::post('/keranjang/tambah', 'addToCart')->name('homepage.cart.add');
+    Route::post('/keranjang/update', 'updateCart')->name('homepage.cart.update');
+    Route::get('/checkout', 'checkout')->name('homepage.checkout');
+    Route::post('/checkout', 'placeOrder')->name('homepage.checkout.store');
+    Route::get('/cek-pesanan', 'trackOrder')->name('homepage.pesanan.track');
+    Route::get('/pesanan/{orderCode}', 'orderSummary')->name('homepage.pesanan.show');
+    Route::post('/pesanan/{orderCode}/bukti', 'uploadProof')->name('homepage.pesanan.proof');
+    Route::get('/pesanan/{orderCode}/ebook/{item}', 'downloadEbook')->name('homepage.pesanan.ebook');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Auth Routes
 |--------------------------------------------------------------------------
 */
@@ -144,6 +167,21 @@ Route::controller(AuthController::class)->group(function () {
 */
 Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Katalog Buku, Kategori & Manajemen Pesanan (E-Commerce Penerbit)
+    Route::resource('admin-kategori-buku', BookCategoryController::class)
+        ->parameters(['admin-kategori-buku' => 'bookCategory'])
+        ->names('book-category')
+        ->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('admin-buku', BookController::class)
+        ->parameters(['admin-buku' => 'book'])
+        ->names('books')
+        ->except(['show']);
+    Route::get('admin-pesanan', [OrderAdminController::class, 'index'])->name('orders.index');
+    Route::get('admin-pesanan/{order}', [OrderAdminController::class, 'show'])->name('orders.show');
+    Route::put('admin-pesanan/{order}', [OrderAdminController::class, 'update'])->name('orders.update');
+    Route::get('admin-pesanan/{order}/invoice', [OrderAdminController::class, 'invoice'])->name('orders.invoice');
+    Route::delete('admin-pesanan/{order}', [OrderAdminController::class, 'destroy'])->name('orders.destroy');
 
     // My Profile & Self Password Management
     Route::get('/my-profile', [UserController::class, 'myProfile'])->name('user.my-profile');

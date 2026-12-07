@@ -28,37 +28,42 @@
 
       <!-- Links -->
       <div class="col-6 col-lg-2">
-        <div class="footer-heading">Navigasi</div>
+        <div class="footer-heading">Katalog &amp; Toko</div>
         <ul class="footer-links">
           <li><a href="{{ route('homepage') }}"><i class="bi bi-chevron-right"></i> Beranda</a></li>
-          <li><a href="{{ route('homepage.layanan') }}"><i class="bi bi-chevron-right"></i> Program Studi</a></li>
-          <li><a href="{{ route('homepage.galeri') }}"><i class="bi bi-chevron-right"></i> Galeri Kegiatan</a></li>
-          <li><a href="{{ route('homepage.news') }}"><i class="bi bi-chevron-right"></i> Berita Kampus</a></li>
-          <li><a href="{{ route('homepage.tentang') }}"><i class="bi bi-chevron-right"></i> Tentang Penerbit Yapista Ibnu Sina</a></li>
-          <li><a href="{{ route('homepage.humas') }}"><i class="bi bi-chevron-right"></i> Layanan Humas</a></li>
-          <li><a href="{{ route('homepage.kontak') }}"><i class="bi bi-chevron-right"></i> Hubungi Kami</a></li>
+          <li><a href="{{ route('homepage.katalog') }}"><i class="bi bi-chevron-right"></i> Katalog Buku</a></li>
+          <li><a href="{{ route('homepage.katalog', ['format' => 'ebook']) }}"><i class="bi bi-chevron-right"></i> Koleksi E-Book</a></li>
+          <li><a href="{{ route('homepage.cart') }}"><i class="bi bi-chevron-right"></i> Keranjang Belanja</a></li>
+          <li><a href="{{ route('homepage.pesanan.track') }}"><i class="bi bi-chevron-right"></i> Cek Status Pesanan</a></li>
+          <li><a href="{{ route('homepage.news') }}"><i class="bi bi-chevron-right"></i> Berita &amp; Artikel</a></li>
         </ul>
       </div>
 
-      <!-- Informasi Kampus -->
+      <!-- Informasi Penerbit -->
       <div class="col-6 col-lg-2">
-        <div class="footer-heading">Informasi</div>
+        <div class="footer-heading">Penerbit</div>
         <ul class="footer-links">
-          <li><a href="{{ route('homepage.visi-misi') }}"><i class="bi bi-chevron-right"></i> Visi & Misi</a></li>
-          <li><a href="{{ route('homepage.sambutan-rektor') }}"><i class="bi bi-chevron-right"></i> Sambutan Rektor</a></li>
-          <li><a href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-chevron-right"></i> Profil dan Struktur Pimpinan</a></li>
-          <li><a href="{{ route('homepage.testimoni') }}"><i class="bi bi-chevron-right"></i> Alumni & Testimoni</a></li>
+          <li><a href="{{ route('homepage.tentang') }}"><i class="bi bi-chevron-right"></i> Tentang Penerbit</a></li>
+          <li><a href="{{ route('homepage.visi-misi') }}"><i class="bi bi-chevron-right"></i> Visi &amp; Misi</a></li>
+          <li><a href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-chevron-right"></i> Dewan Redaksi</a></li>
+          <li><a href="{{ route('homepage.template-dokumen') }}"><i class="bi bi-chevron-right"></i> Template Naskah</a></li>
           <li><a href="{{ route('homepage.faq') }}"><i class="bi bi-chevron-right"></i> Tanya Jawab (FAQ)</a></li>
+          <li><a href="{{ route('homepage.kontak') }}"><i class="bi bi-chevron-right"></i> Hubungi Kami</a></li>
         </ul>
       </div>
 
       <!-- Contact -->
       <div class="col-lg-4">
-        <div class="footer-heading">Kontak Kampus</div>
+        <div class="footer-heading">Kontak Penerbit</div>
+        <div class="mb-3">
+          <span class="badge rounded-pill px-3 py-2" style="background: rgba(254, 216, 2, 0.16); color: #FED802; font-weight: 600;">
+            <i class="bi bi-patch-check-fill me-1"></i> Anggota IKAPI Kepri No. 014/KEPRI/2024
+          </span>
+        </div>
         <div class="footer-contact-item">
           <div class="footer-contact-icon"><i class="bi bi-geo-alt"></i></div>
           <div class="footer-contact-text">
-            <strong>Alamat Kampus</strong>
+            <strong>Alamat Kantor Penerbit</strong>
             {{ $contact->alamat ?? 'Jalan Teuku Umar, Lubuk Baja Kota, Kec. Lubuk Baja, Kota Batam, Kepulauan Riau 29432' }}
           </div>
         </div>

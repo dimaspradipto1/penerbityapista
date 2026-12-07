@@ -19,6 +19,30 @@
           @endphp
 
           @if($isAdmin)
+          <!-- 1B. Toko & Katalog Buku (E-Commerce Penerbit) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? '' : 'collapsed' }}" data-bs-target="#toko-buku-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-book-half"></i><span>Katalog & Penjualan Buku</span><i class="bi bi-chevron-down ms-auto"></i>
+              </a>
+              <ul id="toko-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('books.index') }}" class="{{ Route::is('books.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Katalog Buku & E-Book</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('book-category.index') }}" class="{{ Route::is('book-category.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Kategori Buku</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pesanan & Transaksi</span>
+                      </a>
+                  </li>
+              </ul>
+          </li>
+
           <!-- 2. Konten Beranda / Landing Page (Urutan Sesuai Tampilan Beranda dari Atas ke Bawah) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('banner.*') || Route::is('faculty-stat.*') || Route::is('feature.*') || Route::is('pmb-setting.*') || Route::is('sarana.*') || Route::is('layanan-terkait.*') || (Route::is('social-media.*') && request('kategori') !== 'humas') ? '' : 'collapsed' }}" data-bs-target="#beranda-nav" data-bs-toggle="collapse" href="#">

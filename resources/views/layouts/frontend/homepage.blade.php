@@ -329,6 +329,93 @@
 <!-- ═══════════════════════════════════════════════
      3. PROFIL SINGKAT PENERBIT YAPISTA IBNU SINA & SAMBUTAN REKTOR
 ═══════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     SECTION KATALOG BUKU UNGGULAN — PENERBIT YAPISTA IBNU SINA
+═══════════════════════════════════════════════ -->
+@if(isset($featuredBooks) && $featuredBooks->count() > 0)
+<section class="py-5" id="katalog-buku-beranda" style="order: 1; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+  <div class="container">
+    <div class="row align-items-end justify-content-between g-3 mb-4">
+      <div class="col-lg-6">
+        <span class="badge rounded-pill mb-2 px-3 py-2" style="background: rgba(4,107,38,.1); color: #046B26; font-weight: 700;">
+          <i class="bi bi-book-half me-1"></i> KATALOG BUKU &amp; E-BOOK BER-ISBN
+        </span>
+        <h2 class="fw-bold mb-1" style="color: #0f172a; font-size: clamp(1.45rem, 2.5vw, 2rem);">Terbitan Terbaru &amp; Unggulan</h2>
+        <p class="text-muted mb-0">Koleksi buku ajar, buku referensi, monograf, dan book chapter resmi Penerbit Yapista Ibnu Sina.</p>
+      </div>
+      <div class="col-lg-5">
+        <form action="{{ route('homepage.katalog') }}" method="GET" class="d-flex bg-white border rounded-pill p-1 shadow-sm">
+          <input type="text" name="q" class="form-control border-0 bg-transparent ps-3" placeholder="Cari judul buku, penulis, atau ISBN...">
+          <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    @if(isset($bookCategories) && $bookCategories->count() > 0)
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{{ route('homepage.katalog') }}" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold">Semua Buku</a>
+      @foreach($bookCategories as $cat)
+        <a href="{{ route('homepage.katalog', ['kategori' => $cat->slug]) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+          <i class="bi {{ $cat->icon ?: 'bi-book' }} me-1"></i>{{ $cat->name }}
+        </a>
+      @endforeach
+    </div>
+    @endif
+
+    <div class="row g-4">
+      @foreach($featuredBooks->take(4) as $book)
+      <div class="col-6 col-md-3">
+        <div class="card h-100 border rounded-4 overflow-hidden shadow-sm">
+          <a href="{{ route('homepage.buku.detail', $book->slug) }}" class="position-relative bg-light p-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 3/4;">
+            @if($book->persen_diskon > 0)
+              <span class="badge bg-danger position-absolute top-0 start-0 m-2 rounded-pill">-{{ $book->persen_diskon }}%</span>
+            @endif
+            @if($book->is_bestseller)
+              <span class="badge text-dark position-absolute top-0 end-0 m-2 rounded-pill" style="background:#FED802;"><i class="bi bi-star-fill"></i></span>
+            @endif
+            <img src="{{ $book->cover_url }}" alt="{{ $book->judul }}" class="img-fluid rounded shadow-sm" style="max-height: 100%; object-fit: contain;" loading="lazy">
+          </a>
+          <div class="card-body d-flex flex-column p-3">
+            <div class="d-flex gap-1 mb-1">
+              <span class="badge bg-success-subtle text-success" style="font-size: 0.7rem;">{{ $book->jenis_buku }}</span>
+              @if($book->tersedia_ebook)<span class="badge bg-primary-subtle text-primary" style="font-size: 0.7rem;">E-Book</span>@endif
+            </div>
+            <a href="{{ route('homepage.buku.detail', $book->slug) }}" class="fw-bold text-dark text-decoration-none small mb-1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ $book->judul }}</a>
+            <div class="text-muted text-truncate mb-2" style="font-size: 0.78rem;">{{ $book->penulis }}</div>
+            <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center gap-1">
+              <div>
+                <div class="fw-bold text-success" style="font-size: 0.92rem;">Rp {{ number_format($book->tersedia_cetak ? $book->harga_cetak_aktif : ($book->harga_ebook ?? 0), 0, ',', '.') }}</div>
+                @if($book->persen_diskon > 0)
+                  <small class="text-decoration-line-through text-muted" style="font-size: 0.72rem;">Rp {{ number_format($book->harga_cetak, 0, ',', '.') }}</small>
+                @endif
+              </div>
+              <form action="{{ route('homepage.cart.add') }}" method="POST">
+                @csrf
+                <input type="hidden" name="book_id" value="{{ $book->id }}">
+                <input type="hidden" name="format" value="{{ $book->tersedia_cetak ? 'cetak' : 'ebook' }}">
+                <input type="hidden" name="qty" value="1">
+                <button type="submit" class="btn btn-sm btn-success rounded-pill px-2" title="Tambah ke Keranjang">
+                  <i class="bi bi-cart-plus"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      @endforeach
+    </div>
+
+    <div class="text-center mt-4 pt-2">
+      <a href="{{ route('homepage.katalog') }}" class="btn btn-success rounded-pill px-4 py-2 fw-semibold shadow-sm">
+        Jelajahi Semua Katalog Buku <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+@endif
+
 <section class="section-bg-white py-5" id="profil-singkat">
   <div class="container py-2">
     <!-- Header Section Full -->

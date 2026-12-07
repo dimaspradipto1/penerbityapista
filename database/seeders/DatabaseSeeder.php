@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             TestimonialSeeder::class,
             LayananTerkaitSeeder::class,
             BreadcrumbSeeder::class,
+            BookSeeder::class,
         ]);
     }
 }
