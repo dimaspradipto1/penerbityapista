@@ -31,9 +31,11 @@ class Checkrole
         $allowedPatterns = ['dashboard', 'user.my-profile', 'user.update-my-*', 'logout'];
 
         if ($user->hasExactRole('penulis')) {
+            $allowedPatterns[] = 'banner.*';
             $allowedPatterns[] = 'news.*';
             $allowedPatterns[] = 'pengumuman-agenda.*';
             $allowedPatterns[] = 'books.*';
+            $allowedPatterns[] = 'alur-penerbitan.*';
             $allowedPatterns[] = 'testimonial.*';
         }
 

@@ -17,6 +17,16 @@
               $isPenulis = $currentUser?->hasExactRole('penulis');
           @endphp
 
+          @if(!$isAdmin && $isPenulis)
+          <!-- Banner Hero untuk Penulis -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('banner.*') ? '' : 'collapsed' }}" href="{{ route('banner.index') }}">
+                  <i class="bi bi-images"></i>
+                  <span>Banner Hero</span>
+              </a>
+          </li>
+          @endif
+
           @if($isAdmin)
           <!-- 2. Beranda (Konten Beranda) -->
           <li class="nav-item">
@@ -104,7 +114,6 @@
               </ul>
           </li>
 
-          @if($isAdmin)
           <!-- 4B. Alur Penerbitan (Tepat di Bawah Katalog Buku) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('alur-penerbitan.*') ? '' : 'collapsed' }}" href="{{ route('alur-penerbitan.index') }}">
@@ -112,7 +121,6 @@
                   <span>Alur Penerbitan</span>
               </a>
           </li>
-          @endif
           @endif
 
           @if($isAdmin)

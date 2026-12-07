@@ -57,7 +57,7 @@
                                name="judul"
                                class="form-control @error('judul') is-invalid @enderror"
                                value="{{ old('judul') }}"
-                               placeholder="Contoh: Layanan Riksa Uji K3 BJI">
+                               placeholder="Contoh: Promo Buku Terbaru Penerbit Yapista Ibnu Sina">
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
