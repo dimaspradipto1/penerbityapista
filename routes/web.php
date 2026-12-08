@@ -414,6 +414,13 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::get('admin-wa-setting', [\App\Http\Controllers\WaAdminController::class, 'index'])->name('wa-admin.index');
     Route::put('admin-wa-setting', [\App\Http\Controllers\WaAdminController::class, 'update'])->name('wa-admin.update');
 
+    // Login page and navbar settings
+    Route::get('admin-pengaturan-login', [\App\Http\Controllers\AdminSettingsController::class, 'login'])->name('auth-settings.index');
+    Route::put('admin-pengaturan-login', [\App\Http\Controllers\AdminSettingsController::class, 'updateLogin'])->name('auth-settings.update');
+    Route::post('admin-pengaturan-login/reset', [\App\Http\Controllers\AdminSettingsController::class, 'resetLogin'])->name('auth-settings.reset');
+    Route::get('admin-pengaturan-navbar', [\App\Http\Controllers\AdminSettingsController::class, 'navbar'])->name('navbar-settings.index');
+    Route::put('admin-pengaturan-navbar', [\App\Http\Controllers\AdminSettingsController::class, 'updateNavbar'])->name('navbar-settings.update');
+
     // Backup Database & Storage
     Route::prefix('admin-backup')->name('backup.')->group(function () {
         Route::get('/', [BackupController::class, 'index'])->name('index');

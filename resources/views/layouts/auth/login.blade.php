@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Login — Portal Penerbit Yapista Ibnu Sina</title>
+  <title>Login — {{ $settings->brand_title }}</title>
   <meta name="description" content="Portal Login Resmi Penerbit Yapista Ibnu Sina — Akses Dashboard Admin dan Penulis.">
 
   <!-- Favicon -->
@@ -28,13 +28,13 @@
     }
 
     :root {
-      --uis-green:          #046B26;
-      --uis-green-dark:     #03521d;
-      --uis-green-deep:     #023814;
-      --uis-green-light:    #eaf6ee;
-      --uis-green-subtle:   #d4edd9;
-      --uis-yellow:         #FED802;
-      --uis-yellow-hover:   #e5c302;
+      --uis-green:          {{ $settings->primary_color }};
+      --uis-green-dark:     {{ $settings->primary_color }};
+      --uis-green-deep:     {{ $settings->primary_color }};
+      --uis-green-light:    {{ $settings->panel_color }};
+      --uis-green-subtle:   {{ $settings->panel_color }};
+      --uis-yellow:         {{ $settings->accent_color }};
+      --uis-yellow-hover:   {{ $settings->accent_color }};
       
       --brand-primary:      var(--uis-green);
       --brand-primary-dark: var(--uis-green-dark);
@@ -46,7 +46,8 @@
       --text-muted:         #4b6855;
       --text-light:         #769280;
 
-      --bg-page:            #edf6f0;
+      --bg-page:            {{ $settings->panel_color }};
+      --auth-panel-color:   {{ $settings->panel_color }};
       --card-bg:            #FFFFFF;
       --border-color:       #d0e7d7;
 
@@ -92,7 +93,7 @@
     .showcase-bg {
       position: absolute;
       inset: 0;
-      background-image: url("{{ asset('frontend/img/gedung-uis.jpg') }}");
+      background-image: url("{{ $settings->background_image_url }}");
       background-size: cover;
       background-position: center bottom;
       transform: scale(1.02);
@@ -168,7 +169,7 @@
     /* ── RIGHT AUTH PANEL (WARNA RESMI PENERBIT YAPISTA IBNU SINA: HIJAU LEMBUT & ELEGAN) ── */
     .auth-panel {
       flex: 0.95;
-      background: linear-gradient(155deg, #eaf6ee 0%, #edf6f0 50%, #e2efe6 100%);
+      background: linear-gradient(155deg, var(--uis-green-light) 0%, var(--auth-panel-color) 50%, var(--uis-green-light) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -557,11 +558,11 @@
       <!-- Top Branding -->
       <a href="{{ route('homepage') }}" class="showcase-brand">
         <div class="showcase-logo-wrap">
-          <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Lambang Resmi Penerbit Yapista Ibnu Sina">
+            <img src="{{ $settings->logo_url }}" alt="Lambang {{ $settings->brand_title }}">
         </div>
         <div class="showcase-brand-text">
-          <h2>Penerbit Yapista Ibnu Sina</h2>
-          <span>Portal Akademik & Administrasi Terpadu</span>
+            <h2>{{ $settings->brand_title }}</h2>
+            <span>{{ $settings->brand_subtitle }}</span>
         </div>
       </a>
     </div>
@@ -591,10 +592,10 @@
         <div class="auth-header">
           <div class="auth-badge-top">
             <i class="bi bi-shield-lock-fill"></i>
-            <span>AUTENTIKASI AKUN</span>
+            <span>{{ $settings->form_badge }}</span>
           </div>
-          <h2>Masuk ke Akun Anda</h2>
-          <p>Gunakan kredensial resmi untuk mengakses panel kontrol sistem.</p>
+            <h2>{{ $settings->form_title }}</h2>
+            <p>{{ $settings->form_description }}</p>
         </div>
 
         <!-- Flash Messages -->
@@ -619,7 +620,7 @@
           <!-- Email / Username Field -->
           <div class="form-group">
             <div class="form-label-row">
-              <label for="email" class="form-label">Email Institusi / Akun</label>
+              <label for="email" class="form-label">{{ $settings->email_label }}</label>
               <span class="form-label-hint">contoh: admin@uis.ac.id</span>
             </div>
             <div class="input-box">
@@ -629,7 +630,7 @@
                 id="email" 
                 name="email" 
                 class="custom-input {{ $errors->has('email') && !str_contains($errors->first('email'), 'salah') ? 'has-error' : '' }}" 
-                placeholder="nama@uis.ac.id" 
+                placeholder="{{ $settings->email_placeholder }}"
                 value="{{ old('email') }}" 
                 autocomplete="email"
                 required
@@ -648,7 +649,7 @@
           <!-- Password Field -->
           <div class="form-group">
             <div class="form-label-row">
-              <label for="password" class="form-label">Kata Sandi</label>
+              <label for="password" class="form-label">{{ $settings->password_label }}</label>
             </div>
             <div class="input-box">
               <i class="bi bi-lock-fill input-icon-lead"></i>
@@ -657,7 +658,7 @@
                 id="password" 
                 name="password" 
                 class="custom-input {{ $errors->has('password') ? 'has-error' : '' }}" 
-                placeholder="Masukkan kata sandi Anda" 
+                placeholder="{{ $settings->password_placeholder }}"
                 autocomplete="current-password"
                 required
               >
@@ -677,32 +678,34 @@
           <div class="form-options-row">
             <label class="remember-wrapper">
               <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-              <span>Ingat saya di perangkat ini</span>
+              <span>{{ $settings->remember_label }}</span>
             </label>
           </div>
 
           <!-- Submit Button -->
           <button type="submit" class="btn-submit-login" id="btnMasuk">
-            <span>Masuk ke Portal</span>
+            <span>{{ $settings->submit_label }}</span>
             <i class="bi bi-arrow-right"></i>
           </button>
         </form>
 
         <!-- Alumni / Mitra Public Action Card -->
+        @if($settings->alumni_visible)
         <a href="{{ route('homepage.alumni.create') }}" class="alumni-card">
           <div class="alumni-card-icon">
             <i class="bi bi-mortarboard-fill"></i>
           </div>
           <div class="alumni-card-text">
             <div class="alumni-card-title">
-              <span>Alumni atau Mitra Penerbit Yapista Ibnu Sina?</span>
+              <span>{{ $settings->alumni_title }}</span>
             </div>
             <div class="alumni-card-sub">
-              Kirimkan ulasan & testimoni tanpa perlu login
+              {{ $settings->alumni_description }}
             </div>
           </div>
           <i class="bi bi-chevron-right alumni-card-arrow"></i>
         </a>
+        @endif
       </div>
 
       <!-- Security & Copyright Footer -->

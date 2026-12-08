@@ -3,8 +3,8 @@
 
         <div class="d-flex align-items-center justify-content-between">
             <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
-                <img src="{{ asset('frontend/img/logoyapista.png') }}" alt="Logo Penerbit Yapista Ibnu Sina" style="height: 38px; max-height: 38px;">
-                <span class="d-none d-lg-block ms-2 fw-bold" style="font-size: 16px; color: {{ $themeSetting->admin_header_brand_color ?? '#FED802' }}; letter-spacing: 0.5px;">Portal Penerbit Yapista Ibnu Sina</span>
+                <img src="{{ $tampilan->header->admin_logo_url ?? asset('assets/img/logoyapista.png') }}" alt="Logo {{ $tampilan->header->admin_judul ?? 'Penerbit Yapista Ibnu Sina' }}" style="height: 38px; max-height: 38px;">
+                <span class="d-none d-lg-block ms-2 fw-bold" style="font-size: 16px; color: {{ $themeSetting->admin_header_brand_color ?? '#FED802' }}; letter-spacing: 0.5px;">{{ $tampilan->header->admin_judul ?? 'Portal Penerbit Yapista Ibnu Sina' }}</span>
             </a>
             <i class="bi bi-list toggle-sidebar-btn ms-2" style="color: {{ $themeSetting->admin_header_text_color ?? '#ffffff' }}; font-size: 26px; cursor: pointer;"></i>
         </div><!-- End Logo -->

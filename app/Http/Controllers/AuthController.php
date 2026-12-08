@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserRequest;
+use App\Support\LoginPageConfig;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -18,7 +19,7 @@ class AuthController extends Controller
             return $this->redirectByRole();
         }
 
-        return view('layouts.auth.login');
+        return view('layouts.auth.login', ['settings' => LoginPageConfig::get()]);
     }
 
     /**

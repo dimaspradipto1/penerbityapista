@@ -84,6 +84,32 @@ class TampilanConfig
                 'judul' => 'PENERBIT YAPISTA IBNU SINA',
                 'subjudul' => '',
                 'lang_visible' => true,
+                'admin_logo' => null,
+                'admin_judul' => 'Portal Penerbit Yapista Ibnu Sina',
+                'nav_labels' => [
+                    'beranda' => 'Beranda',
+                    'profil' => 'Profil',
+                    'katalog' => 'Katalog Buku',
+                    'penulis' => 'Untuk Penulis',
+                    'informasi' => 'Informasi',
+                    'pesanan' => 'Cek Pesanan',
+                    'kontak' => 'Kontak',
+                ],
+                'nav_visible' => [
+                    'beranda' => true,
+                    'profil' => true,
+                    'katalog' => true,
+                    'penulis' => true,
+                    'informasi' => true,
+                    'pesanan' => true,
+                    'kontak' => true,
+                ],
+                'cart_visible' => true,
+                'login_visible' => true,
+                'login_label' => 'Login',
+                'pmb_visible' => false,
+                'pmb_label' => 'PMB',
+                'pmb_url' => '/brosur-pmb',
             ], $preset['header']),
             'footer' => array_merge([
                 'deskripsi' => 'Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda. Berkomitmen menyelenggarakan pendidikan tinggi unggul, bermartabat, bereputasi nasional dan internasional serta berjiwa entrepreneur berbasis Imtaq.',
@@ -106,6 +132,14 @@ class TampilanConfig
                 $saved = json_decode((string) Storage::disk('public')->get(self::FILE_PATH), true);
                 if (is_array($saved)) {
                     $data['header'] = array_merge($data['header'], (array) ($saved['header'] ?? []));
+                    $data['header']['nav_labels'] = array_merge(
+                        self::defaults()['header']['nav_labels'],
+                        (array) ($saved['header']['nav_labels'] ?? [])
+                    );
+                    $data['header']['nav_visible'] = array_merge(
+                        self::defaults()['header']['nav_visible'],
+                        (array) ($saved['header']['nav_visible'] ?? [])
+                    );
                     $data['footer'] = array_merge($data['footer'], (array) ($saved['footer'] ?? []));
                     foreach ((array) ($saved['layout'] ?? []) as $key => $row) {
                         if (isset($data['layout'][$key])) {
@@ -135,6 +169,9 @@ class TampilanConfig
             'header' => (object) array_merge($header, [
                 'logo_url' => ! empty($header['logo']) && Storage::disk('public')->exists($header['logo'])
                     ? asset('storage/'.$header['logo'])
+                    : asset('assets/img/logoyapista.png'),
+                'admin_logo_url' => ! empty($header['admin_logo']) && Storage::disk('public')->exists($header['admin_logo'])
+                    ? asset('storage/'.$header['admin_logo'])
                     : asset('assets/img/logoyapista.png'),
             ]),
             'footer' => (object) $data['footer'],

@@ -21,14 +21,17 @@
     <div class="collapse navbar-collapse" id="navMain">
       <ul class="navbar-nav mx-auto gap-1 align-items-center">
         <!-- Beranda -->
+        @if($tampilan->header->nav_visible['beranda'] ?? true)
         <li class="nav-item">
-          <a href="{{ route('homepage') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage') ? 'active' : '' }}">Beranda</a>
+          <a href="{{ route('homepage') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage') ? 'active' : '' }}">{{ $tampilan->header->nav_labels['beranda'] ?? 'Beranda' }}</a>
         </li>
+        @endif
 
         <!-- Profil Dropdown -->
+        @if($tampilan->header->nav_visible['profil'] ?? true)
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.tentang') || request()->routeIs('homepage.sambutan*') || request()->routeIs('homepage.visi-misi') || request()->routeIs('homepage.struktur-organisasi*') || request()->routeIs('homepage.pimpinan*') || request()->routeIs('homepage.profil-pimpinan*') || request()->routeIs('homepage.sejarah') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Profil <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            {{ $tampilan->header->nav_labels['profil'] ?? 'Profil' }} <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.tentang') ? 'active' : '' }}" href="{{ route('homepage.tentang') }}"><i class="bi bi-building"></i> Tentang Penerbit</a></li>
@@ -38,11 +41,13 @@
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sejarah') ? 'active' : '' }}" href="{{ route('homepage.sejarah') }}"><i class="bi bi-hourglass-split"></i> Sejarah &amp; Legalitas IKAPI</a></li>
           </ul>
         </li>
+        @endif
 
         <!-- Katalog Buku Dropdown -->
+        @if($tampilan->header->nav_visible['katalog'] ?? true)
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.katalog') || request()->routeIs('homepage.buku.*') ? 'active' : '' }}" href="{{ route('homepage.katalog') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Katalog Buku <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            {{ $tampilan->header->nav_labels['katalog'] ?? 'Katalog Buku' }} <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom fw-semibold" href="{{ route('homepage.katalog') }}"><i class="bi bi-grid-fill text-success"></i> Semua Katalog Buku</a></li>
@@ -54,11 +59,13 @@
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.katalog', ['format' => 'ebook']) }}"><i class="bi bi-tablet text-primary"></i> Koleksi E-Book (PDF)</a></li>
           </ul>
         </li>
+        @endif
 
         <!-- Layanan & Penulis Dropdown -->
+        @if($tampilan->header->nav_visible['penulis'] ?? true)
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.template-dokumen') || request()->routeIs('homepage.unduhan*') || request()->routeIs('homepage.faq') || request()->routeIs('homepage.testimoni*') || request()->routeIs('homepage.kerjasama') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Untuk Penulis <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            {{ $tampilan->header->nav_labels['penulis'] ?? 'Untuk Penulis' }} <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.template-dokumen') ? 'active' : '' }}" href="{{ route('homepage.template-dokumen') }}"><i class="bi bi-file-earmark-word"></i> Template &amp; Panduan Naskah</a></li>
@@ -68,11 +75,13 @@
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.faq') ? 'active' : '' }}" href="{{ route('homepage.faq') }}"><i class="bi bi-question-circle"></i> FAQ Penerbitan</a></li>
           </ul>
         </li>
+        @endif
 
         <!-- Berita & Informasi Dropdown -->
+        @if($tampilan->header->nav_visible['informasi'] ?? true)
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.news*') || request()->routeIs('homepage.pengumuman-agenda*') || request()->routeIs('homepage.galeri*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            {{ $tampilan->header->nav_labels['informasi'] ?? 'Informasi' }} <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news') }}"><i class="bi bi-newspaper"></i> Berita &amp; Artikel</a></li>
@@ -80,16 +89,21 @@
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.pengumuman-agenda', ['tipe' => 'agenda']) }}"><i class="bi bi-calendar-event"></i> Agenda &amp; Bedah Buku</a></li>
           </ul>
         </li>
+        @endif
 
         <!-- Cek Pesanan -->
+        @if($tampilan->header->nav_visible['pesanan'] ?? true)
         <li class="nav-item">
-          <a href="{{ route('homepage.pesanan.track') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.pesanan.*') ? 'active' : '' }}">Cek Pesanan</a>
+          <a href="{{ route('homepage.pesanan.track') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.pesanan.*') ? 'active' : '' }}">{{ $tampilan->header->nav_labels['pesanan'] ?? 'Cek Pesanan' }}</a>
         </li>
+        @endif
 
         <!-- Kontak -->
+        @if($tampilan->header->nav_visible['kontak'] ?? true)
         <li class="nav-item">
-          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">Kontak</a>
+          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">{{ $tampilan->header->nav_labels['kontak'] ?? 'Kontak' }}</a>
         </li>
+        @endif
 
         <!-- Pilih Bahasa Dropdown (Di Samping Menu Kontak) -->
         @if(($tampilan->header->lang_visible ?? true) && isset($bahasaList) && $bahasaList->count() > 0)
@@ -147,16 +161,23 @@
         $cartCount = collect(session('book_cart', []))->sum('qty');
       @endphp
       <div class="d-flex align-items-center gap-2 mt-3 mt-xl-0">
+        @if($tampilan->header->cart_visible ?? true)
         <a href="{{ route('homepage.cart') }}" class="btn-portal-nav position-relative" title="Keranjang Belanja" style="padding: 8px 13px;">
           <i class="bi bi-cart3"></i>
           @if($cartCount > 0)
             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.68rem;">{{ $cartCount }}</span>
           @endif
         </a>
+        @endif
+        @if($tampilan->header->pmb_visible ?? false)
+        <a href="{{ $tampilan->header->pmb_url }}" class="btn-portal-nav">{{ $tampilan->header->pmb_label ?? 'PMB' }}</a>
+        @endif
+        @if($tampilan->header->login_visible ?? true)
         <a href="{{ route('login') }}" class="btn-portal-nav" title="Login Portal">
           <i class="bi bi-box-arrow-in-right"></i>
-          <span>Login</span>
+          <span>{{ $tampilan->header->login_label ?? 'Login' }}</span>
         </a>
+        @endif
       </div>
     </div>
   </div>

@@ -212,30 +212,9 @@
 
           @if($isAdmin)
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('breadcrumb-setting.*') ? '' : 'collapsed' }}" href="{{ route('breadcrumb-setting.index') }}">
-                  <i class="bi bi-signpost-2"></i>
-                  <span>Pengaturan Breadcrumb</span>
-              </a>
-          </li>
-
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('theme.*') ? '' : 'collapsed' }}" href="{{ route('theme.index') }}">
-                  <i class="bi bi-palette-fill"></i>
-                  <span>Warna Frontend &amp; Admin</span>
-              </a>
-          </li>
-
-          <li class="nav-item">
               <a class="nav-link {{ Route::is('bahasa.*') ? '' : 'collapsed' }}" href="{{ route('bahasa.index') }}">
                   <i class="bi bi-translate"></i>
                   <span>Pengaturan Bahasa</span>
-              </a>
-          </li>
-
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('wa-admin.*') ? '' : 'collapsed' }}" href="{{ route('wa-admin.index') }}">
-                  <i class="bi bi-whatsapp"></i>
-                  <span>Pengaturan WA Admin</span>
               </a>
           </li>
 
@@ -244,6 +223,44 @@
                   <i class="bi bi-people"></i>
                   <span>Manajemen Pengguna</span>
               </a>
+          </li>
+
+          <li class="nav-item">
+              @php
+                  $settingsRouteActive = Route::is('theme.*') || Route::is('tampilan.*') || Route::is('auth-settings.*') || Route::is('navbar-settings.*') || Route::is('breadcrumb-setting.*') || Route::is('wa-admin.*');
+              @endphp
+              <a class="nav-link {{ $settingsRouteActive ? '' : 'collapsed' }}" data-bs-target="#settings-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-gear-fill"></i>
+                  <span>Pengaturan</span>
+                  <i class="bi bi-chevron-down ms-auto"></i>
+              </a>
+              <ul id="settings-nav" class="nav-content collapse {{ $settingsRouteActive ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('theme.index') }}" class="{{ Route::is('theme.*') || Route::is('tampilan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Warna &amp; Tata Letak</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('auth-settings.index') }}" class="{{ Route::is('auth-settings.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengaturan Login</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('navbar-settings.index') }}" class="{{ Route::is('navbar-settings.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengaturan Navbar</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('breadcrumb-setting.index') }}" class="{{ Route::is('breadcrumb-setting.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengaturan Breadcrumb</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('wa-admin.index') }}" class="{{ Route::is('wa-admin.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengaturan WA Admin</span>
+                      </a>
+                  </li>
+              </ul>
           </li>
 
           <li class="nav-item">
