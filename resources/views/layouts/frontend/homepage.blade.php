@@ -16,7 +16,7 @@
   #uisHomeLayout > section#hero-banner { order: 0 !important; }
   #uisHomeLayout > section#layanan-terkait { order: 1 !important; }
   #uisHomeLayout > section#katalog-buku-beranda { order: 2 !important; }
-  #uisHomeLayout > section#mitra { order: {{ (int) ($homeLayoutSections['berita']['order'] ?? 8) + 2 }} !important; }
+  #uisHomeLayout > section#mitra { order: {{ (int) ($homeLayoutSections['berita']['order'] ?? 8) + 2 }} !important; display: block !important; }
 </style>
 <div id="uisHomeLayout">
 @php

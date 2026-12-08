@@ -69,7 +69,6 @@ class FrontendController extends Controller
         $tenagaPendidiks = TenagaPendidik::with('layanan')->where('is_active', true)->orderBy('urutan')->get();
         $layanans = Layanan::where('aktif', true)->orderBy('urutan')->get();
         $partners = Partner::where('aktif', true)
-            ->where('nama', '!=', '#')
             ->orderBy('urutan')
             ->get();
         $visiMisis = VisiMisi::orderBy('urutan')->get()->groupBy('tipe');
