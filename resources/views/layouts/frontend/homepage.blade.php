@@ -2239,14 +2239,11 @@
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
       <div class="section-label mx-auto">Jejaring Mitra</div>
-      <h2 class="section-title">Mitra <em>Kerjasama</em></h2>
+      <h2 class="section-title"><em>Mitra</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
         Penerbit Yapista Ibnu Sina bermitra dengan berbagai perguruan tinggi, perpustakaan, institusi pendidikan, dan penerbitan dalam pengembangan literasi serta publikasi buku berkualitas.
       </p>
-      <a href="{{ route('homepage.kerjasama') }}" class="btn btn-outline-success rounded-pill px-4 fw-semibold mt-3">
-        Jelajahi Mitra & Dokumen Kerjasama <i class="bi bi-arrow-right ms-1"></i>
-      </a>
     </div>
   </div>
 
