@@ -445,18 +445,34 @@
             return false;
         };
 
+        // Hapus inline onsubmit="return confirm(...)" sebelum browser menampilkannya, agar langsung pakai SweetAlert2
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[type="submit"], input[type="submit"], button:not([type])');
+            if (!btn) return;
+            const form = btn.closest('form');
+            if (!form) return;
+            const onsubmitAttr = form.getAttribute('onsubmit') || '';
+            if (onsubmitAttr.includes('confirm')) {
+                const match = onsubmitAttr.match(/confirm\(['"](.*?)['"]\)/);
+                if (match && match[1]) {
+                    form.dataset.confirm = match[1];
+                }
+                form.removeAttribute('onsubmit');
+            }
+        }, true);
+
         // Intercept DataTables & Form Deletions with SweetAlert2
         $(document).on('submit', 'form', function (e) {
             const form = this;
             const isDelete = $(form).find('input[name="_method"][value="DELETE"]').length > 0;
             const onsubmitAttr = form.getAttribute('onsubmit') || '';
-            const hasConfirm = onsubmitAttr.includes('confirm');
+            const hasConfirm = onsubmitAttr.includes('confirm') || Boolean(form.dataset.confirm);
             
             if ((isDelete || hasConfirm) && !form.dataset.swalConfirmed) {
                 e.preventDefault();
                 e.stopImmediatePropagation();
 
-                let title = 'Apakah Anda yakin?';
+                let title = form.dataset.confirm || 'Apakah Anda yakin?';
                 let text = 'Data yang dihapus tidak dapat dikembalikan!';
 
                 // Extract custom message if present in onsubmit="return confirm('...')"

@@ -53,7 +53,7 @@ class PartnerDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="'.route('partner.destroy', $partner->id).'"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus mitra kerjasama ini?\')">'
+                              data-confirm="Yakin ingin menghapus mitra ini?">'
                         .csrf_field().method_field('DELETE')
                         .'<button type="submit"
                                    class="btn btn-sm btn-danger"
