@@ -13,38 +13,6 @@
 </div>
 
 {{-- ═══════════════════════════════════════════════════════════════
-     INFORMASI PENGATURAN BREADCRUMB & HERO BANNER TERPUSAT
-     ═══════════════════════════════════════════════════════════════ --}}
-<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; border-left: 5px solid #046B26 !important;">
-    <div class="card-body p-3 p-md-4">
-        <div class="row align-items-center g-3">
-            <div class="col-xl-8 col-lg-7 col-12">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: #e8f5e9; color: #046B26;">
-                        <i class="bi bi-compass fs-4"></i>
-                    </div>
-                    <div>
-                        <h6 class="fw-bold text-dark mb-1" style="font-size: 15px;">Pengaturan Judul & Hero Banner Halaman Terpusat di Breadcrumb</h6>
-                        <p class="text-muted small mb-0" style="line-height: 1.5;">Teks judul hero banner, label badge kategori, kalimat pengantar, dan jejak breadcrumb navigasi dikelola secara terpusat di modul Breadcrumb.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-4 col-lg-5 col-12 text-lg-end">
-                <div class="d-flex align-items-center justify-content-lg-end gap-2 flex-wrap">
-                    <a href="{{ route('breadcrumb-setting.edit', $breadcrumb->id ?? 2) }}" class="btn btn-sm btn-outline-success fw-semibold px-3 py-2">
-                        <i class="bi bi-pencil-square me-1"></i> Edit Breadcrumb & Hero Banner
-                    </a>
-                    <a href="{{ route('homepage.visi-misi') }}" target="_blank" class="btn btn-sm btn-success fw-semibold px-3 py-2" style="background-color: #046B26; border-color: #046B26;">
-                        <i class="bi bi-box-arrow-up-right me-1"></i> Pratinjau Frontend
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-{{-- ═══════════════════════════════════════════════════════════════
      FORM 1: PENGATURAN BACKGROUND BANNER & JARAK KONTEN (SPACING)
      (Dedicated Form untuk Upload File & Angka Jarak — Aman dari ModSecurity/WAF LiteSpeed)
      ═══════════════════════════════════════════════════════════════ --}}
