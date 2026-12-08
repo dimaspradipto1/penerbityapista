@@ -7,6 +7,7 @@ use App\Http\Requests\PartnerRequest;
 use App\Models\Partner;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PartnerController extends Controller
@@ -23,7 +24,7 @@ class PartnerController extends Controller
 
     public function store(PartnerRequest $request): RedirectResponse
     {
-        $path = $request->hasFile('logo') ? $request->file('logo')->store('partners', 'public') : null;
+        $path = $request->hasFile('logo') ? $this->storeLogoToPublic($request->file('logo')) : null;
 
         $partner = Partner::create([
             'nama' => $request->nama,
@@ -69,15 +70,13 @@ class PartnerController extends Controller
         ];
 
         if ($request->hasFile('logo')) {
-            if ($partner->logo && Storage::disk('public')->exists($partner->logo)) {
-                Storage::disk('public')->delete($partner->logo);
-            }
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+            $this->deleteLogoFile($partner->logo);
+            $data['logo'] = $this->storeLogoToPublic($request->file('logo'));
         }
 
         $partner->update($data);
 
-        alert()->success('Berhasil!', 'Mitra kerjasama berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Data Mitra berhasil diperbarui.');
 
         return redirect()->route('partner.index');
     }
@@ -89,14 +88,40 @@ class PartnerController extends Controller
 
         $partner->delete();
 
-        foreach (array_filter(array_merge([$logoPath], $agreementPaths)) as $path) {
+        $this->deleteLogoFile($logoPath);
+        foreach (array_filter($agreementPaths) as $path) {
             if (Storage::disk('public')->exists($path)) {
                 Storage::disk('public')->delete($path);
             }
         }
 
-        alert()->success('Berhasil!', 'Mitra kerjasama berhasil dihapus.');
+        alert()->success('Berhasil!', 'Data Mitra berhasil dihapus.');
 
         return redirect()->route('partner.index');
+    }
+
+    private function storeLogoToPublic($file): string
+    {
+        $dir = public_path('uploads/mitra');
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $filename = Str::random(32) . '.' . strtolower($file->getClientOriginalExtension() ?: 'png');
+        $file->move($dir, $filename);
+
+        return 'uploads/mitra/' . $filename;
+    }
+
+    private function deleteLogoFile(?string $path): void
+    {
+        if (empty($path)) {
+            return;
+        }
+        if (file_exists(public_path($path)) && is_file(public_path($path))) {
+            @unlink(public_path($path));
+        }
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

@@ -26,4 +26,22 @@ class Partner extends Model
     {
         return $this->hasMany(PartnerAgreement::class);
     }
+
+    public function getLogoUrlAttribute(): ?string
+    {
+        if (empty($this->logo)) {
+            return null;
+        }
+        if (str_starts_with($this->logo, 'http')) {
+            return $this->logo;
+        }
+        if (file_exists(public_path($this->logo))) {
+            return asset($this->logo);
+        }
+        if (file_exists(storage_path('app/public/' . $this->logo))) {
+            return route('book.media', ['path' => $this->logo]);
+        }
+
+        return asset('storage/' . $this->logo);
+    }
 }

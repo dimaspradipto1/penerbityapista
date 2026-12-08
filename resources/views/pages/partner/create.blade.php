@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Mitra Kerjasama</h1>
+    <h1>Tambah Mitra</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra Kerjasama</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -34,14 +34,14 @@
             <div class="card shadow-sm h-100 mb-0">
                 <div class="card-header py-3 bg-white border-bottom">
                     <h5 class="mb-0 fw-semibold text-dark">
-                        <i class="bi bi-building text-success me-2"></i>1. Tambah Mitra Kerjasama
+                        <i class="bi bi-building text-success me-2"></i>1. Tambah Mitra
                     </h5>
                     <small class="text-muted">Informasi identitas instansi atau perusahaan mitra.</small>
                 </div>
                 <div class="card-body pt-3 d-flex flex-column justify-content-between">
                     <div>
                         <div class="mb-3">
-                            <label for="nama" class="form-label fw-semibold">Nama Mitra Kerjasama <span class="text-danger">*</span></label>
+                            <label for="nama" class="form-label fw-semibold">Nama Mitra <span class="text-danger">*</span></label>
                             <input type="text" id="nama" name="nama"
                                    class="form-control @error('nama') is-invalid @enderror"
                                    value="{{ old('nama') }}" required

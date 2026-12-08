@@ -16,6 +16,7 @@
   #uisHomeLayout > section#hero-banner { order: 0 !important; }
   #uisHomeLayout > section#layanan-terkait { order: 1 !important; }
   #uisHomeLayout > section#katalog-buku-beranda { order: 2 !important; }
+  #uisHomeLayout > section#mitra { order: {{ (int) ($homeLayoutSections['berita']['order'] ?? 8) + 2 }} !important; }
 </style>
 <div id="uisHomeLayout">
 @php
@@ -2241,7 +2242,7 @@
       <h2 class="section-title">Mitra <em>Kerjasama</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Penerbit Yapista Ibnu Sina bermitra dengan berbagai sektor industri terkemuka dalam penempatan magang, riset, dan rekrutmen lulusan.
+        Penerbit Yapista Ibnu Sina bermitra dengan berbagai perguruan tinggi, perpustakaan, institusi pendidikan, dan penerbitan dalam pengembangan literasi serta publikasi buku berkualitas.
       </p>
       <a href="{{ route('homepage.kerjasama') }}" class="btn btn-outline-success rounded-pill px-4 fw-semibold mt-3">
         Jelajahi Mitra & Dokumen Kerjasama <i class="bi bi-arrow-right ms-1"></i>
@@ -2276,8 +2277,8 @@
       <div class="marquee-track marquee-left">
         @foreach($row1 as $p)
           <div class="partner-marquee-card">
-            @if($p->logo)
-              <img src="{{ asset('storage/' . $p->logo) }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
+            @if($p->logo_url)
+              <img src="{{ $p->logo_url }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
             @else
               <span class="partner-marquee-text">{{ $p->nama }}</span>
             @endif
@@ -2286,8 +2287,8 @@
         {{-- Duplicate Set for Continuous Loop --}}
         @foreach($row1 as $p)
           <div class="partner-marquee-card" aria-hidden="true">
-            @if($p->logo)
-              <img src="{{ asset('storage/' . $p->logo) }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
+            @if($p->logo_url)
+              <img src="{{ $p->logo_url }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
             @else
               <span class="partner-marquee-text">{{ $p->nama }}</span>
             @endif
@@ -2301,8 +2302,8 @@
       <div class="marquee-track marquee-right">
         @foreach($row2 as $p)
           <div class="partner-marquee-card">
-            @if($p->logo)
-              <img src="{{ asset('storage/' . $p->logo) }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
+            @if($p->logo_url)
+              <img src="{{ $p->logo_url }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
             @else
               <span class="partner-marquee-text">{{ $p->nama }}</span>
             @endif
@@ -2311,8 +2312,8 @@
         {{-- Duplicate Set for Continuous Loop --}}
         @foreach($row2 as $p)
           <div class="partner-marquee-card" aria-hidden="true">
-            @if($p->logo)
-              <img src="{{ asset('storage/' . $p->logo) }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
+            @if($p->logo_url)
+              <img src="{{ $p->logo_url }}" alt="{{ $p->nama }}" class="partner-marquee-img" loading="lazy">
             @else
               <span class="partner-marquee-text">{{ $p->nama }}</span>
             @endif

@@ -350,6 +350,7 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::put('struktur-organisasi/manajemen/{manajemen}', [StrukturOrganisasiController::class, 'updateManajemen'])->name('struktur-organisasi.manajemen.update');
     Route::delete('struktur-organisasi/manajemen/{manajemen}', [StrukturOrganisasiController::class, 'destroyManajemen'])->name('struktur-organisasi.manajemen.destroy');
     Route::resource('struktur-organisasi', StrukturOrganisasiController::class);
+    Route::post('admin-mitra-simpan/{partner}', [PartnerController::class, 'update'])->name('partner.post-update');
     Route::resource('partner', PartnerController::class);
     Route::get('partner/{partner}/agreements', [PartnerAgreementController::class, 'index'])->name('partner.agreements.index');
     Route::get('partner/{partner}/agreements/create', [PartnerAgreementController::class, 'create'])->name('partner.agreements.create');

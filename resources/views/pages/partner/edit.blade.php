@@ -3,7 +3,7 @@
 @section('content')
 <div class="pagetitle">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h1>Edit Mitra Kerjasama</h1>
+        <h1>Edit Mitra</h1>
         <a href="{{ route('partner.agreements.create', $partner) }}" class="btn btn-success btn-sm">
             <i class="bi bi-plus-lg me-1"></i>Tambah Perjanjian Baru
         </a>
@@ -11,7 +11,7 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra Kerjasama</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra</a></li>
             <li class="breadcrumb-item active">Edit</li>
         </ol>
     </nav>
@@ -41,12 +41,11 @@
                 <small class="text-muted">Perbarui data instansi atau perusahaan mitra.</small>
             </div>
             <div class="card-body pt-3">
-                <form action="{{ route('partner.update', $partner->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('partner.post-update', $partner->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    @method('PUT')
 
                     <div class="mb-3">
-                        <label for="nama" class="form-label fw-semibold">Nama Mitra Kerjasama <span class="text-danger">*</span></label>
+                        <label for="nama" class="form-label fw-semibold">Nama Mitra <span class="text-danger">*</span></label>
                         <input type="text" id="nama" name="nama"
                                class="form-control @error('nama') is-invalid @enderror"
                                value="{{ old('nama', $partner->nama) }}" required>

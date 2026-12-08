@@ -38,6 +38,7 @@ class Checkrole
             $allowedPatterns[] = 'pengumuman-agenda.*';
             $allowedPatterns[] = 'books.*';
             $allowedPatterns[] = 'alur-penerbitan.*';
+            $allowedPatterns[] = 'partner.*';
             $allowedPatterns[] = 'testimonial.*';
         }
 

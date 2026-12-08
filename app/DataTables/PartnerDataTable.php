@@ -21,9 +21,10 @@ class PartnerDataTable extends DataTable
             ->addIndexColumn()
             ->addColumn('DT_RowIndex', '')
             ->addColumn('logo', function ($p) {
-                if ($p->logo) {
-                    return '<img src="'.asset('storage/'.$p->logo).'"
+                if ($p->logo_url) {
+                    return '<img src="'.e($p->logo_url).'"
                                  alt="'.e($p->nama).'"
+                                 class="mx-auto d-block"
                                  style="width:100px;height:50px;object-fit:contain;border-radius:4px;border:1px solid #dee2e6"
                                  loading="lazy">';
                 }
@@ -101,7 +102,7 @@ class PartnerDataTable extends DataTable
         return [
             Column::make('DT_RowIndex')->title('No')->width('5%')->addClass('text-center')->searchable(false)->orderable(false),
             Column::computed('logo')->title('Logo')->width('15%')->addClass('text-center')->exportable(false)->printable(false),
-            Column::make('nama')->title('Nama Mitra Kerjasama'),
+            Column::make('nama')->title('Nama Mitra'),
             Column::make('urutan')->title('Urutan')->width('8%')->addClass('text-center'),
             Column::make('aktif')->title('Status')->width('10%')->addClass('text-center'),
             Column::computed('action')->title('Aksi')->exportable(false)->printable(false)->width('20%')->addClass('text-center'),
