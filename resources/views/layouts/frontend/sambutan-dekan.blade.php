@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Sambutan Rektor — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Sambutan resmi Rektor Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda.')
-@section('meta_keywords', 'sambutan rektor penerbit yapista ibnu sina, rektor penerbit yapista ibnu sina, pimpinan penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
+@section('title', 'Sambutan Pimpinan — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Sambutan resmi Pimpinan Penerbit Yapista Ibnu Sina Batam.')
+@section('meta_keywords', 'sambutan pimpinan penerbit yapista ibnu sina, pimpinan penerbit yapista ibnu sina, penerbit yapista ibnu sina batam')
 
 @section('content')
 
@@ -25,17 +25,17 @@
       <div class="col-lg-4" data-aos="fade-right">
         <div class="rektor-portrait-box">
           @if(!empty($sambutanDekan?->foto_dekan))
-            <img src="{{ asset('storage/' . $sambutanDekan->foto_dekan) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina' }}" class="rektor-portrait-img">
+            <img src="{{ route('book.media', ['path' => $sambutanDekan->foto_dekan]) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Pimpinan Penerbit Yapista Ibnu Sina' }}" class="rektor-portrait-img">
           @else
             <div class="rektor-avatar-fallback">
               <i class="bi bi-person-badge"></i>
-              <span style="font-size: 14px; font-weight: 600; margin-top: 10px;">Foto Rektor</span>
+              <span style="font-size: 14px; font-weight: 600; margin-top: 10px;">Foto Pimpinan</span>
             </div>
           @endif
 
           <h3 class="rektor-name-title">{{ $sambutanDekan->nama_dekan ?? 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU., ASEAN Eng.' }}</h3>
           <span class="rektor-role-badge">
-            <i class="bi bi-award-fill me-1"></i> {{ $sambutanDekan->jabatan_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina Batam' }}
+            <i class="bi bi-award-fill me-1"></i> {{ $sambutanDekan->jabatan_dekan ?? 'Pimpinan Penerbit Yapista Ibnu Sina Batam' }}
           </span>
 
           <div class="pt-3 border-top mt-3 text-muted small text-start">
@@ -81,7 +81,7 @@
             </p>
             <p class="text-muted">
               <strong>{{ $sambutanDekan->nama_dekan ?? 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU., ASEAN Eng.' }}</strong><br>
-              <small>{{ $sambutanDekan->jabatan_dekan ?? 'Rektor Penerbit Yapista Ibnu Sina Batam' }}</small>
+              <small>{{ $sambutanDekan->jabatan_dekan ?? 'Pimpinan Penerbit Yapista Ibnu Sina Batam' }}</small>
             </p>
           @endif
         </div>

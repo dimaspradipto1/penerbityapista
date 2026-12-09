@@ -14,7 +14,7 @@ class SambutanDekanController extends Controller
     {
         $sambutanDekan = SambutanDekan::firstOrCreate([], [
             'nama_dekan' => 'Assoc. Prof. Dr. Ir. Larisang, S.T., M.T., IPU., ASEAN Eng.',
-            'jabatan_dekan' => 'Rektor Penerbit Yapista Ibnu Sina Batam',
+            'jabatan_dekan' => 'Pimpinan Penerbit Yapista Ibnu Sina Batam',
             'kutipan_singkat' => 'Selamat datang di Penerbit Yapista Ibnu Sina Batam — Kampusnya Profesional Muda. Kami bertekad membentuk generasi intelektual yang unggul, berjiwa entrepreneur, dan berkarakter Imtaq yang siap memimpin industri di kancah nasional maupun global.',
         ]);
 
@@ -39,6 +39,6 @@ class SambutanDekanController extends Controller
 
         return redirect()
             ->route('sambutan-rektor.index')
-            ->with('success', 'Data Sambutan Rektor & Foto berhasil diperbarui.');
+            ->with('success', 'Data Sambutan Pimpinan & Foto berhasil diperbarui.');
     }
 }
