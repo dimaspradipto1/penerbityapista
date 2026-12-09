@@ -4,11 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 class StoreSetting extends Model
 {
     use HasFactory;
+
+    private static bool $schemaChecked = false;
 
     protected $fillable = [
         'store_name',
@@ -39,8 +42,70 @@ class StoreSetting extends Model
         'wholesale_min_qty' => 'integer',
     ];
 
+    public static function ensureSchema(): void
+    {
+        if (self::$schemaChecked) {
+            return;
+        }
+        self::$schemaChecked = true;
+
+        try {
+            if (Schema::hasTable('store_settings')) {
+                $missingActive = ! Schema::hasColumn('store_settings', 'ppn_is_active');
+                $missingRate = ! Schema::hasColumn('store_settings', 'ppn_rate');
+                if ($missingActive || $missingRate) {
+                    Schema::table('store_settings', function (Blueprint $table) use ($missingActive, $missingRate) {
+                        if ($missingActive) {
+                            $table->boolean('ppn_is_active')->default(false);
+                        }
+                        if ($missingRate) {
+                            $table->decimal('ppn_rate', 5, 2)->default(11.00);
+                        }
+                    });
+                }
+            }
+
+            if (Schema::hasTable('orders')) {
+                $missingOrderCols = [
+                    'instansi' => ! Schema::hasColumn('orders', 'instansi'),
+                    'provinsi' => ! Schema::hasColumn('orders', 'provinsi'),
+                    'expired_at' => ! Schema::hasColumn('orders', 'expired_at'),
+                    'stock_deducted' => ! Schema::hasColumn('orders', 'stock_deducted'),
+                    'ppn_rate' => ! Schema::hasColumn('orders', 'ppn_rate'),
+                    'ppn_amount' => ! Schema::hasColumn('orders', 'ppn_amount'),
+                ];
+                if (in_array(true, $missingOrderCols, true)) {
+                    Schema::table('orders', function (Blueprint $table) use ($missingOrderCols) {
+                        if ($missingOrderCols['instansi']) {
+                            $table->string('instansi', 150)->nullable();
+                        }
+                        if ($missingOrderCols['provinsi']) {
+                            $table->string('provinsi', 100)->nullable();
+                        }
+                        if ($missingOrderCols['expired_at']) {
+                            $table->timestamp('expired_at')->nullable();
+                        }
+                        if ($missingOrderCols['stock_deducted']) {
+                            $table->boolean('stock_deducted')->default(false);
+                        }
+                        if ($missingOrderCols['ppn_rate']) {
+                            $table->decimal('ppn_rate', 5, 2)->default(0);
+                        }
+                        if ($missingOrderCols['ppn_amount']) {
+                            $table->unsignedInteger('ppn_amount')->default(0);
+                        }
+                    });
+                }
+            }
+        } catch (\Throwable $e) {
+            // Biarkan fallback jika DB read-only
+        }
+    }
+
     public static function current(): self
     {
+        self::ensureSchema();
+
         if (! Schema::hasTable('store_settings')) {
             return new self([
                 'store_name' => 'Penerbit Yapista Ibnu Sina',
