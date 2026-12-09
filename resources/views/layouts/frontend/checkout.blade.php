@@ -111,7 +111,7 @@
               <label class="yp-ship-option d-flex justify-content-between align-items-center" id="optEkspedisi">
                 <div class="form-check mb-0">
                   <input class="form-check-input" type="radio" name="metode_pengiriman" value="ekspedisi" {{ old('metode_pengiriman') === 'ekspedisi' ? 'checked' : '' }} onchange="updateShippingUI()">
-                  <span class="fw-semibold">Ekspedisi Nasional (JNE / J&amp;T / Pos / SiCepat)</span>
+                  <span class="fw-semibold">Ekspedisi Nasional</span>
                   <small class="text-muted d-block">Pengiriman ke seluruh Indonesia — ongkir dikonfirmasi admin via WA</small>
                 </div>
                 <span class="badge bg-secondary px-2 py-2">Konfirmasi WA</span>
