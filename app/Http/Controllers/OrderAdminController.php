@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Order;
+use App\Models\StoreSetting;
 use Illuminate\Http\Request;
 
 class OrderAdminController extends Controller
@@ -55,6 +56,7 @@ class OrderAdminController extends Controller
         ]);
 
         $wasPaid = $order->isPaidOrCompleted();
+        $oldStatus = $order->status;
         $ongkir = isset($validated['ongkir']) ? (int) $validated['ongkir'] : $order->ongkir;
 
         $order->status = $validated['status'];
@@ -65,20 +67,60 @@ class OrderAdminController extends Controller
             $order->kurir_ekspedisi = $validated['kurir_ekspedisi'];
         }
 
+        $order->load('items');
+
+        // 1. Jika dibatalkan dan stok pernah dikurangi -> kembalikan stok otomatis (auto-restock)
+        if ($order->status === 'dibatalkan' && $oldStatus !== 'dibatalkan') {
+            if ($order->stock_deducted) {
+                foreach ($order->items as $item) {
+                    if ($item->book_id && $item->format === 'cetak') {
+                        Book::where('id', $item->book_id)->increment('stok', $item->qty);
+                    }
+                }
+                $order->stock_deducted = false;
+            }
+            if ($wasPaid) {
+                foreach ($order->items as $item) {
+                    if ($item->book_id) {
+                        $book = Book::find($item->book_id);
+                        if ($book) {
+                            $book->terjual = max(0, (int) $book->terjual - $item->qty);
+                            $book->save();
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Jika diaktifkan kembali dari dibatalkan -> kurangi stok lagi
+        if ($oldStatus === 'dibatalkan' && $order->status !== 'dibatalkan' && ! $order->stock_deducted) {
+            foreach ($order->items as $item) {
+                if ($item->book_id && $item->format === 'cetak') {
+                    $book = Book::find($item->book_id);
+                    if ($book && $book->stok >= $item->qty) {
+                        $book->decrement('stok', $item->qty);
+                    }
+                }
+            }
+            $order->stock_deducted = true;
+        }
+
+        // 3. Jika baru dikonfirmasi lunas (diproses/dikirim/selesai) -> set paid_at & tambah terjual
         if (! $wasPaid && $order->isPaidOrCompleted()) {
             $order->paid_at = $order->paid_at ?? now();
-            // Kurangi stok & tambah terjual saat pertama kali dikonfirmasi lunas
             foreach ($order->items as $item) {
                 if ($item->book_id) {
                     $book = Book::find($item->book_id);
                     if ($book) {
                         $book->increment('terjual', $item->qty);
-                        if ($item->format === 'cetak' && $book->stok >= $item->qty) {
+                        // Fallback bagi pesanan lama sebelum fitur stock_deducted aktif
+                        if (! $order->stock_deducted && $item->format === 'cetak' && $book->stok >= $item->qty) {
                             $book->decrement('stok', $item->qty);
                         }
                     }
                 }
             }
+            $order->stock_deducted = true;
         }
 
         $order->save();
@@ -89,12 +131,23 @@ class OrderAdminController extends Controller
     public function invoice(Order $order)
     {
         $order->load('items.book');
+        $storeSetting = StoreSetting::current();
 
-        return view('pages.orders.invoice', compact('order'));
+        return view('pages.orders.invoice', compact('order', 'storeSetting'));
     }
 
     public function destroy(Order $order)
     {
+        // Kembalikan stok jika pesanan belum selesai/dibatalkan dan stok masih tertahan
+        if ($order->stock_deducted && ! $order->isPaidOrCompleted()) {
+            $order->load('items');
+            foreach ($order->items as $item) {
+                if ($item->book_id && $item->format === 'cetak') {
+                    Book::where('id', $item->book_id)->increment('stok', $item->qty);
+                }
+            }
+        }
+
         $order->delete();
 
         return redirect()->route('orders.index')->with('success', 'Pesanan berhasil dihapus.');

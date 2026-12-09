@@ -96,6 +96,9 @@
                     <div class="col-md-6">
                         <div class="text-muted">Nama Pembeli</div>
                         <div class="fw-semibold fs-6">{{ $order->nama_pembeli }}</div>
+                        @if($order->instansi)
+                            <div class="text-success fw-semibold">{{ $order->instansi }}</div>
+                        @endif
                     </div>
                     <div class="col-md-6">
                         <div class="text-muted">WhatsApp / Email</div>
@@ -114,11 +117,16 @@
                     <div class="col-md-6">
                         <div class="text-muted">Tanggal Pesan</div>
                         <div class="fw-semibold">{{ $order->created_at->format('d M Y, H:i') }} WIB</div>
+                        @if($order->expired_at && $order->status === 'menunggu_pembayaran')
+                            <div class="small {{ $order->is_expired ? 'text-danger fw-semibold' : 'text-muted' }}">
+                                Batas Bayar: {{ $order->expired_at->format('d M Y, H:i') }} WIB
+                            </div>
+                        @endif
                     </div>
                     @if($order->alamat_pengiriman)
                     <div class="col-12">
                         <div class="text-muted">Alamat Pengiriman</div>
-                        <div class="fw-semibold">{{ $order->alamat_pengiriman }} {{ $order->kota ? ', ' . $order->kota : '' }} {{ $order->kode_pos }}</div>
+                        <div class="fw-semibold">{{ implode(', ', array_filter([$order->alamat_pengiriman, $order->kota, $order->provinsi, $order->kode_pos])) }}</div>
                     </div>
                     @endif
                     @if($order->catatan)
@@ -146,7 +154,7 @@
                                 <option value="{{ $key }}" {{ $order->status === $key ? 'selected' : '' }}>{{ $info['label'] }}</option>
                             @endforeach
                         </select>
-                        <small class="text-muted">Mengubah ke <em>Diproses/Dikirim/Selesai</em> otomatis mengaktifkan akses E-Book & mengurangi stok cetak.</small>
+                        <small class="text-muted">Mengubah ke <em>Diproses/Dikirim/Selesai</em> mengaktifkan akses E-Book. Mengubah ke <em>Dibatalkan</em> otomatis mengembalikan stok buku cetak.</small>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Ongkos Kirim (Rp)</label>
@@ -168,9 +176,9 @@
         <div class="card border-0 shadow-sm">
             <div class="card-body pt-4">
                 <h5 class="card-title pt-0 mb-3">Bukti Transfer</h5>
-                @if($order->bukti_transfer)
-                    <a href="{{ route('book.media', ['path' => $order->bukti_transfer]) }}" target="_blank">
-                        <img src="{{ route('book.media', ['path' => $order->bukti_transfer]) }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm">
+                @if($order->bukti_transfer_url)
+                    <a href="{{ $order->bukti_transfer_url }}" target="_blank">
+                        <img src="{{ $order->bukti_transfer_url }}" alt="Bukti Transfer" class="img-fluid rounded border shadow-sm">
                     </a>
                     <div class="small text-muted mt-2">Klik gambar untuk memperbesar.</div>
                 @else

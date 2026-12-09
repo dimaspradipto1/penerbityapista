@@ -90,10 +90,10 @@
           @if($isAdmin || $isPenulis)
           <!-- 4. Katalog Buku & E-Commerce (Sesuai Dropdown Katalog Buku di Frontend) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? '' : 'collapsed' }}" data-bs-target="#katalog-buku-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? '' : 'collapsed' }}" data-bs-target="#katalog-buku-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-book-half"></i><span>Katalog Buku</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="katalog-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="katalog-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('books.index') }}" class="{{ Route::is('books.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Katalog Buku &amp; E-Book</span>
@@ -108,6 +108,11 @@
                   <li>
                       <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Pesanan &amp; Transaksi</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('store-setting.index') }}" class="{{ Route::is('store-setting.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Pengaturan Toko</span>
                       </a>
                   </li>
                   @endif

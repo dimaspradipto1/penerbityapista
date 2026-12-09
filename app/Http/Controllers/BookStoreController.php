@@ -7,10 +7,13 @@ use App\Models\BookCategory;
 use App\Models\Contact;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\StoreSetting;
 use App\Support\WaAdminConfig;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class BookStoreController extends Controller
 {
@@ -97,11 +100,18 @@ class BookStoreController extends Controller
     public function cart()
     {
         $cart = $this->getCartItems();
+        $storeSetting = StoreSetting::current();
+        $waNumber = $this->resolveAdminWaNumber();
+        $wholesaleWaUrl = 'https://wa.me/' . $waNumber . '?text=' . urlencode(
+            'Halo Admin ' . $storeSetting->store_name . ', saya ingin menanyakan pemesanan buku kolektif/grosir (>=' . $storeSetting->wholesale_min_qty . ' eksemplar) untuk kebutuhan kelas/prodi/perpustakaan.'
+        );
 
         return view('layouts.frontend.cart', [
             'cartItems' => $cart['items'],
             'subtotal' => $cart['subtotal'],
             'hasPhysical' => $cart['hasPhysical'],
+            'storeSetting' => $storeSetting,
+            'wholesaleWaUrl' => $wholesaleWaUrl,
         ]);
     }
 
@@ -123,17 +133,21 @@ class BookStoreController extends Controller
         if ($format === 'cetak' && ! $book->tersedia_cetak) {
             return back()->with('error', 'Format Cetak belum tersedia untuk buku ini.');
         }
+        if ($format === 'cetak' && (int) $book->stok <= 0) {
+            return back()->with('error', 'Maaf, stok buku cetak "' . $book->judul . '" sedang habis.');
+        }
 
         $cart = session()->get('book_cart', []);
         $key = $book->id . ':' . $format;
 
+        $maxPhysical = max(1, min(50, (int) $book->stok));
         if (isset($cart[$key])) {
-            $cart[$key]['qty'] = $format === 'ebook' ? 1 : min(50, $cart[$key]['qty'] + $qty);
+            $cart[$key]['qty'] = $format === 'ebook' ? 1 : min($maxPhysical, $cart[$key]['qty'] + $qty);
         } else {
             $cart[$key] = [
                 'book_id' => $book->id,
                 'format' => $format,
-                'qty' => $qty,
+                'qty' => $format === 'ebook' ? 1 : min($maxPhysical, $qty),
             ];
         }
 
@@ -165,7 +179,9 @@ class BookStoreController extends Controller
         }
 
         if (isset($cart[$key])) {
-            $qty = max(1, min(50, (int) $request->input('qty', 1)));
+            $book = Book::find($cart[$key]['book_id']);
+            $maxAllowed = ($book && $cart[$key]['format'] === 'cetak') ? max(1, min(50, (int) $book->stok)) : 50;
+            $qty = max(1, min($maxAllowed, (int) $request->input('qty', 1)));
             $cart[$key]['qty'] = $cart[$key]['format'] === 'ebook' ? 1 : $qty;
             session()->put('book_cart', $cart);
         }
@@ -180,11 +196,19 @@ class BookStoreController extends Controller
             return redirect()->route('homepage.katalog')->with('error', 'Keranjang Anda masih kosong. Silakan pilih buku terlebih dahulu.');
         }
 
+        $storeSetting = StoreSetting::current();
+        $waNumber = $this->resolveAdminWaNumber();
+        $wholesaleWaUrl = 'https://wa.me/' . $waNumber . '?text=' . urlencode(
+            'Halo Admin ' . $storeSetting->store_name . ', saya ingin menanyakan pemesanan buku kolektif/grosir (>=' . $storeSetting->wholesale_min_qty . ' eksemplar).'
+        );
+
         return view('layouts.frontend.checkout', [
             'cartItems' => $cart['items'],
             'subtotal' => $cart['subtotal'],
             'hasPhysical' => $cart['hasPhysical'],
             'totalWeight' => $cart['totalWeight'],
+            'storeSetting' => $storeSetting,
+            'wholesaleWaUrl' => $wholesaleWaUrl,
         ]);
     }
 
@@ -195,10 +219,13 @@ class BookStoreController extends Controller
             return redirect()->route('homepage.katalog')->with('error', 'Keranjang Anda kosong.');
         }
 
+        $storeSetting = StoreSetting::current();
+
         $rules = [
             'nama_pembeli' => 'required|string|max:120',
             'email_pembeli' => 'nullable|email|max:120',
-            'no_wa' => 'required|string|max:30',
+            'no_wa' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s()]{9,22}$/'],
+            'instansi' => 'nullable|string|max:150',
             'catatan' => 'nullable|string|max:500',
         ];
 
@@ -206,71 +233,114 @@ class BookStoreController extends Controller
             $rules['metode_pengiriman'] = 'required|in:ambil_kantor,kurir_batam,ekspedisi';
             $rules['alamat_pengiriman'] = 'required_if:metode_pengiriman,kurir_batam,ekspedisi|nullable|string|max:500';
             $rules['kota'] = 'required_if:metode_pengiriman,ekspedisi|nullable|string|max:100';
+            $rules['provinsi'] = 'required_if:metode_pengiriman,ekspedisi|nullable|string|max:100';
             $rules['kode_pos'] = 'nullable|string|max:15';
             $rules['kurir_ekspedisi'] = 'nullable|string|max:80';
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($rules, [
+            'no_wa.regex' => 'Format Nomor WhatsApp tidak valid. Gunakan angka seperti 081234567890.',
+            'alamat_pengiriman.required_if' => 'Alamat lengkap wajib diisi untuk pengiriman Kurir atau Ekspedisi.',
+            'kota.required_if' => 'Kota / Kabupaten wajib diisi untuk pengiriman Ekspedisi Nasional.',
+            'provinsi.required_if' => 'Provinsi wajib diisi untuk pengiriman Ekspedisi Nasional.',
+        ]);
+
+        // Validasi stok real-time sebelum membuat pesanan
+        foreach ($cart['items'] as $item) {
+            if ($item['format'] === 'cetak' && (int) $item['book']->stok < $item['qty']) {
+                return back()->withInput()->with('error', 'Stok buku "' . $item['book']->judul . '" tersisa ' . (int) $item['book']->stok . ' eksemplar. Mohon sesuaikan jumlah pesanan.');
+            }
+        }
+
+        $cleanWa = preg_replace('/[^0-9]/', '', $validated['no_wa']);
+        if (str_starts_with($cleanWa, '62')) {
+            $formattedWa = '0' . substr($cleanWa, 2);
+        } elseif (str_starts_with($cleanWa, '8')) {
+            $formattedWa = '0' . $cleanWa;
+        } else {
+            $formattedWa = $cleanWa;
+        }
 
         $metode = $cart['hasPhysical'] ? $validated['metode_pengiriman'] : 'digital';
         $ongkir = match ($metode) {
-            'kurir_batam' => 15000,
+            'kurir_batam' => (int) $storeSetting->local_courier_fee,
             default => 0,
         };
 
-        $orderCode = $this->generateOrderCode();
+        $order = DB::transaction(function () use ($validated, $formattedWa, $metode, $ongkir, $cart, $storeSetting) {
+            $orderCode = $this->generateOrderCode();
+            $deadlineHours = max(1, (int) ($storeSetting->payment_deadline_hours ?: 24));
 
-        $order = Order::create([
-            'order_code' => $orderCode,
-            'user_id' => Auth::id(),
-            'nama_pembeli' => $validated['nama_pembeli'],
-            'email_pembeli' => $validated['email_pembeli'] ?? null,
-            'no_wa' => $validated['no_wa'],
-            'alamat_pengiriman' => $validated['alamat_pengiriman'] ?? null,
-            'kota' => $validated['kota'] ?? ($metode === 'kurir_batam' ? 'Kota Batam' : null),
-            'kode_pos' => $validated['kode_pos'] ?? null,
-            'metode_pengiriman' => $metode,
-            'kurir_ekspedisi' => $validated['kurir_ekspedisi'] ?? null,
-            'ongkir' => $ongkir,
-            'subtotal' => $cart['subtotal'],
-            'total' => $cart['subtotal'] + $ongkir,
-            'catatan' => $validated['catatan'] ?? null,
-            'status' => 'menunggu_pembayaran',
-        ]);
-
-        foreach ($cart['items'] as $item) {
-            OrderItem::create([
-                'order_id' => $order->id,
-                'book_id' => $item['book']->id,
-                'judul_buku' => $item['book']->judul,
-                'format' => $item['format'],
-                'harga' => $item['harga'],
-                'qty' => $item['qty'],
-                'subtotal' => $item['subtotal'],
+            $order = Order::create([
+                'order_code' => $orderCode,
+                'user_id' => Auth::id(),
+                'nama_pembeli' => trim($validated['nama_pembeli']),
+                'email_pembeli' => $validated['email_pembeli'] ?? null,
+                'no_wa' => $formattedWa,
+                'instansi' => $validated['instansi'] ?? null,
+                'alamat_pengiriman' => $validated['alamat_pengiriman'] ?? null,
+                'kota' => $validated['kota'] ?? ($metode === 'kurir_batam' ? 'Kota Batam' : null),
+                'provinsi' => $validated['provinsi'] ?? ($metode === 'kurir_batam' ? 'Kepulauan Riau' : null),
+                'kode_pos' => $validated['kode_pos'] ?? null,
+                'metode_pengiriman' => $metode,
+                'kurir_ekspedisi' => $metode === 'ekspedisi' ? ($validated['kurir_ekspedisi'] ?? 'JNE') : null,
+                'ongkir' => $ongkir,
+                'subtotal' => $cart['subtotal'],
+                'total' => $cart['subtotal'] + $ongkir,
+                'catatan' => $validated['catatan'] ?? null,
+                'status' => 'menunggu_pembayaran',
+                'expired_at' => now()->addHours($deadlineHours),
+                'stock_deducted' => $cart['hasPhysical'],
             ]);
-        }
+
+            foreach ($cart['items'] as $item) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'book_id' => $item['book']->id,
+                    'judul_buku' => $item['book']->judul,
+                    'format' => $item['format'],
+                    'harga' => $item['harga'],
+                    'qty' => $item['qty'],
+                    'subtotal' => $item['subtotal'],
+                ]);
+
+                // Reservasi stok buku cetak langsung saat pesanan dibuat
+                if ($item['format'] === 'cetak') {
+                    Book::where('id', $item['book']->id)
+                        ->where('stok', '>=', $item['qty'])
+                        ->decrement('stok', $item['qty']);
+                }
+            }
+
+            return $order;
+        });
 
         session()->forget('book_cart');
 
         return redirect()->route('homepage.pesanan.show', $order->order_code)
-            ->with('success', 'Pesanan ' . $order->order_code . ' berhasil dibuat! Silakan konfirmasi pembayaran via WhatsApp.');
+            ->with('success', 'Pesanan ' . $order->order_code . ' berhasil dibuat! Silakan lakukan transfer sesuai rincian di bawah dan konfirmasi via WhatsApp.');
     }
 
     public function orderSummary(string $orderCode)
     {
         $order = Order::with('items.book')->where('order_code', $orderCode)->firstOrFail();
+        $storeSetting = StoreSetting::current();
         $waNumber = $this->resolveAdminWaNumber();
 
         $lines = [
-            'Halo Admin Penerbit Yapista Ibnu Sina,',
+            'Halo Admin ' . $storeSetting->store_name . ',',
             'Saya ingin konfirmasi pesanan buku berikut:',
             '',
             '*Kode Pesanan:* ' . $order->order_code,
             '*Nama:* ' . $order->nama_pembeli,
-            '*Pengiriman:* ' . $order->metode_pengiriman_label,
         ];
+        if ($order->instansi) {
+            $lines[] = '*Instansi / Prodi:* ' . $order->instansi;
+        }
+        $lines[] = '*Pengiriman:* ' . $order->metode_pengiriman_label;
         if ($order->alamat_pengiriman) {
-            $lines[] = '*Alamat:* ' . $order->alamat_pengiriman . ($order->kota ? ', ' . $order->kota : '');
+            $addrParts = array_filter([$order->alamat_pengiriman, $order->kota, $order->provinsi, $order->kode_pos]);
+            $lines[] = '*Alamat:* ' . implode(', ', $addrParts);
         }
         $lines[] = '';
         $lines[] = '*Daftar Buku:*';
@@ -286,12 +356,23 @@ class BookStoreController extends Controller
             $lines[] = '*Ongkir:* Mohon diinfokan estimasi ongkir ekspedisi';
         }
         $lines[] = '*Total:* Rp ' . number_format($order->total, 0, ',', '.');
+        if ($order->catatan) {
+            $lines[] = '*Catatan:* ' . $order->catatan;
+        }
         $lines[] = '';
-        $lines[] = 'Mohon info rekening pembayaran / konfirmasi pesanan ini. Terima kasih.';
+        $lines[] = 'Mohon konfirmasi pesanan ini. Terima kasih.';
 
         $waCheckoutUrl = 'https://wa.me/' . $waNumber . '?text=' . urlencode(implode("\n", $lines));
 
-        return view('layouts.frontend.pesanan-detail', compact('order', 'waCheckoutUrl', 'waNumber'));
+        return view('layouts.frontend.pesanan-detail', compact('order', 'waCheckoutUrl', 'waNumber', 'storeSetting'));
+    }
+
+    public function publicInvoice(string $orderCode)
+    {
+        $order = Order::with('items.book')->where('order_code', $orderCode)->firstOrFail();
+        $storeSetting = StoreSetting::current();
+
+        return view('pages.orders.invoice', compact('order', 'storeSetting'));
     }
 
     public function uploadProof(Request $request, string $orderCode)
@@ -302,18 +383,30 @@ class BookStoreController extends Controller
             'bukti_transfer' => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
 
-        if ($order->bukti_transfer && Storage::disk('public')->exists($order->bukti_transfer)) {
-            Storage::disk('public')->delete($order->bukti_transfer);
+        if ($order->bukti_transfer) {
+            $oldPublic = public_path(ltrim($order->bukti_transfer, '/'));
+            if (file_exists($oldPublic)) {
+                @unlink($oldPublic);
+            } elseif (Storage::disk('public')->exists($order->bukti_transfer)) {
+                Storage::disk('public')->delete($order->bukti_transfer);
+            }
         }
 
-        $path = $request->file('bukti_transfer')->store('orders/proofs', 'public');
+        $dir = public_path('uploads/orders/proofs');
+        if (! is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $file = $request->file('bukti_transfer');
+        $filename = 'proof-' . Str::slug($order->order_code) . '-' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($dir, $filename);
+
         $order->update([
-            'bukti_transfer' => $path,
+            'bukti_transfer' => 'uploads/orders/proofs/' . $filename,
             'status' => $order->status === 'menunggu_pembayaran' ? 'menunggu_verifikasi' : $order->status,
         ]);
 
         return redirect()->route('homepage.pesanan.show', $order->order_code)
-            ->with('success', 'Bukti transfer berhasil diunggah. Admin akan segera memverifikasi pesanan Anda.');
+            ->with('success', 'Bukti transfer berhasil diunggah. Admin akan segera memverifikasi pembayaran Anda.');
     }
 
     public function trackOrder(Request $request)
@@ -402,8 +495,9 @@ class BookStoreController extends Controller
 
     private function resolveAdminWaNumber(): string
     {
+        $storeWa = StoreSetting::current()->wa_admin;
         $waConfig = WaAdminConfig::get();
-        $raw = $waConfig->no_wa ?? Contact::first()?->no_wa ?? '6282283958644';
+        $raw = $storeWa ?: ($waConfig->no_wa ?? Contact::first()?->no_wa ?? '6282283958644');
         $clean = preg_replace('/[^0-9]/', '', (string) $raw);
         if (str_starts_with($clean, '0')) {
             $clean = '62' . substr($clean, 1);

@@ -13,6 +13,7 @@ use App\Http\Controllers\BeasiswaSettingController;
 use App\Http\Controllers\BookCategoryController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\BookStoreController;
+use App\Http\Controllers\StoreSettingController;
 use App\Http\Controllers\BreadcrumbController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -147,6 +148,7 @@ Route::controller(BookStoreController::class)->group(function () {
     Route::post('/checkout', 'placeOrder')->name('homepage.checkout.store');
     Route::get('/cek-pesanan', 'trackOrder')->name('homepage.pesanan.track');
     Route::get('/pesanan/{orderCode}', 'orderSummary')->name('homepage.pesanan.show');
+    Route::get('/pesanan/{orderCode}/invoice', 'publicInvoice')->name('homepage.pesanan.invoice');
     Route::post('/pesanan/{orderCode}/bukti', 'uploadProof')->name('homepage.pesanan.proof');
     Route::get('/pesanan/{orderCode}/ebook/{item}', 'downloadEbook')->name('homepage.pesanan.ebook');
 });
@@ -200,6 +202,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::put('admin-pesanan/{order}', [OrderAdminController::class, 'update'])->name('orders.update');
     Route::get('admin-pesanan/{order}/invoice', [OrderAdminController::class, 'invoice'])->name('orders.invoice');
     Route::delete('admin-pesanan/{order}', [OrderAdminController::class, 'destroy'])->name('orders.destroy');
+    Route::get('admin-pengaturan-toko', [StoreSettingController::class, 'index'])->name('store-setting.index');
+    Route::post('admin-pengaturan-toko', [StoreSettingController::class, 'update'])->name('store-setting.update');
     Route::resource('admin-alur-penerbitan', AlurPenerbitanController::class)
         ->parameters(['admin-alur-penerbitan' => 'alurPenerbitan'])
         ->names('alur-penerbitan')

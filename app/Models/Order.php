@@ -15,8 +15,10 @@ class Order extends Model
         'nama_pembeli',
         'email_pembeli',
         'no_wa',
+        'instansi',
         'alamat_pengiriman',
         'kota',
+        'provinsi',
         'kode_pos',
         'metode_pengiriman',
         'kurir_ekspedisi',
@@ -28,6 +30,8 @@ class Order extends Model
         'status',
         'nomor_resi',
         'paid_at',
+        'expired_at',
+        'stock_deducted',
     ];
 
     protected $casts = [
@@ -35,6 +39,8 @@ class Order extends Model
         'subtotal' => 'integer',
         'total' => 'integer',
         'paid_at' => 'datetime',
+        'expired_at' => 'datetime',
+        'stock_deducted' => 'boolean',
     ];
 
     public function items()
@@ -68,13 +74,35 @@ class Order extends Model
 
     public function getMetodePengirimanLabelAttribute(): string
     {
+        $store = StoreSetting::current();
+
         return match ($this->metode_pengiriman) {
-            'ambil_kantor' => 'Ambil di Kantor Penerbit (Kampus UIS Batam)',
-            'kurir_batam' => 'Kurir Lokal Batam',
-            'ekspedisi' => 'Ekspedisi (' . ($this->kurir_ekspedisi ?: 'JNE/J&T/Pos') . ')',
+            'ambil_kantor' => $store->pickup_label ?: 'Ambil di Kantor Penerbit Yapista Ibnu Sina Batam',
+            'kurir_batam' => $store->local_courier_name ?: 'Kurir Lokal Batam',
+            'ekspedisi' => 'Ekspedisi Nasional (' . ($this->kurir_ekspedisi ?: 'JNE/J&T/Pos') . ')',
             'digital' => 'Pengiriman Digital (E-Book)',
             default => ucfirst(str_replace('_', ' ', $this->metode_pengiriman)),
         };
+    }
+
+    public function getBuktiTransferUrlAttribute(): ?string
+    {
+        if (! $this->bukti_transfer) {
+            return null;
+        }
+        $clean = ltrim($this->bukti_transfer, '/');
+        if (file_exists(public_path($clean))) {
+            return asset($clean);
+        }
+
+        return route('book.media', ['path' => $clean]);
+    }
+
+    public function getIsExpiredAttribute(): bool
+    {
+        return $this->status === 'menunggu_pembayaran'
+            && $this->expired_at !== null
+            && now()->greaterThan($this->expired_at);
     }
 
     public function isPaidOrCompleted(): bool
