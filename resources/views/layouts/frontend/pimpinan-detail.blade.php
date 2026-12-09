@@ -175,7 +175,9 @@
 
     {{-- Biography / Profil Lengkap --}}
     <div class="pimpinan-bio-container" data-aos="fade-up">
-      @if(count($paragraphs) > 0)
+      @if($rawBio !== '' && str_contains($rawBio, '<'))
+        <div class="pimpinan-bio-paragraph">{!! $rawBio !!}</div>
+      @elseif(count($paragraphs) > 0)
         @foreach($paragraphs as $para)
           @php
             $isSubheading = strlen($para) < 85 && !str_ends_with($para, '.') && !str_ends_with($para, '"');
