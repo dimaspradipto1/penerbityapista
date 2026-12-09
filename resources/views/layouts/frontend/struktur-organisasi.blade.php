@@ -90,11 +90,11 @@
   }
   .struktur-cropped-preview {
     width: 100%;
-    aspect-ratio: 3.4 / 1;
+    aspect-ratio: 5.2 / 1;
     border-radius: 12px;
     border: 2px solid #046B26;
     background-repeat: no-repeat;
-    background-color: #f8fafc;
+    background-color: #ffffff;
     box-shadow: 0 6px 16px rgba(2, 56, 20, 0.14);
     overflow: hidden;
   }
@@ -130,19 +130,19 @@
       ? asset($baganPath)
       : (str_starts_with($baganPath, 'storage/') ? route('book.media', ['path' => ltrim(substr($baganPath, 8), '/')]) : asset('uploads/struktur/struktur-penerbit-yapista.jpg'));
 
-  // Koordinat persentase (%) masing-masing 11 kartu pada gambar bagan struktur
+  // Koordinat persentase (%) presisi masing-masing 11 kartu putih (tanpa background hijau)
   $hotspotCoords = [
-      ['top' => 17.6, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 1. Pelindung/Penasihat
-      ['top' => 28.0, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 2. Pengarah Umum
-      ['top' => 38.4, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 3. Penanggung Jawab
-      ['top' => 48.2, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 4. Direktur/Kepala Penerbit
-      ['top' => 58.1, 'left' => 2.6,  'width' => 29.4, 'height' => 7.6], // 5. Divisi Redaksi/Editorial
-      ['top' => 58.1, 'left' => 35.2, 'width' => 29.6, 'height' => 7.6], // 6. Sekretaris
-      ['top' => 58.1, 'left' => 67.6, 'width' => 29.8, 'height' => 7.6], // 7. Divisi Redaksi/Reviewer
-      ['top' => 68.3, 'left' => 14.0, 'width' => 29.5, 'height' => 7.6], // 8. Divisi Produksi & Percetakan
-      ['top' => 68.3, 'left' => 56.0, 'width' => 29.8, 'height' => 7.6], // 9. Divisi Pemasaran & Distribusi
-      ['top' => 78.2, 'left' => 14.0, 'width' => 29.5, 'height' => 7.6], // 10. Administrasi
-      ['top' => 78.2, 'left' => 56.0, 'width' => 29.8, 'height' => 7.6], // 11. Desain Website
+      ['top' => 18.40, 'left' => 35.65, 'width' => 28.50, 'height' => 6.15], // 1. Pelindung/Penasihat
+      ['top' => 28.42, 'left' => 35.65, 'width' => 28.50, 'height' => 6.15], // 2. Pengarah Umum
+      ['top' => 38.45, 'left' => 35.72, 'width' => 28.35, 'height' => 6.15], // 3. Penanggung Jawab
+      ['top' => 48.48, 'left' => 35.65, 'width' => 28.50, 'height' => 6.15], // 4. Direktur/Kepala Penerbit
+      ['top' => 58.62, 'left' => 3.15,  'width' => 28.32, 'height' => 6.15], // 5. Divisi Redaksi/Editorial
+      ['top' => 58.62, 'left' => 35.48, 'width' => 28.85, 'height' => 6.15], // 6. Sekretaris
+      ['top' => 58.62, 'left' => 68.08, 'width' => 28.60, 'height' => 6.10], // 7. Divisi Redaksi/Reviewer
+      ['top' => 68.66, 'left' => 14.48, 'width' => 28.32, 'height' => 6.15], // 8. Divisi Produksi & Percetakan
+      ['top' => 68.66, 'left' => 56.48, 'width' => 28.85, 'height' => 6.10], // 9. Divisi Pemasaran & Distribusi
+      ['top' => 78.48, 'left' => 14.48, 'width' => 28.32, 'height' => 6.15], // 10. Administrasi
+      ['top' => 78.58, 'left' => 56.48, 'width' => 28.85, 'height' => 6.10], // 11. Desain Website
   ];
 
   $orderedMembers = $pimpinans->values()->map(function ($p, $idx) use ($hotspotCoords) {
@@ -307,21 +307,22 @@ document.addEventListener('DOMContentLoaded', function () {
     if (detailBiografi) detailBiografi.textContent = m.biografi;
     if (detailLinkBtn) detailLinkBtn.setAttribute('href', m.detail_url);
 
-    // Hitung crop background-size & background-position untuk preview kartu
+    // Hitung crop background-size & background-position presisi (X dan Y) agar hanya isi kartu putih
     const c = m.coord;
     const bgSizeX = (100 / c.width) * 100;
+    const bgSizeY = (100 / c.height) * 100;
     const bgPosX = (c.left / (100 - c.width)) * 100;
     const bgPosY = (c.top / (100 - c.height)) * 100;
 
     if (detailPreview) {
       detailPreview.style.backgroundImage = `url('${baganUrl}')`;
-      detailPreview.style.backgroundSize = `${bgSizeX.toFixed(2)}% auto`;
+      detailPreview.style.backgroundSize = `${bgSizeX.toFixed(2)}% ${bgSizeY.toFixed(2)}%`;
       detailPreview.style.backgroundPosition = `${bgPosX.toFixed(2)}% ${bgPosY.toFixed(2)}%`;
     }
 
     // Tampilkan Zoom Pop-out Card di atas gambar bagan saat hover/klik
     if (showOnImageZoom && zoomLens && stage) {
-      const zoomFactor = 1.42;
+      const zoomFactor = 1.45;
       const zW = Math.min(48, c.width * zoomFactor);
       const zH = c.height * zoomFactor;
       let zLeft = c.left - (zW - c.width) / 2;
@@ -334,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function () {
       zoomLens.style.width = zW + '%';
       zoomLens.style.height = zH + '%';
       zoomLens.style.backgroundImage = `url('${baganUrl}')`;
-      zoomLens.style.backgroundSize = `${bgSizeX.toFixed(2)}% auto`;
+      zoomLens.style.backgroundSize = `${bgSizeX.toFixed(2)}% ${bgSizeY.toFixed(2)}%`;
       zoomLens.style.backgroundPosition = `${bgPosX.toFixed(2)}% ${bgPosY.toFixed(2)}%`;
       zoomLens.classList.add('show');
     }
