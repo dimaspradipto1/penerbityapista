@@ -126,9 +126,11 @@
 
 @php
   $baganPath = $struktur?->url_struktur ?: 'uploads/struktur/struktur-penerbit-yapista.jpg';
-  $baganUrl = file_exists(public_path($baganPath))
-      ? asset($baganPath)
-      : (str_starts_with($baganPath, 'storage/') ? route('book.media', ['path' => ltrim(substr($baganPath, 8), '/')]) : asset('uploads/struktur/struktur-penerbit-yapista.jpg'));
+  $baganFullPath = public_path($baganPath);
+  $baganVer = file_exists($baganFullPath) ? filemtime($baganFullPath) : time();
+  $baganUrl = file_exists($baganFullPath)
+      ? asset($baganPath) . '?v=' . $baganVer
+      : (str_starts_with($baganPath, 'storage/') ? route('book.media', ['path' => ltrim(substr($baganPath, 8), '/')]) : asset('uploads/struktur/struktur-penerbit-yapista.jpg') . '?v=' . $baganVer);
 
   // Koordinat persentase (%) presisi masing-masing 11 kartu putih (tanpa background hijau)
   $hotspotCoords = [
