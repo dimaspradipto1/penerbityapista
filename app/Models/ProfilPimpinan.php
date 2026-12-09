@@ -57,11 +57,14 @@ class ProfilPimpinan extends Model
         if (str_starts_with($this->foto, 'http')) {
             return $this->foto;
         }
-        if (str_starts_with($this->foto, 'assets/')) {
+        if (file_exists(public_path($this->foto))) {
             return asset($this->foto);
         }
+        if (file_exists(storage_path('app/public/' . $this->foto))) {
+            return route('book.media', ['path' => $this->foto]);
+        }
 
-        return asset('storage/'.$this->foto);
+        return asset('storage/' . $this->foto);
     }
 
     public function getAllPhotosAttribute(): array
@@ -87,11 +90,14 @@ class ProfilPimpinan extends Model
             if (str_starts_with($path, 'http')) {
                 return $path;
             }
-            if (str_starts_with($path, 'assets/')) {
+            if (file_exists(public_path($path))) {
                 return asset($path);
             }
+            if (file_exists(storage_path('app/public/' . $path))) {
+                return route('book.media', ['path' => $path]);
+            }
 
-            return asset('storage/'.$path);
+            return asset('storage/' . $path);
         }, $this->all_photos);
     }
 }

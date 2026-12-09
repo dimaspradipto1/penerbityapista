@@ -51,9 +51,9 @@
     <div class="card-body p-4">
         @php
             $barisLabels = [
-                1 => 'Baris 1 — Ketua Yayasan & Rektor',
-                2 => 'Baris 2 — Jajaran Wakil Rektor',
-                3 => 'Baris 3 — Jajaran Dekan Fakultas',
+                1 => 'Baris 1 — Pelindung, Pengarah, Penanggung Jawab & Direktur Penerbit',
+                2 => 'Baris 2 — Divisi Redaksi / Editorial, Sekretaris & Reviewer',
+                3 => 'Baris 3 — Produksi, Pemasaran, Administrasi & Desain Website',
             ];
         @endphp
 
@@ -130,9 +130,9 @@
 <div class="card border-0 shadow-sm rounded-4 mb-4" id="section-manajemen">
     <div class="card-header bg-white py-3 px-4" style="border-top: 3px solid #046B26; border-radius: 16px 16px 0 0;">
         <h5 class="mb-0 fw-bold text-dark">
-            <i class="bi bi-folder2-open text-success me-2"></i>2. Tabel Pimpinan dan Manajemen (Rektorat, FEB, FST, FIKES)
+            <i class="bi bi-folder2-open text-success me-2"></i>2. Tabel Struktur Pimpinan &amp; Pengurus Penerbit
         </h5>
-        <small class="text-muted">Kelola daftar nama dan jabatan struktural pada 4 tab (Rektorat, FEB, FST, FIKES).</small>
+        <small class="text-muted">Kelola daftar nama dan jabatan struktural Penerbit Yapista Ibnu Sina.</small>
     </div>
 
     <div class="card-body p-4">

@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Profil dan Struktur Pimpinan — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Profil Pimpinan, Rektorat, Dekan Fakultas, serta Struktur Pimpinan dan Manajemen Penerbit Yapista Ibnu Sina Batam.')
-@section('meta_keywords', 'profil pimpinan penerbit yapista ibnu sina, struktur organisasi penerbit yapista ibnu sina, rektor penerbit yapista ibnu sina, yapista, pimpinan dan manajemen penerbit yapista ibnu sina')
+@section('title', 'Struktur Penerbit & Dewan Redaksi — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Struktur organisasi, pimpinan, dewan redaksi, divisi produksi, pemasaran, dan tim manajemen Penerbit Yayasan Pendidikan Ibnu Sina Batam.')
+@section('meta_keywords', 'struktur penerbit yapista ibnu sina, dewan redaksi yapista, pimpinan penerbit yapista, yapista batam')
 
 @push('styles')
 <style>
