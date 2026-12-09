@@ -144,10 +144,15 @@
           @if($isAdmin)
           <!-- 5. Untuk Penulis (Sesuai Dropdown Untuk Penulis di Frontend) -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('paket-penerbitan.*') || Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-feather"></i><span>Untuk Penulis</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('paket-penerbitan.*') || Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('paket-penerbitan.index') }}" class="{{ Route::is('paket-penerbitan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Paket Penerbitan</span>
+                      </a>
+                  </li>
                   <li>
                       <a href="{{ route('template-dokumen.index') }}" class="{{ Route::is('template-dokumen.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Template &amp; Panduan Naskah</span>

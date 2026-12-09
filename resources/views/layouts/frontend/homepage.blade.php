@@ -1713,6 +1713,12 @@
 </section>
 @endif
 
+{{-- PAKET PENERBITAN (TEPAT DI BAWAH ALUR PENERBITAN, DI ATAS BERITA) --}}
+@include('layouts.frontend.components.paket-penerbitan-section', [
+    'pakets' => $paketPenerbitans ?? collect(),
+    'orderStyle' => 'order: ' . $beritaOrder . ';',
+])
+
 <!-- ═══════════════════════════════════════════════
      11. BERITA, PENGUMUMAN & AGENDA (LAYOUT BARU)
 ═══════════════════════════════════════════════ -->

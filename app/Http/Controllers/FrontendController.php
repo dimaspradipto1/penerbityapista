@@ -193,11 +193,17 @@ class FrontendController extends Controller
             $ikapiSetting = \App\Models\IkapiSetting::current();
         }
 
+        \App\Models\PaketPenerbitan::ensureReady();
+        $paketPenerbitans = \Illuminate\Support\Facades\Schema::hasTable('paket_penerbitans')
+            ? \App\Models\PaketPenerbitan::where('is_active', true)->orderBy('urutan')->orderBy('id')->get()
+            : collect();
+
         return view('layouts.frontend.homepage', compact(
             'banners',
             'featuredBooks',
             'bookCategories',
             'alurPenerbitans',
+            'paketPenerbitans',
             'ikapiSetting',
             'features',
             'saranas',
@@ -1477,6 +1483,7 @@ class FrontendController extends Controller
             'layanan_terkaits',
             'layanan_terkait_settings',
             'ikapi_settings',
+            'paket_penerbitans',
         ];
 
         $parts = [];
@@ -1504,5 +1511,16 @@ class FrontendController extends Controller
         return response()->json([
             'hash' => md5(implode('|', $parts)),
         ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    }
+
+    public function paketPenerbitan()
+    {
+        \App\Models\PaketPenerbitan::ensureReady();
+        $pakets = \App\Models\PaketPenerbitan::where('is_active', true)
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get();
+
+        return view('layouts.frontend.paket-penerbitan', compact('pakets'));
     }
 }
