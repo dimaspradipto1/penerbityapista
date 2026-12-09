@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Mitra & Kerjasama — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Jelajahi jejaring mitra dan data program kerjasama Penerbit Yapista Ibnu Sina (MOU, MOA, dan IA).')
+@section('title', 'Mitra & Jejaring Penerbit — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Kenali mitra kerja sama, afiliasi, dan platform pendukung penerbitan buku di Penerbit Yapista Ibnu Sina.')
 
 @section('content')
 <style>
@@ -262,46 +262,52 @@
 {{-- HERO --}}
 @include('layouts.frontend.components.breadcrumb-hero', [
     'pageKey' => 'kerjasama',
-    'heroClass' => 'kerjasama-hero'
+    'heroClass' => 'kerjasama-hero',
+    'defaultBadge' => 'Jejaring Penerbitan',
+    'defaultTitle' => 'Mitra & <em>Jejaring Penerbit</em>',
+    'defaultSubtitle' => 'Kolaborasi penerbitan, distribusi buku, literasi, dan pengembangan karya bersama mitra, afiliasi, serta platform pendukung.',
+    'defaultItem2' => 'Penerbitan',
+    'defaultUrl2' => '/kerjasama',
+    'defaultActive' => 'Mitra & Jejaring',
 ])
 
-{{-- STATISTIK KARTU TOP --}}
+{{-- RINGKASAN JEJARING --}}
 <section class="kerjasama-stats">
   <div class="container">
     <div class="row g-3 g-lg-4">
       <div class="col-sm-6 col-lg-3">
         <div class="kerjasama-stat-card">
-          <div class="kerjasama-stat-icon"><i class="bi bi-buildings"></i></div>
+          <div class="kerjasama-stat-icon"><i class="bi bi-diagram-3"></i></div>
           <div>
             <div class="kerjasama-stat-value">{{ $partners->count() }}</div>
-            <div class="kerjasama-stat-label">Mitra Aktif</div>
+            <div class="kerjasama-stat-label">Jejaring Terdaftar</div>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="kerjasama-stat-card">
-          <div class="kerjasama-stat-icon"><i class="bi bi-file-earmark-text"></i></div>
+          <div class="kerjasama-stat-icon"><i class="bi bi-buildings"></i></div>
           <div>
-            <div class="kerjasama-stat-value">{{ $agreementCounts->get('MOU', 0) }}</div>
-            <div class="kerjasama-stat-label">Dokumen MOU</div>
+            <div class="kerjasama-stat-value">{{ $partnerCounts->get('mitra', 0) }}</div>
+            <div class="kerjasama-stat-label">Mitra Kerja Sama</div>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="kerjasama-stat-card">
-          <div class="kerjasama-stat-icon"><i class="bi bi-journal-text"></i></div>
+          <div class="kerjasama-stat-icon"><i class="bi bi-award"></i></div>
           <div>
-            <div class="kerjasama-stat-value">{{ $agreementCounts->get('MOA', 0) }}</div>
-            <div class="kerjasama-stat-label">Dokumen MOA</div>
+            <div class="kerjasama-stat-value">{{ $partnerCounts->get('afiliasi', 0) }}</div>
+            <div class="kerjasama-stat-label">Afiliasi &amp; Keanggotaan</div>
           </div>
         </div>
       </div>
       <div class="col-sm-6 col-lg-3">
         <div class="kerjasama-stat-card">
-          <div class="kerjasama-stat-icon"><i class="bi bi-clipboard-check"></i></div>
+          <div class="kerjasama-stat-icon"><i class="bi bi-grid-1x2"></i></div>
           <div>
-            <div class="kerjasama-stat-value">{{ $agreementCounts->get('IA', 0) }}</div>
-            <div class="kerjasama-stat-label">Dokumen IA</div>
+            <div class="kerjasama-stat-value">{{ $partnerCounts->get('platform', 0) }}</div>
+            <div class="kerjasama-stat-label">Layanan &amp; Platform</div>
           </div>
         </div>
       </div>
@@ -309,65 +315,81 @@
   </div>
 </section>
 
-{{-- REKAN KOLABORASI (LOGO MITRA) --}}
-@if($partners->isNotEmpty())
-<section class="kerjasama-section pb-4">
-  <div class="container">
-    <div class="kerjasama-section-heading">
-      <span class="kerjasama-eyebrow">
-        <i class="bi bi-buildings"></i> Rekan Kolaborasi
-      </span>
-      <h2>Bergerak Bersama Para Mitra</h2>
-      <p>Jejaring mitra yang mendukung pengembangan pendidikan, riset, dan pengalaman profesional mahasiswa.</p>
-    </div>
-
-    <div class="row g-3 g-lg-4 justify-content-center">
-      @foreach($partners as $partner)
-        <div class="col-6 col-md-4 col-xl-3">
-          <article class="mitra-card">
-            <div class="mitra-logo-wrap">
-              @if($partner->logo)
-                <img src="{{ asset('storage/' . $partner->logo) }}" alt="Logo {{ $partner->nama }}" loading="lazy">
-              @else
-                <i class="bi bi-building fs-1 text-secondary opacity-50" aria-hidden="true"></i>
-              @endif
-            </div>
-            <h3>{{ $partner->nama }}</h3>
-            <div class="mitra-card-meta">
-              <span><i class="bi bi-file-earmark-text me-1"></i>{{ $partner->agreements_count }} kerjasama</span>
-              <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
-            </div>
-          </article>
+{{-- MITRA, AFILIASI, DAN PLATFORM PENDUKUNG --}}
+@php
+  $categoryDescriptions = [
+    'mitra' => 'Organisasi yang memiliki kerja sama penerbitan atau program kolaborasi yang telah dikonfirmasi.',
+    'afiliasi' => 'Keanggotaan dan afiliasi profesional yang mendukung kegiatan penerbitan.',
+    'platform' => 'Layanan dan platform yang membantu proses penerbitan, pengindeksan, atau distribusi buku.',
+    'jejaring' => 'Jejaring penerbitan yang informasinya belum diklasifikasikan sebagai kerja sama formal.',
+  ];
+@endphp
+@foreach($partnerCategories as $category => $categoryLabel)
+  @php $categoryPartners = $partnersByCategory->get($category, collect()); @endphp
+  @if($categoryPartners->isNotEmpty())
+    <section class="kerjasama-section pb-4">
+      <div class="container">
+        <div class="kerjasama-section-heading">
+          <span class="kerjasama-eyebrow">
+            <i class="bi {{ \App\Models\Partner::CATEGORY_ICONS[$category] }}"></i> {{ $categoryLabel }}
+          </span>
+          <h2>{{ $categoryLabel }}</h2>
+          <p>{{ $categoryDescriptions[$category] }}</p>
         </div>
-      @endforeach
-    </div>
-  </div>
-</section>
-@endif
 
-{{-- TABEL KERJASAMA (INDEX PERSIS CONTOH GAMBAR) --}}
+        <div class="row g-3 g-lg-4 justify-content-center">
+          @foreach($categoryPartners as $partner)
+            <div class="col-6 col-md-4 col-xl-3">
+              <article class="mitra-card">
+                <div class="mitra-logo-wrap">
+                  @if($partner->logo)
+                    <img src="{{ $partner->logo_url }}" alt="Logo {{ $partner->nama }}" loading="lazy">
+                  @else
+                    <i class="bi {{ $partner->kategori_icon }} fs-1 text-secondary opacity-50" aria-hidden="true"></i>
+                  @endif
+                </div>
+                <h3>{{ $partner->nama }}</h3>
+                <div class="mitra-card-meta">
+                  @if($partner->agreements_count > 0)
+                    <span><i class="bi bi-file-earmark-text me-1"></i>{{ $partner->agreements_count }} dokumen tercatat</span>
+                  @else
+                    <span class="badge rounded-pill bg-success-subtle text-success">{{ $partner->kategori_label }}</span>
+                  @endif
+                </div>
+              </article>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    </section>
+  @endif
+@endforeach
+
+{{-- DOKUMEN DAN PROGRAM KOLABORASI --}}
 <section class="kerjasama-section pt-3" id="daftar-kerjasama">
   <div class="container">
     <div class="kerjasama-section-heading">
       <span class="kerjasama-eyebrow">
-        <i class="bi bi-file-earmark-check"></i> Data Kerjasama
+        <i class="bi bi-file-earmark-check"></i> Dokumen &amp; Kolaborasi
       </span>
-      <h2>Program Kerjasama</h2>
-      <p>Daftar resmi kerjasama yang dijalankan bersama mitra industri, institusi, dan pemerintahan.</p>
+      <h2>Dokumen &amp; Program Kolaborasi</h2>
+      <p>Dokumen dan kegiatan kolaborasi penerbitan, distribusi buku, serta literasi bersama jejaring penerbit.</p>
     </div>
 
     <div class="kerjasama-table-container">
-      {{-- TABS FILTER JENIS KERJASAMA --}}
+      {{-- FILTER BERDASARKAN KATEGORI JEJARING --}}
       <div class="kerjasama-tabs-nav" role="tablist">
         <button type="button" class="kerjasama-tab-btn active" data-filter="all" onclick="filterKerjasama('all', this)">
-          <span>Semua Kerjasama</span>
+          <span>Semua Kolaborasi</span>
           <span class="badge rounded-pill bg-light text-dark">{{ $agreements->count() }}</span>
         </button>
-        @foreach($agreementTypes as $type)
-          <button type="button" class="kerjasama-tab-btn" data-filter="{{ strtolower($type) }}" onclick="filterKerjasama('{{ strtolower($type) }}', this)">
-            <span>{{ $type }}</span>
-            <span class="badge rounded-pill bg-light text-dark">{{ $agreementCounts->get($type, 0) }}</span>
-          </button>
+        @foreach($partnerCategories as $category => $categoryLabel)
+          @if($agreementCounts->get($category, 0) > 0)
+            <button type="button" class="kerjasama-tab-btn" data-filter="{{ $category }}" onclick="filterKerjasama('{{ $category }}', this)">
+              <span>{{ $categoryLabel }}</span>
+              <span class="badge rounded-pill bg-light text-dark">{{ $agreementCounts->get($category, 0) }}</span>
+            </button>
+          @endif
         @endforeach
       </div>
 
@@ -380,15 +402,15 @@
             <option value="50">50</option>
             <option value="100" selected>Semua</option>
           </select>
-          <span>entries per page</span>
+          <span>baris per halaman</span>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <label class="mb-0 fw-semibold">Search:</label>
+          <label class="mb-0 fw-semibold">Cari:</label>
           <input type="search"
                  class="form-control form-control-sm"
                  id="kerjasamaSearchInput"
                  style="width: 220px;"
-                 placeholder="Cari mitra, judul, no..."
+                 placeholder="Cari mitra, kolaborasi, nomor..."
                  oninput="applyKerjasamaFilters()">
         </div>
       </div>
@@ -400,23 +422,23 @@
             <thead>
               <tr>
                 <th style="width: 60px;">No</th>
-                <th style="width: 90px;">Jenis</th>
+                <th style="width: 90px;">Dokumen</th>
                 <th>Nama Mitra</th>
-                <th>Judul Kerjasama</th>
-                <th>Nomor Dokumen</th>
-                <th>Masa Berlaku</th>
+                <th>Bentuk Kolaborasi</th>
+                <th>Referensi Dokumen</th>
+                <th>Periode</th>
                 <th>Ruang Lingkup</th>
               </tr>
             </thead>
             <tbody id="kerjasamaTableBody">
               @forelse($agreements as $index => $item)
                 <tr class="kerjasama-row"
-                    data-jenis="{{ strtolower($item->jenis) }}"
-                    data-search="{{ strtolower($item->partner->nama . ' ' . $item->judul . ' ' . $item->nomor . ' ' . $item->deskripsi . ' ' . $item->jenis) }}">
+                    data-kategori="{{ $item->partner->kategori }}"
+                    data-search="{{ strtolower($item->partner->nama . ' ' . $item->judul . ' ' . $item->nomor . ' ' . $item->deskripsi . ' ' . $item->jenis . ' ' . $item->partner->kategori_label) }}">
                   <td class="row-number fw-semibold">{{ $index + 1 }}</td>
                   <td>
-                    <span class="badge rounded-pill text-bg-success px-2 py-1" style="font-size: 11px;">
-                      {{ $item->jenis }}
+                    <span class="badge rounded-pill text-bg-secondary px-2 py-1" style="font-size: 11px;">
+                      {{ $item->jenis_label }}
                     </span>
                   </td>
                   <td class="fw-semibold text-dark">{{ $item->partner->nama }}</td>
@@ -444,14 +466,14 @@
                 <tr id="emptyInitialRow">
                   <td colspan="7" class="text-center py-4 text-muted">
                     <i class="bi bi-folder2-open me-2 fs-5 align-middle"></i>
-                    Belum ada data kerjasama yang dipublikasikan.
+                    Belum ada dokumen atau program kolaborasi yang dipublikasikan.
                   </td>
                 </tr>
               @endforelse
               <tr id="noResultsRow" class="d-none">
                 <td colspan="7" class="text-center py-4 text-muted">
                   <i class="bi bi-search me-2 fs-5 align-middle"></i>
-                  Tidak ada data kerjasama yang sesuai dengan pencarian.
+                  Tidak ada kolaborasi yang sesuai dengan pencarian.
                 </td>
               </tr>
             </tbody>
@@ -473,10 +495,10 @@
 
 @push('scripts')
 <script>
-  let currentKerjasamaType = 'all';
+  let currentPartnerCategory = 'all';
 
-  function filterKerjasama(type, btn) {
-    currentKerjasamaType = type;
+  function filterKerjasama(category, btn) {
+    currentPartnerCategory = category;
     document.querySelectorAll('.kerjasama-tab-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     applyKerjasamaFilters();
@@ -491,13 +513,13 @@
     let visibleCount = 0;
 
     rows.forEach(row => {
-      const rowJenis = row.getAttribute('data-jenis');
+      const rowCategory = row.getAttribute('data-kategori');
       const rowSearch = row.getAttribute('data-search') || '';
 
-      const matchType = (currentKerjasamaType === 'all') || (rowJenis === currentKerjasamaType);
+      const matchCategory = (currentPartnerCategory === 'all') || (rowCategory === currentPartnerCategory);
       const matchSearch = !searchVal || rowSearch.includes(searchVal);
 
-      if (matchType && matchSearch) {
+      if (matchCategory && matchSearch) {
         matchedCount++;
         if (visibleCount < limitVal) {
           row.classList.remove('d-none');

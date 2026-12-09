@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Mitra</h1>
+    <h1>Tambah Mitra &amp; Jejaring</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra &amp; Jejaring</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -42,8 +42,21 @@
                         <input type="text" id="nama" name="nama"
                                class="form-control @error('nama') is-invalid @enderror"
                                value="{{ old('nama') }}"
-                               placeholder="Contoh: Google Scholar / Perpustakaan Nasional" required>
+                               placeholder="Nama organisasi, afiliasi, atau platform" required>
                         @error('nama')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="kategori" class="form-label fw-semibold">Kategori Hubungan <span class="text-danger">*</span></label>
+                        <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
+                            @foreach(\App\Models\Partner::CATEGORIES as $value => $label)
+                                <option value="{{ $value }}" {{ old('kategori', 'jejaring') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <div class="form-text">Pilih “Mitra Kerja Sama” hanya jika hubungan kerja sama sudah terkonfirmasi.</div>
+                        @error('kategori')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
@@ -83,7 +96,7 @@
                                 <input class="form-check-input" type="checkbox" id="aktif" name="aktif" value="1"
                                        {{ old('aktif', '1') ? 'checked' : '' }}>
                                 <label class="form-check-label fw-semibold" for="aktif">
-                                    Aktifkan (tampil di homepage)
+                                    Aktifkan (tampil pada halaman Mitra &amp; Jejaring)
                                 </label>
                             </div>
                         </div>

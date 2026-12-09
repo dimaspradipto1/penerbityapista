@@ -38,9 +38,9 @@ class PartnerAgreementRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'jenis.required' => 'Jenis dokumen wajib dipilih.',
-            'jenis.in' => 'Jenis dokumen harus MOU, MOA, atau IA.',
-            'judul.required' => 'Judul kerjasama wajib diisi.',
+            'jenis.required' => 'Jenis dokumen kerja sama wajib dipilih.',
+            'jenis.in' => 'Jenis dokumen kerja sama yang dipilih tidak valid.',
+            'judul.required' => 'Bentuk kolaborasi wajib diisi.',
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
             'file.mimes' => 'Dokumen kerjasama harus berupa PDF.',
             'file.max' => 'Ukuran dokumen maksimal 20 MB.',

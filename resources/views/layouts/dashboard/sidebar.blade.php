@@ -175,7 +175,7 @@
                   </li>
                   <li>
                       <a href="{{ route('partner.index') }}" class="{{ Route::is('partner.*') ? 'active' : '' }}">
-                          <i class="bi bi-buildings"></i><span>Mitra &amp; Institusi</span>
+                          <i class="bi bi-buildings"></i><span>Mitra &amp; Jejaring</span>
                       </a>
                   </li>
                   @if($isAdmin)

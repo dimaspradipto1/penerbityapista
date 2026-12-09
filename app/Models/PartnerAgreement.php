@@ -9,6 +9,12 @@ class PartnerAgreement extends Model
 {
     public const TYPES = ['MOU', 'MOA', 'IA'];
 
+    public const TYPE_LABELS = [
+        'MOU' => 'MoU — Nota Kesepahaman',
+        'MOA' => 'MoA — Nota Kesepakatan Kerja Sama',
+        'IA' => 'IA — Dokumen Implementasi',
+    ];
+
     protected $fillable = [
         'partner_id',
         'jenis',
@@ -32,5 +38,10 @@ class PartnerAgreement extends Model
     public function partner(): BelongsTo
     {
         return $this->belongsTo(Partner::class);
+    }
+
+    public function getJenisLabelAttribute(): string
+    {
+        return self::TYPE_LABELS[$this->jenis] ?? $this->jenis;
     }
 }

@@ -50,7 +50,7 @@
         <nav>
             <ol class="breadcrumb mb-0">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra Kerjasama</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra &amp; Jejaring</a></li>
                 <li class="breadcrumb-item active">Kampus Berdampak</li>
             </ol>
         </nav>

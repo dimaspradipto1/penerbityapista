@@ -28,6 +28,7 @@ class PartnerController extends Controller
 
         $partner = Partner::create([
             'nama' => $request->nama,
+            'kategori' => $request->kategori,
             'logo' => $path,
             'urutan' => $request->urutan ?? 0,
             'aktif' => $request->has('aktif') ? true : false,
@@ -44,9 +45,9 @@ class PartnerController extends Controller
                 'urutan' => 0,
                 'aktif' => $request->has('perjanjian_aktif') ? true : false,
             ]);
-            alert()->success('Berhasil!', 'Mitra dan dokumen perjanjian kerjasama berhasil ditambahkan.');
+            alert()->success('Berhasil!', 'Mitra dan dokumen kolaborasi berhasil ditambahkan.');
         } else {
-            alert()->success('Berhasil!', 'Mitra kerjasama berhasil ditambahkan.');
+            alert()->success('Berhasil!', 'Data mitra atau jejaring berhasil ditambahkan.');
         }
 
         return redirect()->route('partner.index');
@@ -65,6 +66,7 @@ class PartnerController extends Controller
     {
         $data = [
             'nama' => $request->nama,
+            'kategori' => $request->kategori,
             'urutan' => $request->urutan ?? 0,
             'aktif' => $request->has('aktif') ? true : false,
         ];
@@ -76,7 +78,7 @@ class PartnerController extends Controller
 
         $partner->update($data);
 
-        alert()->success('Berhasil!', 'Data Mitra berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Data mitra atau jejaring berhasil diperbarui.');
 
         return redirect()->route('partner.index');
     }

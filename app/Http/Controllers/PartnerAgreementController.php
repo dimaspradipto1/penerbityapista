@@ -34,7 +34,7 @@ class PartnerAgreementController extends Controller
 
         $partner->agreements()->create($data);
 
-        alert()->success('Berhasil!', 'Data kerjasama berhasil ditambahkan.');
+        alert()->success('Berhasil!', 'Dokumen atau kolaborasi berhasil ditambahkan.');
 
         return redirect()->route('partner.agreements.index', $partner);
     }
@@ -53,7 +53,7 @@ class PartnerAgreementController extends Controller
 
         $agreement->update($data);
 
-        alert()->success('Berhasil!', 'Data kerjasama berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Dokumen atau kolaborasi berhasil diperbarui.');
 
         return redirect()->route('partner.agreements.index', $partner);
     }
@@ -69,7 +69,7 @@ class PartnerAgreementController extends Controller
             Storage::disk('public')->delete($filePath);
         }
 
-        alert()->success('Berhasil!', 'Data kerjasama berhasil dihapus.');
+        alert()->success('Berhasil!', 'Dokumen atau kolaborasi berhasil dihapus.');
 
         return redirect()->route('partner.agreements.index', $partner);
     }

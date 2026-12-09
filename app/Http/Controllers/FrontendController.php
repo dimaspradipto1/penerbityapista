@@ -284,16 +284,18 @@ class FrontendController extends Controller
             ->orderByDesc('tanggal_mulai')
             ->get();
 
-        $agreementsByType = $agreements->groupBy('jenis');
-        $agreementCounts = $agreements->countBy('jenis');
-        $agreementTypes = PartnerAgreement::TYPES;
+        $partnersByCategory = $partners->groupBy(fn ($partner) => $partner->kategori ?: 'jejaring');
+        $partnerCounts = $partners->countBy(fn ($partner) => $partner->kategori ?: 'jejaring');
+        $agreementCounts = $agreements->countBy(fn ($agreement) => $agreement->partner->kategori ?: 'jejaring');
+        $partnerCategories = Partner::CATEGORIES;
 
         return view('layouts.frontend.kerjasama', compact(
             'partners',
+            'partnersByCategory',
+            'partnerCounts',
             'agreements',
-            'agreementsByType',
             'agreementCounts',
-            'agreementTypes'
+            'partnerCategories'
         ));
     }
 

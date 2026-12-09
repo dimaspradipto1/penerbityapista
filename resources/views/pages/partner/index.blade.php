@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Mitra</h1>
+    <h1>Mitra &amp; Jejaring Penerbit</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">Mitra</li>
+            <li class="breadcrumb-item active">Mitra &amp; Jejaring</li>
         </ol>
     </nav>
 </div>
@@ -14,7 +14,7 @@
 <div class="card shadow-sm">
     <div class="card-header d-flex align-items-center justify-content-between py-3">
         <h5 class="mb-0 fw-semibold">
-            <i class="bi bi-building me-2 text-primary"></i>Daftar Mitra
+            <i class="bi bi-building me-2 text-primary"></i>Daftar Mitra &amp; Jejaring
         </h5>
         <a href="{{ route('partner.create') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1"></i> Tambah Mitra
@@ -23,7 +23,7 @@
     <div class="card-body pt-3">
         <div class="alert alert-info alert-dismissible fade show mb-3" role="alert">
             <i class="bi bi-info-circle-fill me-2"></i>
-            <strong>Tips:</strong> Logo bersifat opsional saat pertama kali ditambahkan — bisa diisi belakangan lewat menu Edit.
+            <strong>Tips:</strong> Bedakan mitra kerja sama yang terkonfirmasi dari afiliasi, layanan, dan platform. Logo opsional dan dapat ditambahkan nanti.
             Format logo disarankan PNG transparan.
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>

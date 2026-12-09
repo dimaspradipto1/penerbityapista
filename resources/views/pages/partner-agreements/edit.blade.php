@@ -2,13 +2,13 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Edit Kerjasama</h1>
+    <h1>Edit Dokumen &amp; Kolaborasi</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra Kerjasama</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('partner.index') }}">Mitra &amp; Jejaring</a></li>
             <li class="breadcrumb-item"><a href="{{ route('partner.agreements.index', $partner) }}">{{ $partner->nama }}</a></li>
-            <li class="breadcrumb-item active">Edit Kerjasama</li>
+            <li class="breadcrumb-item active">Edit Kolaborasi</li>
         </ol>
     </nav>
 </div>

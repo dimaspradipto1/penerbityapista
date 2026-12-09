@@ -32,6 +32,7 @@ class PartnerDataTable extends DataTable
                 return '<span class="text-muted small">Belum ada logo</span>';
             })
             ->addColumn('nama', fn ($p) => e($p->nama))
+            ->addColumn('kategori', fn ($p) => '<span class="badge bg-success-subtle text-success border">'.e($p->kategori_label).'</span>')
             ->addColumn('urutan', fn ($p) => '<span class="badge bg-secondary">'.$p->urutan.'</span>')
             ->addColumn('aktif', function ($p) {
                 return $p->aktif
@@ -62,7 +63,7 @@ class PartnerDataTable extends DataTable
                 return $btn;
             })
             ->setRowId('DT_RowIndex')
-            ->rawColumns(['logo', 'nama', 'urutan', 'aktif', 'action']);
+            ->rawColumns(['logo', 'nama', 'kategori', 'urutan', 'aktif', 'action']);
     }
 
     /**
@@ -71,7 +72,7 @@ class PartnerDataTable extends DataTable
     public function query(Partner $model): QueryBuilder
     {
         return $model->newQuery()
-            ->select(['id', 'nama', 'logo', 'urutan', 'aktif'])
+            ->select(['id', 'nama', 'kategori', 'logo', 'urutan', 'aktif'])
             ->orderBy('urutan');
     }
 
@@ -81,7 +82,7 @@ class PartnerDataTable extends DataTable
             ->setTableId('partner-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(3)
+            ->orderBy(4)
             ->selectStyleSingle()
             ->buttons([
                 Button::make('excel'),
@@ -98,6 +99,7 @@ class PartnerDataTable extends DataTable
             Column::make('DT_RowIndex')->title('No')->width('5%')->addClass('text-center')->searchable(false)->orderable(false),
             Column::computed('logo')->title('Logo')->width('15%')->addClass('text-center')->exportable(false)->printable(false),
             Column::make('nama')->title('Nama Mitra'),
+            Column::computed('kategori')->title('Kategori')->width('20%')->addClass('text-center'),
             Column::make('urutan')->title('Urutan')->width('8%')->addClass('text-center'),
             Column::make('aktif')->title('Status')->width('10%')->addClass('text-center'),
             Column::computed('action')->title('Aksi')->exportable(false)->printable(false)->width('20%')->addClass('text-center'),
