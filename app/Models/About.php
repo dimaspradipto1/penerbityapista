@@ -178,50 +178,35 @@ class About extends Model
             $baseName = basename($cleanPath);
             $subPath = str_contains($cleanPath, '/') ? $cleanPath : ('visi-misi/' . $cleanPath);
 
-            // 1. Cek di public/assets/img/ (jika tersalin langsung ke folder assets)
+            // 1. Cek langsung di public root (uploads/visi-misi/... atau assets/...)
+            if (file_exists(public_path($cleanPath)) && is_file(public_path($cleanPath))) {
+                $ver = filemtime(public_path($cleanPath));
+                return asset($cleanPath) . '?v=' . $ver;
+            }
+
+            // 2. Cek di public/assets/img/ (jika tersalin langsung ke folder assets)
             if (file_exists(public_path('assets/img/' . $baseName))) {
                 $ver = filemtime(public_path('assets/img/' . $baseName));
                 return asset('assets/img/' . $baseName) . '?v=' . $ver;
             }
 
-            // 2. Cek di public/storage/ (jika symlink aktif)
-            if (file_exists(public_path('storage/' . $subPath))) {
-                $ver = filemtime(public_path('storage/' . $subPath));
-                return asset('storage/' . $subPath) . '?v=' . $ver;
-            }
-            if (file_exists(public_path('storage/' . $cleanPath))) {
-                $ver = filemtime(public_path('storage/' . $cleanPath));
-                return asset('storage/' . $cleanPath) . '?v=' . $ver;
-            }
-
-            // 3. Cek di Storage disk public (melalui storage fallback route di web.php)
+            // 3. Cek di Storage disk public (melalui route /media-buku agar aman di cPanel tanpa symlink)
             try {
                 if (\Illuminate\Support\Facades\Storage::disk('public')->exists($subPath)) {
-                    return asset('storage/' . $subPath) . '?v=' . time();
+                    return route('book.media', ['path' => $subPath]) . '?v=' . time();
                 }
                 if (\Illuminate\Support\Facades\Storage::disk('public')->exists($cleanPath)) {
-                    return asset('storage/' . $cleanPath) . '?v=' . time();
+                    return route('book.media', ['path' => $cleanPath]) . '?v=' . time();
                 }
             } catch (\Throwable $e) {}
-
-            // 4. Cek di public root
-            if (file_exists(public_path($cleanPath))) {
-                $ver = filemtime(public_path($cleanPath));
-                return asset($cleanPath) . '?v=' . $ver;
-            }
         }
 
-        // Default background gambar Visi Misi resmi Penerbit Yapista Ibnu Sina (bersih tanpa teks)
-        if (file_exists(public_path('assets/img/visimisi-campus-clean-bg.jpg'))) {
-            $ver = filemtime(public_path('assets/img/visimisi-campus-clean-bg.jpg'));
-            return asset('assets/img/visimisi-campus-clean-bg.jpg') . '?v=' . $ver;
-        }
-        if (file_exists(public_path('assets/img/visimisi-default-bg.jpg'))) {
-            $ver = filemtime(public_path('assets/img/visimisi-default-bg.jpg'));
-            return asset('assets/img/visimisi-default-bg.jpg') . '?v=' . $ver;
+        // Fallback default yang dijamin ada
+        if (file_exists(public_path('frontend/img/gedung-uis.jpg'))) {
+            return asset('frontend/img/gedung-uis.jpg');
         }
 
-        return asset('assets/img/visimisi-campus-clean-bg.jpg');
+        return asset('assets/img/logoyapista.png');
     }
 
     /**
