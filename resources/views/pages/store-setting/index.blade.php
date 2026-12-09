@@ -6,7 +6,7 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-            <li class="breadcrumb-item">Katalog Buku</li>
+            <li class="breadcrumb-item">Buku</li>
             <li class="breadcrumb-item active">Pengaturan Toko</li>
         </ol>
     </nav>

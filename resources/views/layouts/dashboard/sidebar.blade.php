@@ -91,7 +91,7 @@
           <!-- 4. Katalog Buku & E-Commerce (Sesuai Dropdown Katalog Buku di Frontend) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? '' : 'collapsed' }}" data-bs-target="#katalog-buku-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-book-half"></i><span>Katalog Buku</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-book-half"></i><span>Buku</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="katalog-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
