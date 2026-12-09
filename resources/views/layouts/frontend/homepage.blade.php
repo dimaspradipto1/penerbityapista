@@ -11,12 +11,8 @@
   #uisHomeLayout { display: flex; flex-direction: column; }
   #uisHomeLayout > section { width: 100%; }
 @foreach($homeLayoutSections as $sectionKey => $sectionRow)
-  #uisHomeLayout > section#{{ $sectionKey }} { order: {{ (int) ($sectionRow['order'] ?? 1) + 2 }};{{ empty($sectionRow['visible']) ? ' display: none !important;' : '' }} }
+  #uisHomeLayout > section#{{ $sectionKey }} { order: {{ (int) ($sectionRow['order'] ?? 1) }};{{ empty($sectionRow['visible']) ? ' display: none !important;' : '' }} }
 @endforeach
-  #uisHomeLayout > section#hero-banner { order: 0 !important; }
-  #uisHomeLayout > section#layanan-terkait { order: 1 !important; }
-  #uisHomeLayout > section#katalog-buku-beranda { order: 2 !important; }
-  #uisHomeLayout > section#mitra { order: {{ (int) ($homeLayoutSections['berita']['order'] ?? 8) + 2 }} !important; display: block !important; }
 </style>
 <div id="uisHomeLayout">
 @php
@@ -308,7 +304,7 @@
      SECTION KATALOG BUKU UNGGULAN — PENERBIT YAPISTA IBNU SINA
 ═══════════════════════════════════════════════ -->
 @if(isset($featuredBooks) && $featuredBooks->count() > 0)
-<section class="py-5" id="katalog-buku-beranda" style="order: 2; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+<section class="py-5" id="katalog-buku-beranda" style="background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
   <div class="container">
     <div class="row align-items-end justify-content-between g-3 mb-4">
       <div class="col-lg-6">
@@ -847,7 +843,7 @@
 @php
   $keunggulanOrder = (int) ($homeLayoutSections['keunggulan']['order'] ?? 5) + 2;
 @endphp
-<section class="py-5" id="tanda-anggota-ikapi" style="order: {{ $keunggulanOrder }}; background: #ffffff; border-top: 1px solid #eef2f6;">
+<section class="py-5" id="tanda-anggota-ikapi" style="background: #ffffff; border-top: 1px solid #eef2f6;">
   <div class="container py-2">
     <div class="text-center mb-4" data-aos="fade-up">
       <h2 class="fw-bold mb-2" style="color: #046B26; font-size: clamp(1.7rem, 3vw, 2.3rem);">
@@ -1551,7 +1547,7 @@
   }
 </style>
 
-<section class="yp-alur-section py-5" id="alur-penerbitan" style="order: {{ $beritaOrder }};">
+<section class="yp-alur-section py-5" id="alur-penerbitan">
   <div class="container py-3">
     <div class="row g-4 g-lg-5 align-items-start">
       <!-- Kolom Kiri: Headline + Ringkasan Langkah + CTA (Acuan Desain Roadmap) -->
@@ -1716,7 +1712,6 @@
 {{-- PAKET PENERBITAN (TEPAT DI BAWAH ALUR PENERBITAN, DI ATAS BERITA) --}}
 @include('layouts.frontend.components.paket-penerbitan-section', [
     'pakets' => $paketPenerbitans ?? collect(),
-    'orderStyle' => 'order: ' . $beritaOrder . ';',
 ])
 
 <!-- ═══════════════════════════════════════════════

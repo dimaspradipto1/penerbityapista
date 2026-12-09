@@ -21,14 +21,18 @@ class TampilanConfig
     {
         return [
             'hero-banner' => ['label' => 'Banner Hero (Slider)', 'icon' => 'bi-images'],
+            'layanan-terkait' => ['label' => 'Buku Terbaru (Carousel)', 'icon' => 'bi-book-half'],
+            'katalog-buku-beranda' => ['label' => 'Katalog Buku Unggulan', 'icon' => 'bi-shop'],
             'profil-singkat' => ['label' => 'Profil Penerbit & Video', 'icon' => 'bi-building'],
-            'keunggulan' => ['label' => 'Keunggulan Penerbit', 'icon' => 'bi-patch-check'],
+            'keunggulan' => ['label' => 'Mengapa Memilih Penerbit Yapista', 'icon' => 'bi-patch-check'],
+            'tanda-anggota-ikapi' => ['label' => 'Tanda Anggota IKAPI', 'icon' => 'bi-award'],
             'organisasi-mahasiswa' => ['label' => 'Organisasi & Komunitas', 'icon' => 'bi-people'],
             'media-sosial' => ['label' => 'Media Sosial', 'icon' => 'bi-instagram'],
-            'berita' => ['label' => 'Berita Terkini', 'icon' => 'bi-newspaper'],
-            'alumni' => ['label' => 'Review Pembaca & Penulis', 'icon' => 'bi-chat-square-quote'],
-            'layanan-terkait' => ['label' => 'Layanan Terkait', 'icon' => 'bi-grid'],
-            'mitra' => ['label' => 'Mitra Kerjasama', 'icon' => 'bi-diagram-3'],
+            'alur-penerbitan' => ['label' => 'Alur Penerbitan', 'icon' => 'bi-diagram-2'],
+            'paket-penerbitan' => ['label' => 'Paket Penerbitan', 'icon' => 'bi-stars'],
+            'berita' => ['label' => 'Berita, Pengumuman & Agenda', 'icon' => 'bi-newspaper'],
+            'mitra' => ['label' => 'Mitra', 'icon' => 'bi-diagram-3'],
+            'alumni' => ['label' => 'Review Pembeli', 'icon' => 'bi-chat-square-quote'],
             'faq' => ['label' => 'Tanya Jawab (FAQ)', 'icon' => 'bi-question-circle'],
         ];
     }
