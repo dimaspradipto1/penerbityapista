@@ -24,6 +24,8 @@ class Order extends Model
         'kurir_ekspedisi',
         'ongkir',
         'subtotal',
+        'ppn_rate',
+        'ppn_amount',
         'total',
         'catatan',
         'bukti_transfer',
@@ -37,6 +39,8 @@ class Order extends Model
     protected $casts = [
         'ongkir' => 'integer',
         'subtotal' => 'integer',
+        'ppn_rate' => 'float',
+        'ppn_amount' => 'integer',
         'total' => 'integer',
         'paid_at' => 'datetime',
         'expired_at' => 'datetime',
@@ -108,5 +112,10 @@ class Order extends Model
     public function isPaidOrCompleted(): bool
     {
         return in_array($this->status, ['diproses', 'dikirim', 'selesai'], true);
+    }
+
+    public function getPpnRateLabelAttribute(): string
+    {
+        return rtrim(rtrim(number_format((float) $this->ppn_rate, 2, ',', '.'), '0'), ',');
     }
 }

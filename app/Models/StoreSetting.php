@@ -24,6 +24,8 @@ class StoreSetting extends Model
         'pickup_address',
         'local_courier_name',
         'local_courier_fee',
+        'ppn_is_active',
+        'ppn_rate',
         'payment_deadline_hours',
         'wholesale_min_qty',
         'wholesale_note',
@@ -31,6 +33,8 @@ class StoreSetting extends Model
 
     protected $casts = [
         'local_courier_fee' => 'integer',
+        'ppn_is_active' => 'boolean',
+        'ppn_rate' => 'float',
         'payment_deadline_hours' => 'integer',
         'wholesale_min_qty' => 'integer',
     ];
@@ -47,6 +51,8 @@ class StoreSetting extends Model
                 'pickup_address' => 'Jl. Teuku Umar, Lubuk Baja, Kota Batam, Kepulauan Riau',
                 'local_courier_name' => 'Kurir Lokal Batam',
                 'local_courier_fee' => 15000,
+                'ppn_is_active' => false,
+                'ppn_rate' => 11.0,
                 'payment_deadline_hours' => 24,
                 'wholesale_min_qty' => 20,
                 'wholesale_note' => 'Butuh pembelian >20 eksemplar untuk kelas, prodi, atau perpustakaan? Hubungi Admin untuk penawaran khusus.',
@@ -72,5 +78,19 @@ class StoreSetting extends Model
         }
 
         return route('book.media', ['path' => $clean]);
+    }
+
+    public function calculatePpn(int $subtotal): int
+    {
+        if (! $this->ppn_is_active || (float) $this->ppn_rate <= 0) {
+            return 0;
+        }
+
+        return (int) round($subtotal * ((float) $this->ppn_rate / 100));
+    }
+
+    public function getPpnRateLabelAttribute(): string
+    {
+        return rtrim(rtrim(number_format((float) $this->ppn_rate, 2, ',', '.'), '0'), ',');
     }
 }
