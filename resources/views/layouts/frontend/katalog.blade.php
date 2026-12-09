@@ -11,6 +11,9 @@
     color: #fff;
     padding: 48px 0 40px;
   }
+  .yp-catalog-hero h1 {
+    color: #ffffff !important;
+  }
   .yp-book-card {
     background: #fff;
     border: 1px solid #e2e8f0;
@@ -100,7 +103,7 @@
         <span class="badge rounded-pill mb-2 px-3 py-2" style="background: rgba(254, 216, 2, 0.2); color: #FED802; font-weight: 700;">
           <i class="bi bi-patch-check-fill me-1"></i> Anggota IKAPI Kepri No. 014/KEPRI/2024
         </span>
-        <h1 class="fw-bold mb-2" style="font-size: clamp(1.65rem, 3vw, 2.35rem);">Katalog Buku &amp; E-Book</h1>
+        <h1 class="fw-bold mb-2 text-white" style="font-size: clamp(1.65rem, 3vw, 2.35rem); color: #ffffff !important;">Katalog Buku &amp; E-Book</h1>
         <p class="mb-0 opacity-90">Temukan buku ajar, buku referensi, monograf, dan book chapter ber-ISBN resmi terbitan Penerbit Yapista Ibnu Sina.</p>
       </div>
       <div class="col-lg-5">
