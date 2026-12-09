@@ -21,15 +21,7 @@ class UnduhanDataTable extends DataTable
             ->addIndexColumn()
             ->addColumn('DT_RowIndex', '')
             ->addColumn('judul', fn ($u) => '<span class="fw-semibold text-dark">'.e($u->judul).'</span>')
-            ->addColumn('kategori', function ($u) {
-                return match ($u->kategori) {
-                    'image' => '<span class="badge" style="background:#047857; color:#fff"><i class="bi bi-image me-1"></i>Image</span>',
-                    'video' => '<span class="badge bg-primary"><i class="bi bi-camera-video me-1"></i>Video</span>',
-                    'audio' => '<span class="badge bg-warning text-dark"><i class="bi bi-music-note-beamed me-1"></i>Audio</span>',
-                    'template' => '<span class="badge" style="background:#7c3aed; color:#fff"><i class="bi bi-brush me-1"></i>Template</span>',
-                    default => '<span class="badge bg-secondary">'.e(ucfirst($u->kategori)).'</span>',
-                };
-            })
+            ->addColumn('kategori', fn () => '<span class="badge bg-success"><i class="bi bi-file-earmark-text me-1"></i>Naskah</span>')
             ->addColumn('file_info', function ($u) {
                 $source = $u->file_path
                     ? '<span class="badge bg-info-subtle text-primary border me-1">File Upload</span>'
@@ -89,6 +81,7 @@ class UnduhanDataTable extends DataTable
     {
         return $model->newQuery()
             ->select(['id', 'judul', 'kategori', 'file_path', 'file_url', 'file_size', 'deskripsi', 'urutan', 'is_active'])
+            ->where('kategori', 'naskah')
             ->orderBy('kategori')
             ->orderBy('urutan');
     }

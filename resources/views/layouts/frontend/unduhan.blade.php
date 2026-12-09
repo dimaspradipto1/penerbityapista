@@ -1,8 +1,8 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Downloads & Unduhan Berkas Media — Penerbit Yapista Ibnu Sina')
-@section('meta_description', 'Pusat unduhan berkas resmi, logo universitas, aset grafis, video promosi, jingle mars, dan dokumen template resmi Penerbit Yapista Ibnu Sina.')
-@section('meta_keywords', 'unduhan penerbit yapista ibnu sina, logo penerbit yapista ibnu sina, template penerbit yapista ibnu sina, mars penerbit yapista ibnu sina, audio penerbit yapista ibnu sina, aset media universitas')
+@section('title', 'Unduhan Naskah — Penerbit Yapista Ibnu Sina')
+@section('meta_description', 'Unduh panduan dan dokumen naskah untuk penerbitan buku di Penerbit Yapista Ibnu Sina.')
+@section('meta_keywords', 'unduhan naskah, dokumen naskah, penerbit yapista ibnu sina')
 
 @section('content')
 @php
@@ -76,41 +76,6 @@
     color: #0f172a;
     margin-bottom: 24px;
     letter-spacing: -0.5px;
-  }
-
-  .downloads-tabs {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-
-  .downloads-tab-btn {
-    border: none;
-    background: transparent;
-    color: #334155;
-    font-weight: 700;
-    font-size: 15px;
-    padding: 10px 26px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-  }
-
-  .downloads-tab-btn:hover {
-    color: #16a34a;
-    background: #f1f5f9;
-  }
-
-  .downloads-tab-btn.active {
-    background: #34a853;
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(52, 168, 83, 0.35);
   }
 
   /* Table Style */
@@ -201,23 +166,7 @@
       <div class="downloads-top-accent"></div>
       
       <div class="downloads-card-header">
-        <h2 class="downloads-title">Downloads</h2>
-        
-        <!-- Category Tabs -->
-        <div class="downloads-tabs">
-          <button type="button" class="downloads-tab-btn {{ ($selectedCat ?? 'image') === 'image' ? 'active' : '' }}" onclick="filterCategory('image', this)">
-            <i class="bi bi-image"></i> Image
-          </button>
-          <button type="button" class="downloads-tab-btn {{ ($selectedCat ?? '') === 'video' ? 'active' : '' }}" onclick="filterCategory('video', this)">
-            <i class="bi bi-camera-video"></i> Video
-          </button>
-          <button type="button" class="downloads-tab-btn {{ ($selectedCat ?? '') === 'audio' ? 'active' : '' }}" onclick="filterCategory('audio', this)">
-            <i class="bi bi-music-note-beamed"></i> Audio
-          </button>
-          <button type="button" class="downloads-tab-btn {{ ($selectedCat ?? '') === 'template' ? 'active' : '' }}" onclick="filterCategory('template', this)">
-            <i class="bi bi-brush"></i> Template
-          </button>
-        </div>
+        <h2 class="downloads-title">Unduhan Naskah</h2>
       </div>
 
       <!-- Table Section -->
@@ -232,15 +181,10 @@
           <tbody id="downloadsTableBody">
             @php
               $activeItems = $unduhans ?? collect();
-              $initCat = $selectedCat ?? 'image';
             @endphp
 
             @forelse($activeItems as $item)
-              @php
-                $itemCat = strtolower($item->kategori);
-                $isMatch = ($itemCat === $initCat);
-              @endphp
-              <tr class="download-row category-{{ $itemCat }}" data-cat="{{ $itemCat }}" style="{{ $isMatch ? '' : 'display: none;' }}">
+              <tr>
                 <td class="text-start">
                   <span class="downloads-item-name">{{ $item->judul }}</span>
                   @if(!empty($item->file_size))
@@ -262,12 +206,6 @@
               </tr>
             @endforelse
 
-            <tr id="emptyCategoryRow" style="display: none;">
-              <td colspan="2" class="text-center py-5 text-muted">
-                <i class="bi bi-folder2-open fs-2 d-block mb-2 text-secondary"></i>
-                Tidak ada berkas unduhan pada kategori ini.
-              </td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -276,50 +214,4 @@
   </div>
 </div>
 
-<script>
-  function filterCategory(cat, btnElement) {
-    // Update active tab styling
-    document.querySelectorAll('.downloads-tab-btn').forEach(btn => btn.classList.remove('active'));
-    if (btnElement) {
-      btnElement.classList.add('active');
-    }
-
-    // Filter table rows
-    const rows = document.querySelectorAll('.download-row');
-    let visibleCount = 0;
-
-    rows.forEach(row => {
-      const rowCat = row.getAttribute('data-cat');
-      if (rowCat === cat) {
-        row.style.display = '';
-        visibleCount++;
-      } else {
-        row.style.display = 'none';
-      }
-    });
-
-    const emptyRow = document.getElementById('emptyCategoryRow');
-    if (emptyRow) {
-      emptyRow.style.display = (visibleCount === 0) ? '' : 'none';
-    }
-
-    // Update URL with slug without page reload
-    if (history.pushState) {
-      const newUrl = "{{ url('/unduhan') }}/" + cat;
-      window.history.replaceState({path: newUrl}, '', newUrl);
-    }
-  }
-
-  // Handle URL query on load if present
-  document.addEventListener('DOMContentLoaded', function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const catParam = urlParams.get('kategori');
-    if (catParam && ['image', 'video', 'audio', 'template'].includes(catParam.toLowerCase())) {
-      const targetBtn = Array.from(document.querySelectorAll('.downloads-tab-btn')).find(b => b.textContent.toLowerCase().includes(catParam.toLowerCase()));
-      if (targetBtn) {
-        filterCategory(catParam.toLowerCase(), targetBtn);
-      }
-    }
-  });
-</script>
 @endsection

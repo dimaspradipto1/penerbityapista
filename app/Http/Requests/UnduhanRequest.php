@@ -23,8 +23,8 @@ class UnduhanRequest extends FormRequest
     {
         return [
             'judul' => ['required', 'string', 'max:255'],
-            'kategori' => ['required', 'in:image,video,audio,template'],
-            'file' => ['nullable', 'file', 'max:102400'], // maks 100MB
+            'kategori' => ['required', 'in:naskah'],
+            'file' => ['nullable', 'file', 'mimes:pdf,doc,docx,odt,rtf', 'max:102400'],
             'file_url' => ['nullable', 'url', 'max:1000'],
             'file_size' => ['nullable', 'string', 'max:50'],
             'deskripsi' => ['nullable', 'string'],
@@ -39,8 +39,9 @@ class UnduhanRequest extends FormRequest
             'judul.required' => 'Judul item unduhan wajib diisi.',
             'judul.max' => 'Judul maksimal 255 karakter.',
             'kategori.required' => 'Kategori unduhan wajib dipilih.',
-            'kategori.in' => 'Pilihan kategori harus salah satu dari: Image, Video, Audio, atau Template.',
+            'kategori.in' => 'Kategori unduhan hanya boleh Naskah.',
             'file.file' => 'Berkas harus berupa file yang valid.',
+            'file.mimes' => 'Berkas naskah harus berformat PDF, DOC, DOCX, ODT, atau RTF.',
             'file.max' => 'Ukuran file maksimal 100 MB.',
             'file_url.url' => 'Format URL unduhan eksternal tidak valid.',
             'urutan.integer' => 'Urutan harus berupa angka.',

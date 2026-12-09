@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Edit Unduhan Dokumen Humas</h1>
+    <h1>Edit Unduhan Naskah</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('unduhan.index') }}">Unduhan Dokumen Humas</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('unduhan.index') }}">Unduhan Naskah</a></li>
             <li class="breadcrumb-item active">Edit</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-pencil-square me-2 text-warning"></i>Edit Berkas / Item Unduhan
+                    <i class="bi bi-pencil-square me-2 text-warning"></i>Edit Berkas Naskah
                 </h5>
             </div>
             <div class="card-body pt-4">
@@ -41,11 +41,11 @@
 
                     <!-- Judul Item -->
                     <div class="mb-3">
-                        <label for="judul" class="form-label fw-semibold">Nama / Judul Item <span class="text-danger">*</span></label>
+                        <label for="judul" class="form-label fw-semibold">Nama / Judul Naskah <span class="text-danger">*</span></label>
                         <input type="text" id="judul" name="judul"
                                class="form-control @error('judul') is-invalid @enderror"
                                value="{{ old('judul', $unduhan->judul) }}"
-                               placeholder="Contoh: Logo Resmi Penerbit Yapista Ibnu Sina (HD Vector)" required>
+                               placeholder="Contoh: Panduan Penulisan Naskah Buku" required>
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -53,30 +53,26 @@
 
                     <!-- Kategori -->
                     <div class="mb-3">
-                        <label for="kategori" class="form-label fw-semibold">Kategori Unduhan <span class="text-danger">*</span></label>
-                        <select id="kategori" name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
-                            <option value="image" {{ old('kategori', $unduhan->kategori) == 'image' ? 'selected' : '' }}>🖼️ Image (Logo, Banner, Poster, Foto Resmi)</option>
-                            <option value="video" {{ old('kategori', $unduhan->kategori) == 'video' ? 'selected' : '' }}>🎬 Video (Video Bumper, Teaser, Profil Kampus)</option>
-                            <option value="audio" {{ old('kategori', $unduhan->kategori) == 'audio' ? 'selected' : '' }}>🎵 Audio (Jingle, Mars, Hymne, Sound Effect)</option>
-                            <option value="template" {{ old('kategori', $unduhan->kategori) == 'template' ? 'selected' : '' }}>🖌️ Template (PPT, Frame Feed, Sertifikat, Dokumen)</option>
-                        </select>
+                        <input type="hidden" name="kategori" value="naskah">
+                        <label class="form-label fw-semibold">Kategori Unduhan</label>
+                        <div><span class="badge bg-success"><i class="bi bi-file-earmark-text me-1"></i>Naskah</span></div>
                         @error('kategori')
-                            <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="text-danger small">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <!-- Upload File Lokal -->
                     <div class="mb-3">
                         <label for="file" class="form-label fw-semibold">
-                            Ganti File Dokumen / Media
+                            Ganti File Naskah
                             <span class="badge bg-secondary fw-normal ms-1" style="font-size:10px">Opsional</span>
                         </label>
                         <input type="file" id="file" name="file"
                                class="form-control @error('file') is-invalid @enderror"
+                               accept=".pdf,.doc,.docx,.odt,.rtf"
                                onchange="detectFileInfo(this)">
                         <div class="form-text">
-                            <i class="bi bi-info-circle me-1"></i>
-                            Biarkan kosong jika tidak ingin mengganti file yang ada. Maks: 50 MB.
+                            <i class="bi bi-info-circle me-1"></i> Format naskah: PDF, DOC, DOCX, ODT, atau RTF. Biarkan kosong jika tidak ingin mengganti file. Maks: 100 MB.
                         </div>
                         @error('file')
                             <div class="invalid-feedback">{{ $message }}</div>

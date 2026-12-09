@@ -703,22 +703,19 @@ class FrontendController extends Controller
 
     public function unduhan(Request $request, $kategori = null)
     {
-        // Jika ada ?kategori=image, redirect 301 ke /unduhan/image
-        if ($request->has('kategori') && empty($kategori)) {
-            $cat = $request->query('kategori');
-
-            return redirect()->route('homepage.unduhan.kategori', $cat, 301);
+        if (($request->has('kategori') && empty($kategori)) || ($kategori !== null && $kategori !== 'naskah')) {
+            return redirect()->route('homepage.unduhan.kategori', 'naskah', 301);
         }
 
         $contact = Contact::first();
         $pmbSetting = PmbSetting::first();
-        $selectedCat = $kategori ?? $request->query('kategori', 'image');
         $unduhans = Unduhan::where('is_active', true)
+            ->where('kategori', 'naskah')
             ->orderBy('urutan')
             ->orderBy('id')
             ->get();
 
-        return view('layouts.frontend.unduhan', compact('unduhans', 'selectedCat', 'contact', 'pmbSetting'));
+        return view('layouts.frontend.unduhan', compact('unduhans', 'contact', 'pmbSetting'));
     }
 
     public function desainGrafis()

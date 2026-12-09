@@ -164,7 +164,7 @@
                   </li>
                   <li>
                       <a href="{{ route('unduhan.index') }}" class="{{ Route::is('unduhan.*') ? 'active' : '' }}">
-                          <i class="bi bi-cloud-download"></i><span>Unduhan Berkas Penerbit</span>
+                          <i class="bi bi-cloud-download"></i><span>Unduhan Naskah</span>
                       </a>
                   </li>
                   @endif

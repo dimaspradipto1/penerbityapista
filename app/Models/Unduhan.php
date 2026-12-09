@@ -13,6 +13,10 @@ class Unduhan extends Model
 
     protected $table = 'unduhans';
 
+    protected $attributes = [
+        'kategori' => 'naskah',
+    ];
+
     protected $fillable = [
         'judul',
         'kategori',
@@ -49,10 +53,7 @@ class Unduhan extends Model
     public function getCategoryIconAttribute(): string
     {
         return match ($this->kategori) {
-            'image' => 'bi-image',
-            'video' => 'bi-camera-video',
-            'audio' => 'bi-music-note-beamed',
-            'template' => 'bi-brush',
+            'naskah' => 'bi-file-earmark-text',
             default => 'bi-file-earmark-arrow-down',
         };
     }
