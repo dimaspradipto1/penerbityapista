@@ -141,13 +141,17 @@
           </li>
           @endif
 
-          @if($isAdmin)
-          <!-- 5. Untuk Penulis (Sesuai Dropdown Untuk Penulis di Frontend) -->
+          @if($isAdmin || $isPenulis)
+          <!-- 5. Untuk Penulis (100% Sesuai Urutan Dropdown Untuk Penulis di Frontend) -->
+          @php
+              $penulisNavActive = Route::is('paket-penerbitan.*') || Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('testimonial.*') || Route::is('partner.*') || Route::is('faq.*');
+          @endphp
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('paket-penerbitan.*') || Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ $penulisNavActive ? '' : 'collapsed' }}" data-bs-target="#penulis-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-feather"></i><span>Untuk Penulis</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="penulis-nav" class="nav-content collapse {{ Route::is('paket-penerbitan.*') || Route::is('template-dokumen.*') || Route::is('unduhan.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="penulis-nav" class="nav-content collapse {{ $penulisNavActive ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  @if($isAdmin)
                   <li>
                       <a href="{{ route('paket-penerbitan.index') }}" class="{{ Route::is('paket-penerbitan.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Paket Penerbitan</span>
@@ -163,16 +167,27 @@
                           <i class="bi bi-circle"></i><span>Unduhan Berkas Penerbit</span>
                       </a>
                   </li>
+                  @endif
+                  <li>
+                      <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Review</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('partner.index') }}" class="{{ Route::is('partner.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Mitra &amp; Institusi</span>
+                      </a>
+                  </li>
+                  @if($isAdmin)
                   <li>
                       <a href="{{ route('faq.index') }}" class="{{ Route::is('faq.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>FAQ Penerbitan</span>
                       </a>
                   </li>
+                  @endif
               </ul>
           </li>
-          @endif
 
-          @if($isAdmin || $isPenulis)
           <!-- 6. Informasi (Sesuai Dropdown Informasi di Frontend) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('news.*') || Route::is('pengumuman-agenda.*') ? '' : 'collapsed' }}" data-bs-target="#informasi-nav" data-bs-toggle="collapse" href="#">
@@ -195,22 +210,6 @@
                       </a>
                   </li>
               </ul>
-          </li>
-
-          <!-- 6B. Mitra (Tepat di Bawah Menu Informasi) -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('partner.*') ? '' : 'collapsed' }}" href="{{ route('partner.index') }}">
-                  <i class="bi bi-buildings"></i>
-                  <span>Mitra</span>
-              </a>
-          </li>
-
-          <!-- 6C. Review Pembeli -->
-          <li class="nav-item">
-              <a class="nav-link {{ Route::is('testimonial.*') ? '' : 'collapsed' }}" href="{{ route('testimonial.index') }}">
-                  <i class="bi bi-chat-square-quote"></i>
-                  <span>Review Pembeli</span>
-              </a>
           </li>
           @endif
 
