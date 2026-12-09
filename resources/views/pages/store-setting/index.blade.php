@@ -142,6 +142,24 @@
 
                         <hr class="my-3">
 
+                        <div class="p-3 bg-light rounded-3 border mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label fw-bold mb-0 text-success" for="ppnIsActive">
+                                    <i class="bi bi-percent me-1"></i> PPN (Pajak Pertambahan Nilai)
+                                </label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="ppnIsActive" name="ppn_is_active" value="1" {{ old('ppn_is_active', $setting->ppn_is_active) ? 'checked' : '' }}>
+                                    <label class="form-check-label small fw-semibold" for="ppnIsActive">Aktif</label>
+                                </div>
+                            </div>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">Tarif PPN</span>
+                                <input type="number" name="ppn_rate" class="form-control" step="0.01" min="0" max="100" value="{{ old('ppn_rate', $setting->ppn_rate) }}" required>
+                                <span class="input-group-text">%</span>
+                            </div>
+                            <div class="form-text">Jika diaktifkan, PPN otomatis dihitung pada halaman Checkout, Ringkasan Pesanan, WhatsApp, dan Invoice Resmi.</div>
+                        </div>
+
                         <div class="row g-2 mb-3">
                             <div class="col-6">
                                 <label class="form-label fw-semibold">Batas Bayar (Jam) <span class="text-danger">*</span></label>

@@ -61,7 +61,7 @@ class OrderAdminController extends Controller
 
         $order->status = $validated['status'];
         $order->ongkir = $ongkir;
-        $order->total = $order->subtotal + $ongkir;
+        $order->total = $order->subtotal + (int) $order->ppn_amount + $ongkir;
         $order->nomor_resi = $validated['nomor_resi'] ?? $order->nomor_resi;
         if (! empty($validated['kurir_ekspedisi'])) {
             $order->kurir_ekspedisi = $validated['kurir_ekspedisi'];

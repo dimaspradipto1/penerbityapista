@@ -33,6 +33,7 @@ class StoreSettingController extends Controller
             'pickup_address' => 'required|string|max:255',
             'local_courier_name' => 'required|string|max:120',
             'local_courier_fee' => 'required|integer|min:0|max:1000000',
+            'ppn_rate' => 'required|numeric|min:0|max:100',
             'payment_deadline_hours' => 'required|integer|min:1|max:168',
             'wholesale_min_qty' => 'required|integer|min:2|max:1000',
             'wholesale_note' => 'nullable|string|max:255',
@@ -64,6 +65,8 @@ class StoreSettingController extends Controller
             $file->move($dir, $filename);
             $validated['qris_image'] = 'uploads/store/' . $filename;
         }
+
+        $validated['ppn_is_active'] = $request->boolean('ppn_is_active');
 
         $setting->update($validated);
 

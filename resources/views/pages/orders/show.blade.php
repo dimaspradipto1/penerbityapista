@@ -75,6 +75,12 @@
                                 <td colspan="4" class="text-end text-muted">Subtotal</td>
                                 <td class="text-end fw-semibold">Rp {{ number_format($order->subtotal, 0, ',', '.') }}</td>
                             </tr>
+                            @if($order->ppn_amount > 0)
+                            <tr>
+                                <td colspan="4" class="text-end text-muted">PPN ({{ $order->ppn_rate_label }}%)</td>
+                                <td class="text-end fw-semibold">Rp {{ number_format($order->ppn_amount, 0, ',', '.') }}</td>
+                            </tr>
+                            @endif
                             <tr>
                                 <td colspan="4" class="text-end text-muted">Ongkos Kirim</td>
                                 <td class="text-end fw-semibold">Rp {{ number_format($order->ongkir, 0, ',', '.') }}</td>

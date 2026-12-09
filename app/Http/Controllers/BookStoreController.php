@@ -266,8 +266,10 @@ class BookStoreController extends Controller
             'kurir_batam' => (int) $storeSetting->local_courier_fee,
             default => 0,
         };
+        $ppnRate = $storeSetting->ppn_is_active ? (float) $storeSetting->ppn_rate : 0.0;
+        $ppnAmount = $storeSetting->calculatePpn($cart['subtotal']);
 
-        $order = DB::transaction(function () use ($validated, $formattedWa, $metode, $ongkir, $cart, $storeSetting) {
+        $order = DB::transaction(function () use ($validated, $formattedWa, $metode, $ongkir, $ppnRate, $ppnAmount, $cart, $storeSetting) {
             $orderCode = $this->generateOrderCode();
             $deadlineHours = max(1, (int) ($storeSetting->payment_deadline_hours ?: 24));
 
@@ -286,7 +288,9 @@ class BookStoreController extends Controller
                 'kurir_ekspedisi' => $metode === 'ekspedisi' ? ($validated['kurir_ekspedisi'] ?? 'JNE') : null,
                 'ongkir' => $ongkir,
                 'subtotal' => $cart['subtotal'],
-                'total' => $cart['subtotal'] + $ongkir,
+                'ppn_rate' => $ppnRate,
+                'ppn_amount' => $ppnAmount,
+                'total' => $cart['subtotal'] + $ppnAmount + $ongkir,
                 'catatan' => $validated['catatan'] ?? null,
                 'status' => 'menunggu_pembayaran',
                 'expired_at' => now()->addHours($deadlineHours),
@@ -350,6 +354,9 @@ class BookStoreController extends Controller
         }
         $lines[] = '';
         $lines[] = '*Subtotal:* Rp ' . number_format($order->subtotal, 0, ',', '.');
+        if ($order->ppn_amount > 0) {
+            $lines[] = '*PPN (' . $order->ppn_rate_label . '%):* Rp ' . number_format($order->ppn_amount, 0, ',', '.');
+        }
         if ($order->ongkir > 0) {
             $lines[] = '*Ongkir:* Rp ' . number_format($order->ongkir, 0, ',', '.');
         } elseif ($order->metode_pengiriman === 'ekspedisi') {

@@ -181,17 +181,24 @@
               @endforeach
             </div>
 
+            @php $ppnAmount = $storeSetting->calculatePpn((int) $subtotal); @endphp
             <div class="d-flex justify-content-between mb-2 small">
               <span class="text-muted">Subtotal</span>
               <span class="fw-semibold">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
             </div>
+            @if($storeSetting->ppn_is_active && $ppnAmount > 0)
+            <div class="d-flex justify-content-between mb-2 small">
+              <span class="text-muted">PPN ({{ $storeSetting->ppn_rate_label }}%)</span>
+              <span class="fw-semibold">Rp {{ number_format($ppnAmount, 0, ',', '.') }}</span>
+            </div>
+            @endif
             <div class="d-flex justify-content-between mb-3 pb-3 border-bottom small">
               <span class="text-muted">Ongkos Kirim</span>
               <span class="fw-semibold" id="ongkirLabel">{{ $hasPhysical ? 'Rp 0' : 'Gratis (E-Book)' }}</span>
             </div>
             <div class="d-flex justify-content-between align-items-center mb-2">
               <span class="fw-bold">Total Pembayaran</span>
-              <span class="fw-bold fs-4 text-success" id="totalLabel">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+              <span class="fw-bold fs-4 text-success" id="totalLabel">Rp {{ number_format($subtotal + $ppnAmount, 0, ',', '.') }}</span>
             </div>
 
             <div id="ekspedisiNotice" class="alert alert-warning small py-2 px-3 mb-3" style="display: none;">
@@ -232,6 +239,7 @@
 
 <script>
 const baseSubtotal = {{ (int) $subtotal }};
+const basePpn = {{ (int) $storeSetting->calculatePpn((int) $subtotal) }};
 const localCourierFee = {{ (int) $storeSetting->local_courier_fee }};
 function formatRp(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
 function updateShippingUI() {
@@ -258,7 +266,7 @@ function updateShippingUI() {
     if (inputProv) inputProv.required = false;
     if (ekspNotice) ekspNotice.style.display = 'none';
     ongkirEl.textContent = 'Rp 0 (Ambil di Kantor)';
-    totalEl.textContent = formatRp(baseSubtotal);
+    totalEl.textContent = formatRp(baseSubtotal + basePpn);
   } else if (sel.value === 'kurir_batam') {
     if (addr) addr.style.display = 'block';
     if (kurir) kurir.style.display = 'none';
@@ -269,7 +277,7 @@ function updateShippingUI() {
     if (inputProv) inputProv.required = false;
     if (ekspNotice) ekspNotice.style.display = 'none';
     ongkirEl.textContent = formatRp(localCourierFee);
-    totalEl.textContent = formatRp(baseSubtotal + localCourierFee);
+    totalEl.textContent = formatRp(baseSubtotal + basePpn + localCourierFee);
   } else {
     if (addr) addr.style.display = 'block';
     if (kurir) kurir.style.display = 'block';
@@ -280,7 +288,7 @@ function updateShippingUI() {
     if (inputProv) inputProv.required = true;
     if (ekspNotice) ekspNotice.style.display = 'block';
     ongkirEl.textContent = 'Konfirmasi via WA';
-    totalEl.textContent = formatRp(baseSubtotal) + ' + Ongkir';
+    totalEl.textContent = formatRp(baseSubtotal + basePpn) + ' + Ongkir';
   }
 }
 document.addEventListener('DOMContentLoaded', updateShippingUI);
