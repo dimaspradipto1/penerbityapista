@@ -154,34 +154,34 @@
                   @if($isAdmin)
                   <li>
                       <a href="{{ route('paket-penerbitan.index') }}" class="{{ Route::is('paket-penerbitan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Paket Penerbitan</span>
+                          <i class="bi bi-stars"></i><span>Paket Penerbitan</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('template-dokumen.index') }}" class="{{ Route::is('template-dokumen.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Template &amp; Panduan Naskah</span>
+                          <i class="bi bi-file-earmark-word"></i><span>Template &amp; Panduan Naskah</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('unduhan.index') }}" class="{{ Route::is('unduhan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Unduhan Berkas Penerbit</span>
+                          <i class="bi bi-cloud-download"></i><span>Unduhan Berkas Penerbit</span>
                       </a>
                   </li>
                   @endif
                   <li>
                       <a href="{{ route('testimonial.index') }}" class="{{ Route::is('testimonial.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Review</span>
+                          <i class="bi bi-chat-quote"></i><span>Review</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('partner.index') }}" class="{{ Route::is('partner.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Mitra &amp; Institusi</span>
+                          <i class="bi bi-buildings"></i><span>Mitra &amp; Institusi</span>
                       </a>
                   </li>
                   @if($isAdmin)
                   <li>
                       <a href="{{ route('faq.index') }}" class="{{ Route::is('faq.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>FAQ Penerbitan</span>
+                          <i class="bi bi-question-circle"></i><span>FAQ Penerbitan</span>
                       </a>
                   </li>
                   @endif
