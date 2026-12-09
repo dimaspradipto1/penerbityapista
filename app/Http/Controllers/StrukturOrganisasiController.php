@@ -247,15 +247,24 @@ class StrukturOrganisasiController extends Controller
         $struktur = StrukturOrganisasi::first() ?? new StrukturOrganisasi;
 
         if ($request->hasFile('url_struktur')) {
-            if ($struktur->url_struktur) {
+            if ($struktur->url_struktur && $struktur->url_struktur !== 'uploads/struktur/struktur-penerbit-yapista.jpg') {
+                if (file_exists(public_path($struktur->url_struktur)) && is_file(public_path($struktur->url_struktur))) {
+                    @unlink(public_path($struktur->url_struktur));
+                }
                 Storage::disk('public')->delete(str_replace('storage/', '', $struktur->url_struktur));
             }
-            $path = $request->file('url_struktur')->store('struktur-organisasi', 'public');
-            $struktur->url_struktur = 'storage/'.$path;
+            $dir = public_path('uploads/struktur');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $file = $request->file('url_struktur');
+            $filename = 'struktur-' . Str::random(24) . '.' . strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $file->move($dir, $filename);
+            $struktur->url_struktur = 'uploads/struktur/' . $filename;
             $struktur->save();
         }
 
-        alert()->success('Berhasil!', 'Bagan struktur organisasi berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Gambar bagan struktur penerbit berhasil diperbarui.');
 
         return redirect()->route('struktur-organisasi.index');
     }

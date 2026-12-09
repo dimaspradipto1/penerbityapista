@@ -6,253 +6,362 @@
 
 @push('styles')
 <style>
-  .pimpinan-page-section {
-    padding: 56px 0 80px;
+  .struktur-interactive-section {
+    padding: 48px 0 80px;
+    background: #f8fafc;
+  }
+  .struktur-stage-card {
     background: #ffffff;
+    border: 1.5px solid #e2efe6;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(2, 56, 20, 0.08);
   }
-  .pimpinan-main-heading {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  .pimpinan-main-heading h1 {
-    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-    font-weight: 800;
-    color: #111827;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .pimpinan-heading-line {
+  .struktur-img-stage {
+    position: relative;
     width: 100%;
-    max-width: 820px;
-    height: 3px;
-    background: #046B26;
-    margin: 0 auto;
-    border-radius: 99px;
-  }
-
-  /* Pimpinan Card */
-  .pimpinan-card {
-    text-align: center;
-    padding: 12px 10px 20px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    transition: transform 0.25s ease;
-  }
-  .pimpinan-card:hover {
-    transform: translateY(-5px);
-  }
-  .pimpinan-photo-frame {
-    width: 100%;
-    max-width: 245px;
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-    margin: 0 auto 16px;
-    background: #f8faf9;
-    transition: box-shadow 0.25s ease;
+    background: #edf7f0;
+    user-select: none;
   }
-  .pimpinan-card:hover .pimpinan-photo-frame {
-    box-shadow: 0 18px 36px rgba(4, 107, 38, 0.22);
-  }
-  .pimpinan-photo-frame img {
+  .struktur-img-stage > img {
     width: 100%;
     height: auto;
     display: block;
-    object-fit: cover;
   }
-  .pimpinan-name {
-    font-size: 16px;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 4px;
-    line-height: 1.35;
+  /* Hotspot interaktif di atas masing-masing kartu struktur */
+  .struktur-hotspot {
+    position: absolute;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: rgba(254, 216, 2, 0);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    z-index: 3;
+    padding: 0;
   }
-  .pimpinan-role {
-    font-size: 12.5px;
-    color: #4b5563;
-    margin-bottom: 14px;
-    line-height: 1.45;
-    max-width: 280px;
+  .struktur-hotspot:hover,
+  .struktur-hotspot.is-active {
+    border-color: #FED802;
+    background: rgba(254, 216, 2, 0.14);
+    box-shadow: 0 0 0 3px rgba(4, 107, 38, 0.45), 0 10px 26px rgba(2, 56, 20, 0.35);
+    z-index: 6;
   }
-  .btn-pimpinan-detail {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: #045D22;
-    color: #ffffff !important;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 8px 26px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(4, 93, 34, 0.2);
+  /* Kartu Zoom Pop-out tepat di atas kartu yang di-hover/klik */
+  .struktur-zoom-lens {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    z-index: 20;
+    border-radius: 14px;
+    border: 3px solid #FED802;
+    box-shadow: 0 18px 40px rgba(2, 56, 20, 0.42), 0 0 0 2px #046B26;
+    background-repeat: no-repeat;
+    background-color: #ffffff;
+    transform-origin: center center;
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
-  .btn-pimpinan-detail:hover {
-    background: #034719;
-    color: #f4c430 !important;
-    transform: translateY(-1px);
+  .struktur-zoom-lens.show {
+    display: block;
+    animation: ypZoomPop 0.18s ease-out both;
+  }
+  @keyframes ypZoomPop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
   }
 
-  /* Pimpinan dan Manajemen Section */
-  .manajemen-block {
-    max-width: 980px;
-    margin: 56px auto 0;
+  /* Panel Modal Detail di Sisi Kanan */
+  .struktur-detail-modal-card {
+    background: #ffffff;
+    border: 1.5px solid #dbece0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(2, 56, 20, 0.12);
+    position: sticky;
+    top: 96px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
   }
-  .manajemen-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 24px;
-    font-weight: 800;
-    color: #216e39;
-    margin-bottom: 22px;
-  }
-  .manajemen-tabs-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 767px) {
-    .manajemen-tabs-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .manajemen-tab-btn {
-    background: #2b6329;
+  .struktur-detail-header {
+    background: linear-gradient(135deg, #023814 0%, #046B26 100%);
     color: #ffffff;
-    border: none;
-    padding: 13px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 4px;
+    padding: 18px 22px;
+    border-bottom: 3px solid #FED802;
+  }
+  .struktur-cropped-preview {
+    width: 100%;
+    aspect-ratio: 3.4 / 1;
+    border-radius: 12px;
+    border: 2px solid #046B26;
+    background-repeat: no-repeat;
+    background-color: #f8fafc;
+    box-shadow: 0 6px 16px rgba(2, 56, 20, 0.14);
+    overflow: hidden;
+  }
+  .struktur-member-pill {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-    text-align: center;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
   }
-  .manajemen-tab-btn:hover {
-    background: #1f4d1e;
-    color: #f4c430;
-  }
-  .manajemen-tab-btn.active {
-    background: #1d5120;
-    color: #f4c430;
-    box-shadow: inset 0 -3px 0 #f4c430, 0 4px 12px rgba(29, 81, 32, 0.25);
-  }
-
-  /* Table Controls & Styling */
-  .manajemen-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 14px;
-    font-size: 14px;
-    color: #374151;
-  }
-  .manajemen-table-wrap {
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
-  }
-  .manajemen-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 0;
-  }
-  .manajemen-table thead th {
-    background: #235334;
+  .struktur-member-pill:hover,
+  .struktur-member-pill.is-active {
+    background: #046B26;
+    border-color: #046B26;
     color: #ffffff;
-    font-weight: 700;
-    font-size: 13.5px;
-    padding: 14px 18px;
-    border: none;
-  }
-  .manajemen-table tbody td {
-    padding: 13px 18px;
-    font-size: 13.5px;
-    color: #1f2937;
-    border-bottom: 1px solid #eef0f2;
-    vertical-align: middle;
-  }
-  .manajemen-table tbody tr:nth-child(even) {
-    background-color: #f9fafb;
-  }
-  .manajemen-table tbody tr:hover {
-    background-color: #eef7f1;
   }
 </style>
 @endpush
 
 @section('content')
-<!-- Hero Banner & Breadcrumb Standar Penerbit Yapista Ibnu Sina -->
 @include('layouts.frontend.components.breadcrumb-hero', [
-    'pageKey' => 'organisasi',
-    'heroClass' => 'page-hero-banner'
+    'pageKey' => 'struktur-organisasi',
+    'heroClass' => 'about-hero'
 ])
 
-<section class="pimpinan-page-section">
+@php
+  $baganPath = $struktur?->url_struktur ?: 'uploads/struktur/struktur-penerbit-yapista.jpg';
+  $baganUrl = file_exists(public_path($baganPath))
+      ? asset($baganPath)
+      : (str_starts_with($baganPath, 'storage/') ? route('book.media', ['path' => ltrim(substr($baganPath, 8), '/')]) : asset('uploads/struktur/struktur-penerbit-yapista.jpg'));
+
+  // Koordinat persentase (%) masing-masing 11 kartu pada gambar bagan struktur
+  $hotspotCoords = [
+      ['top' => 17.6, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 1. Pelindung/Penasihat
+      ['top' => 28.0, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 2. Pengarah Umum
+      ['top' => 38.4, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 3. Penanggung Jawab
+      ['top' => 48.2, 'left' => 35.0, 'width' => 30.0, 'height' => 7.6], // 4. Direktur/Kepala Penerbit
+      ['top' => 58.1, 'left' => 2.6,  'width' => 29.4, 'height' => 7.6], // 5. Divisi Redaksi/Editorial
+      ['top' => 58.1, 'left' => 35.2, 'width' => 29.6, 'height' => 7.6], // 6. Sekretaris
+      ['top' => 58.1, 'left' => 67.6, 'width' => 29.8, 'height' => 7.6], // 7. Divisi Redaksi/Reviewer
+      ['top' => 68.3, 'left' => 14.0, 'width' => 29.5, 'height' => 7.6], // 8. Divisi Produksi & Percetakan
+      ['top' => 68.3, 'left' => 56.0, 'width' => 29.8, 'height' => 7.6], // 9. Divisi Pemasaran & Distribusi
+      ['top' => 78.2, 'left' => 14.0, 'width' => 29.5, 'height' => 7.6], // 10. Administrasi
+      ['top' => 78.2, 'left' => 56.0, 'width' => 29.8, 'height' => 7.6], // 11. Desain Website
+  ];
+
+  $orderedMembers = $pimpinans->values()->map(function ($p, $idx) use ($hotspotCoords) {
+      $coord = $hotspotCoords[$idx] ?? ['top' => 18, 'left' => 35, 'width' => 30, 'height' => 7.6];
+      return [
+          'id' => $p->id,
+          'index' => $idx,
+          'nama' => $p->nama,
+          'jabatan' => $p->jabatan,
+          'biografi' => trim(strip_tags($p->biografi ?: 'Pengurus resmi Penerbit Yayasan Pendidikan Ibnu Sina Batam.')),
+          'detail_url' => route('homepage.pimpinan.detail', $p->slug),
+          'foto_url' => $p->foto ? $p->foto_url : null,
+          'coord' => $coord,
+      ];
+  })->values();
+@endphp
+
+<section class="struktur-interactive-section">
   <div class="container">
-
-    {{-- JUDUL UTAMA --}}
-    <div class="pimpinan-main-heading" data-aos="fade-up">
-      <h1>PROFIL PIMPINAN DAN STRUKTUR</h1>
-      <div class="pimpinan-heading-line"></div>
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="badge rounded-pill mb-2 px-3 py-2" style="background: rgba(4, 107, 38, 0.12); color: #046B26; font-weight: 700;">
+        <i class="bi bi-diagram-3-fill me-1"></i> BAGAN STRUKTUR INTERAKTIF
+      </span>
+      <h1 class="fw-bold mb-2" style="font-size: clamp(1.55rem, 2.8vw, 2.2rem); color: #0f172a;">
+        Struktur Penerbit &amp; Dewan Redaksi
+      </h1>
+      <p class="text-muted mb-0">
+        Arahkan kursor atau klik salah satu kartu pada gambar struktur di bawah ini untuk melihat zoom kartu &amp; detail profil pengurus.
+      </p>
     </div>
 
-    {{-- KARTU PROFIL PIMPINAN PER BARIS --}}
-    <div class="mx-auto" style="max-width: 980px;">
-      @foreach($pimpinansByBaris as $baris => $listPimpinan)
-        <div class="row g-4 justify-content-center mb-4" data-aos="fade-up">
-          @foreach($listPimpinan as $pimpinan)
-            @php
-              $colClass = ($baris == 1 && $listPimpinan->count() <= 2)
-                  ? 'col-md-6 col-sm-6'
-                  : 'col-lg-4 col-md-6';
-            @endphp
-            <div class="{{ $colClass }}">
-              <div class="pimpinan-card">
-                <div class="w-100">
-                  <a href="{{ route('homepage.pimpinan.detail', $pimpinan->slug) }}" class="text-decoration-none d-block">
-                    <div class="pimpinan-photo-frame">
-                      <img src="{{ $pimpinan->foto_url }}" alt="{{ $pimpinan->nama }}" loading="lazy">
-                    </div>
-                  </a>
-                  <div class="pimpinan-name">{{ $pimpinan->nama }}</div>
-                  <div class="pimpinan-role mx-auto">{{ $pimpinan->jabatan }}</div>
-                </div>
-                <div>
-                  <a href="{{ route('homepage.pimpinan.detail', $pimpinan->slug) }}" class="btn-pimpinan-detail">
-                    Detail
-                  </a>
-                </div>
-              </div>
+    <div class="row g-4 align-items-start">
+      {{-- SISI KIRI: GAMBAR BAGAN STRUKTUR + HOTSPOT ZOOM --}}
+      <div class="col-lg-8" data-aos="fade-right">
+        <div class="struktur-stage-card">
+          <div class="struktur-img-stage" id="strukturImgStage">
+            <img src="{{ $baganUrl }}" alt="Struktur Penerbit Yayasan Pendidikan Ibnu Sina Batam" id="strukturMainImg">
+
+            {{-- Overlay Zoom Lens untuk Kartu yang di-Hover / Klik --}}
+            <div class="struktur-zoom-lens" id="strukturZoomLens"></div>
+
+            {{-- Hotspot pada masing-masing kartu di gambar --}}
+            @foreach($orderedMembers as $m)
+              <button type="button"
+                      class="struktur-hotspot {{ $loop->first ? 'is-active' : '' }}"
+                      style="top: {{ $m['coord']['top'] }}%; left: {{ $m['coord']['left'] }}%; width: {{ $m['coord']['width'] }}%; height: {{ $m['coord']['height'] }}%;"
+                      data-member-idx="{{ $m['index'] }}"
+                      aria-label="{{ $m['jabatan'] }} — {{ $m['nama'] }}"
+                      title="{{ $m['jabatan'] }}: {{ $m['nama'] }}">
+              </button>
+            @endforeach
+          </div>
+
+          {{-- Tombol Cepat Pilih Pengurus (Memudahkan Akses di HP & Desktop) --}}
+          @if($orderedMembers->count() > 0)
+          <div class="mt-3 pt-3 border-top">
+            <div class="small text-muted fw-semibold mb-2">
+              <i class="bi bi-cursor-fill text-success me-1"></i> Pilih langsung pengurus untuk zoom &amp; lihat detail:
             </div>
-          @endforeach
-        </div>
-      @endforeach
-    </div>
-
-    @if(isset($struktur) && !empty($struktur->url_struktur))
-      <div class="manajemen-block mt-5 pt-3 text-center" data-aos="fade-up">
-        <h4 class="fw-bold mb-3" style="color: #0b2e19;">Bagan Struktur Organisasi</h4>
-        <div class="p-3 bg-light rounded-4 border d-inline-block">
-          <img src="{{ asset($struktur->url_struktur) }}" alt="Bagan Struktur Organisasi Penerbit Yapista Ibnu Sina" class="img-fluid rounded-3" style="max-width: 900px; width: 100%;">
+            <div class="d-flex flex-wrap gap-1">
+              @foreach($orderedMembers as $m)
+                <button type="button"
+                        class="struktur-member-pill {{ $loop->first ? 'is-active' : '' }}"
+                        data-pill-idx="{{ $m['index'] }}">
+                  {{ $m['jabatan'] }}
+                </button>
+              @endforeach
+            </div>
+          </div>
+          @endif
         </div>
       </div>
-    @endif
 
+      {{-- SISI KANAN: MODAL / PANEL DETAIL PENGURUS --}}
+      <div class="col-lg-4" data-aos="fade-left">
+        @php $first = $orderedMembers->first(); @endphp
+        <div class="struktur-detail-modal-card" id="strukturDetailPanel">
+          <div class="struktur-detail-header d-flex align-items-center justify-content-between">
+            <div>
+              <span class="badge rounded-pill mb-1" style="background: #FED802; color: #023814; font-weight: 800; font-size: 0.7rem;" id="detailJabatanBadge">
+                {{ $first['jabatan'] ?? 'Pengurus Penerbit' }}
+              </span>
+              <h5 class="fw-bold mb-0 text-white" style="font-size: 1.05rem;">Detail Profil Pengurus</h5>
+            </div>
+            <i class="bi bi-person-badge-fill fs-3" style="color: #FED802;"></i>
+          </div>
+
+          <div class="p-4">
+            {{-- Zoom Preview Kartu dari Gambar Struktur --}}
+            <div class="mb-3">
+              <div class="small text-muted fw-semibold mb-1"><i class="bi bi-zoom-in text-success me-1"></i> Pratinjau Zoom Kartu:</div>
+              <div class="struktur-cropped-preview" id="detailZoomPreview"></div>
+            </div>
+
+            <div class="mb-2">
+              <div class="small text-muted">Nama Lengkap</div>
+              <h4 class="fw-bold text-dark mb-1" id="detailNama" style="font-size: 1.15rem; line-height: 1.35;">
+                {{ $first['nama'] ?? '-' }}
+              </h4>
+              <div class="small fw-semibold text-success" id="detailJabatan">
+                <i class="bi bi-award-fill me-1"></i> {{ $first['jabatan'] ?? '-' }}
+              </div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="mb-4">
+              <div class="small text-muted fw-semibold mb-1">Ringkasan Tugas &amp; Profil</div>
+              <p class="small text-secondary mb-0" id="detailBiografi" style="line-height: 1.65;">
+                {{ $first['biografi'] ?? 'Pilih salah satu kartu pada bagan struktur untuk melihat informasi detail pengurus.' }}
+              </p>
+            </div>
+
+            <div class="d-grid gap-2">
+              <a href="{{ $first['detail_url'] ?? '#' }}" id="detailLinkBtn" class="btn btn-success fw-bold py-2 rounded-pill shadow-sm" style="background: #046B26; border-color: #046B26;">
+                <i class="bi bi-person-lines-fill me-1"></i> Lihat Halaman Detail Profil <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="{{ $baganUrl }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill">
+                <i class="bi bi-arrows-fullscreen me-1"></i> Buka Bagan Ukuran Penuh
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 @endsection
 
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const members = @json($orderedMembers);
+  const baganUrl = @json($baganUrl);
+  const stage = document.getElementById('strukturImgStage');
+  const zoomLens = document.getElementById('strukturZoomLens');
+  const detailPreview = document.getElementById('detailZoomPreview');
+  const detailNama = document.getElementById('detailNama');
+  const detailJabatan = document.getElementById('detailJabatan');
+  const detailJabatanBadge = document.getElementById('detailJabatanBadge');
+  const detailBiografi = document.getElementById('detailBiografi');
+  const detailLinkBtn = document.getElementById('detailLinkBtn');
+
+  if (!members || members.length === 0) return;
+
+  function selectMember(idx, showOnImageZoom = true) {
+    const m = members[idx];
+    if (!m) return;
+
+    // Update active states
+    document.querySelectorAll('.struktur-hotspot').forEach(el => {
+      el.classList.toggle('is-active', parseInt(el.dataset.memberIdx, 10) === idx);
+    });
+    document.querySelectorAll('.struktur-member-pill').forEach(el => {
+      el.classList.toggle('is-active', parseInt(el.dataset.pillIdx, 10) === idx);
+    });
+
+    // Update Right-Side Detail Modal Panel
+    if (detailNama) detailNama.textContent = m.nama;
+    if (detailJabatan) detailJabatan.innerHTML = '<i class="bi bi-award-fill me-1"></i> ' + m.jabatan;
+    if (detailJabatanBadge) detailJabatanBadge.textContent = m.jabatan;
+    if (detailBiografi) detailBiografi.textContent = m.biografi;
+    if (detailLinkBtn) detailLinkBtn.setAttribute('href', m.detail_url);
+
+    // Hitung crop background-size & background-position untuk preview kartu
+    const c = m.coord;
+    const bgSizeX = (100 / c.width) * 100;
+    const bgPosX = (c.left / (100 - c.width)) * 100;
+    const bgPosY = (c.top / (100 - c.height)) * 100;
+
+    if (detailPreview) {
+      detailPreview.style.backgroundImage = `url('${baganUrl}')`;
+      detailPreview.style.backgroundSize = `${bgSizeX.toFixed(2)}% auto`;
+      detailPreview.style.backgroundPosition = `${bgPosX.toFixed(2)}% ${bgPosY.toFixed(2)}%`;
+    }
+
+    // Tampilkan Zoom Pop-out Card di atas gambar bagan saat hover/klik
+    if (showOnImageZoom && zoomLens && stage) {
+      const zoomFactor = 1.42;
+      const zW = Math.min(48, c.width * zoomFactor);
+      const zH = c.height * zoomFactor;
+      let zLeft = c.left - (zW - c.width) / 2;
+      let zTop = c.top - (zH - c.height) / 2;
+      zLeft = Math.max(1, Math.min(99 - zW, zLeft));
+      zTop = Math.max(1, Math.min(99 - zH, zTop));
+
+      zoomLens.style.left = zLeft + '%';
+      zoomLens.style.top = zTop + '%';
+      zoomLens.style.width = zW + '%';
+      zoomLens.style.height = zH + '%';
+      zoomLens.style.backgroundImage = `url('${baganUrl}')`;
+      zoomLens.style.backgroundSize = `${bgSizeX.toFixed(2)}% auto`;
+      zoomLens.style.backgroundPosition = `${bgPosX.toFixed(2)}% ${bgPosY.toFixed(2)}%`;
+      zoomLens.classList.add('show');
+    }
+  }
+
+  // Hover & Click pada Hotspot di Gambar
+  document.querySelectorAll('.struktur-hotspot').forEach(btn => {
+    const idx = parseInt(btn.dataset.memberIdx, 10);
+    btn.addEventListener('mouseenter', () => selectMember(idx, true));
+    btn.addEventListener('click', () => selectMember(idx, true));
+  });
+
+  // Sembunyikan lensa zoom saat kursor keluar dari area gambar (tetap pertahankan panel kanan!)
+  if (stage && zoomLens) {
+    stage.addEventListener('mouseleave', () => {
+      zoomLens.classList.remove('show');
+    });
+  }
+
+  // Klik pill cepat di bawah gambar
+  document.querySelectorAll('.struktur-member-pill').forEach(btn => {
+    const idx = parseInt(btn.dataset.pillIdx, 10);
+    btn.addEventListener('click', () => selectMember(idx, true));
+  });
+
+  // Inisialisasi preview kartu pertama di panel kanan
+  selectMember(0, false);
+});
+</script>
+@endpush

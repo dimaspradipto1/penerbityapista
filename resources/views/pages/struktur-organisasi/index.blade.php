@@ -33,6 +33,48 @@
 @endif
 
 {{-- ══════════════════════════════════════════════════════════════════
+     BAGIAN 0: UPLOAD GAMBAR BAGAN STRUKTUR PENERBIT
+══════════════════════════════════════════════════════════════════ --}}
+@php
+    $baganPath = $struktur?->url_struktur ?: 'uploads/struktur/struktur-penerbit-yapista.jpg';
+    $baganPreviewUrl = file_exists(public_path($baganPath))
+        ? asset($baganPath)
+        : (str_starts_with($baganPath, 'storage/') ? route('book.media', ['path' => ltrim(substr($baganPath, 8), '/')]) : asset('uploads/struktur/struktur-penerbit-yapista.jpg'));
+@endphp
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-top: 3px solid #FED802; border-radius: 16px 16px 0 0;">
+        <div>
+            <h5 class="mb-0 fw-bold text-dark">
+                <i class="bi bi-diagram-3-fill text-success me-2"></i>Gambar Bagan Struktur Penerbit (Interaktif di Frontend)
+            </h5>
+            <small class="text-muted">Unggah gambar bagan struktur organisasi. Pengunjung dapat mengarahkan kursor / mengklik kartu pada gambar untuk melihat zoom dan detail masing-masing pengurus.</small>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <div class="p-2 bg-light rounded-4 border text-center">
+                    <img src="{{ $baganPreviewUrl }}" alt="Bagan Struktur Penerbit" class="img-fluid rounded-3 shadow-sm" style="max-height: 360px; width: auto;">
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <form action="{{ route('struktur-organisasi.bagan.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="url_struktur" class="form-label fw-semibold">Upload / Ganti Gambar Struktur <span class="text-danger">*</span></label>
+                        <input type="file" id="url_struktur" name="url_struktur" class="form-control" accept="image/png,image/jpeg,image/webp" required>
+                        <div class="form-text">Format: JPG, PNG, WebP (Maks. 10 MB).</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold py-2" style="background: #046B26; border-color: #046B26;">
+                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> Upload &amp; Simpan Gambar Struktur
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- ══════════════════════════════════════════════════════════════════
      BAGIAN 1: KARTU PROFIL PIMPINAN UTAMA & HALAMAN DETAIL
 ══════════════════════════════════════════════════════════════════ --}}
 <div class="card border-0 shadow-sm rounded-4 mb-4">
