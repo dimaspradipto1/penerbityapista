@@ -50,12 +50,12 @@
                     @csrf
                     @method('PUT')
 
-                    <!-- SECTION 1: PROFIL UNIVERSITAS & VIDEO -->
+                    <!-- SECTION 1: PROFIL & VIDEO -->
                     <div class="border-bottom pb-4 mb-4">
-                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-building me-2"></i>1. Profil Universitas & Video Profil</h6>
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-building me-2"></i>1. Profil &amp; Video Profil</h6>
                         
                         <div class="mb-3">
-                            <label for="judul_profil" class="form-label fw-semibold">Judul Profil Universitas</label>
+                            <label for="judul_profil" class="form-label fw-semibold">Judul Profil</label>
                             <input type="text" id="judul_profil" name="judul_profil" class="form-control @error('judul_profil') is-invalid @enderror" value="{{ old('judul_profil', $about->judul_profil) }}" placeholder="Contoh: Kampusnya Profesional Muda — Penerbit Yapista Ibnu Sina">
                             @error('judul_profil')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -63,18 +63,18 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="deskripsi_profil_1" class="form-label fw-semibold">Deskripsi Profil Universitas</label>
+                            <label for="deskripsi_profil_1" class="form-label fw-semibold">Deskripsi Profil</label>
                             <textarea id="deskripsi_profil_1" name="deskripsi_profil_1" rows="6" class="form-control tinymce-editor @error('deskripsi_profil_1') is-invalid @enderror" placeholder="Tuliskan deskripsi profil resmi Penerbit Yapista Ibnu Sina">{{ old('deskripsi_profil_1', $about->deskripsi_profil_1) }}</textarea>
                             @error('deskripsi_profil_1')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text text-muted">Deskripsi profil universitas dalam satu narasi utuh yang ditampilkan di beranda dan halaman tentang.</div>
+                            <div class="form-text text-muted">Deskripsi profil dalam satu narasi utuh yang ditampilkan di beranda dan halaman tentang.</div>
                         </div>
 
                         <!-- VIDEO PROFIL (YOUTUBE LINK) -->
                         <div class="card bg-light border-0 p-3 rounded-3 mt-3">
                             <h6 class="fw-bold text-dark mb-2">
-                                <i class="bi bi-youtube me-2 text-danger"></i>Video Profil Universitas (YouTube)
+                                <i class="bi bi-youtube me-2 text-danger"></i>Video Profil (YouTube)
                             </h6>
                             <label for="video_url" class="form-label fw-semibold small">Link Video YouTube / External URL</label>
                             <div class="input-group">
@@ -107,9 +107,9 @@
                         <!-- DOKUMEN PROFIL KAMPUS (PDF) SECTION -->
                         <div class="card bg-light border-0 p-3 rounded-3 mt-4">
                             <h6 class="fw-bold text-dark mb-1">
-                                <i class="bi bi-file-earmark-pdf-fill me-2 text-danger"></i>Upload Dokumen Profil Universitas (PDF)
+                                <i class="bi bi-file-earmark-pdf-fill me-2 text-danger"></i>Upload Dokumen Profil (PDF)
                             </h6>
-                            <p class="text-muted small mb-3">Dokumen ini akan dibuka saat pengunjung mengklik tombol <strong>"Baca Selengkapnya"</strong> pada section Profil / Tentang Universitas di beranda dan halaman profil.</p>
+                            <p class="text-muted small mb-3">Dokumen ini akan dibuka saat pengunjung mengklik tombol <strong>"Baca Selengkapnya"</strong> pada section Profil / Tentang Penerbit di beranda dan halaman profil.</p>
                             
                             <div class="row g-3">
                                 <div class="col-12">
