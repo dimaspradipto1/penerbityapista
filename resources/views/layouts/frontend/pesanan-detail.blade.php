@@ -19,7 +19,17 @@
   <div class="container" style="max-width: 960px;">
     @include('layouts.frontend.components.ecommerce-stepper', ['step' => 3])
 
-    @if(session('success'))
+    @if(session('just_created_order'))
+      <div class="alert alert-success border-2 border-success shadow-sm rounded-4 p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="fw-bold fs-5 text-success mb-1"><i class="bi bi-check-circle-fill me-1"></i> Pesanan Berhasil Dibuat!</div>
+          <div class="small text-dark">Klik tombol di samping untuk langsung mengirim rincian pesanan Anda ke <strong>WhatsApp Admin</strong> agar segera diproses.</div>
+        </div>
+        <a href="{{ $waCheckoutUrl }}" target="_blank" rel="noopener" class="btn btn-success btn-lg fw-bold rounded-pill px-4 shadow-sm">
+          <i class="bi bi-whatsapp me-1"></i> Kirim ke WA Admin Sekarang
+        </a>
+      </div>
+    @elseif(session('success'))
       <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     @endif
     @if(session('error'))

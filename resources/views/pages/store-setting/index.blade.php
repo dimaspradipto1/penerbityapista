@@ -20,6 +20,13 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     @if($errors->any())
         <div class="alert alert-danger alert-dismissible fade show">
             <strong>Periksa kembali isian berikut:</strong>
@@ -95,6 +102,57 @@
                                     </div>
                                 </div>
                             @endif
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Card Notifikasi Pesanan Otomatis (WA Gateway & Email Admin) --}}
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title pt-0 mb-2"><i class="bi bi-bell-fill text-success me-2"></i>Notifikasi Pesanan Otomatis (WA Admin &amp; Email)</h5>
+                        <p class="text-muted small mb-3">Setiap ada pesanan baru atau bukti transfer diunggah, sistem otomatis mengirim pemberitahuan ke Admin.</p>
+
+                        <div class="p-3 bg-light rounded-3 border mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label fw-bold mb-0 text-success" for="waGatewayEnabled">
+                                    <i class="bi bi-whatsapp me-1"></i> WhatsApp Gateway Otomatis (Fonnte / API)
+                                </label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="waGatewayEnabled" name="wa_gateway_enabled" value="1" {{ old('wa_gateway_enabled', $setting->wa_gateway_enabled) ? 'checked' : '' }}>
+                                    <label class="form-check-label small fw-semibold" for="waGatewayEnabled">Aktif</label>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">Endpoint URL Gateway</label>
+                                    <input type="url" name="wa_gateway_url" class="form-control form-control-sm" value="{{ old('wa_gateway_url', $setting->wa_gateway_url ?: 'https://api.fonnte.com/send') }}" placeholder="https://api.fonnte.com/send">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">API Token</label>
+                                    <input type="text" name="wa_gateway_token" class="form-control form-control-sm" value="{{ old('wa_gateway_token', $setting->wa_gateway_token) }}" placeholder="Tempel Token dari Fonnte / WA Gateway">
+                                </div>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="notifyBuyerWa" name="notify_buyer_wa" value="1" {{ old('notify_buyer_wa', $setting->notify_buyer_wa) ? 'checked' : '' }}>
+                                <label class="form-check-label small" for="notifyBuyerWa">Kirim juga rincian pesanan &amp; nomor rekening ke WhatsApp Pembeli secara otomatis</label>
+                            </div>
+                            <div class="form-text mt-1">
+                                Daftar gratis/murah di <a href="https://fonnte.com" target="_blank" rel="noopener">fonnte.com</a> → scan QR WhatsApp → salin Token ke kolom di atas.
+                            </div>
+                        </div>
+
+                        <div class="p-3 border rounded-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label fw-bold mb-0" for="notifyEmailEnabled">
+                                    <i class="bi bi-envelope-check text-success me-1"></i> Notifikasi Email ke Admin
+                                </label>
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="notifyEmailEnabled" name="notify_email_enabled" value="1" {{ old('notify_email_enabled', $setting->notify_email_enabled ?? true) ? 'checked' : '' }}>
+                                    <label class="form-check-label small fw-semibold" for="notifyEmailEnabled">Aktif</label>
+                                </div>
+                            </div>
+                            <input type="email" name="admin_email" class="form-control form-control-sm" value="{{ old('admin_email', $setting->admin_email) }}" placeholder="Kosongkan untuk pakai email resmi dari menu Kontak">
+                            <div class="form-text">Gratis menggunakan SMTP server cPanel.</div>
                         </div>
                     </div>
                 </div>
@@ -184,5 +242,16 @@
             </div>
         </div>
     </form>
+
+    @if($setting->wa_gateway_enabled && !empty($setting->wa_gateway_token))
+    <div class="mt-3 text-end">
+        <form action="{{ route('store-setting.test-wa') }}" method="POST" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold">
+                <i class="bi bi-send-check me-1"></i> Kirim Pesan Tes ke WA Admin
+            </button>
+        </form>
+    </div>
+    @endif
 </section>
 @endsection

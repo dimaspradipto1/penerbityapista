@@ -204,6 +204,7 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::delete('admin-pesanan/{order}', [OrderAdminController::class, 'destroy'])->name('orders.destroy');
     Route::get('admin-pengaturan-toko', [StoreSettingController::class, 'index'])->name('store-setting.index');
     Route::post('admin-pengaturan-toko', [StoreSettingController::class, 'update'])->name('store-setting.update');
+    Route::post('admin-pengaturan-toko/test-wa', [StoreSettingController::class, 'testWa'])->name('store-setting.test-wa');
     Route::resource('admin-alur-penerbitan', AlurPenerbitanController::class)
         ->parameters(['admin-alur-penerbitan' => 'alurPenerbitan'])
         ->names('alur-penerbitan')

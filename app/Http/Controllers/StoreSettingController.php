@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Contact;
 use App\Models\StoreSetting;
+use App\Services\OrderNotificationService;
+use App\Support\WaAdminConfig;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -22,6 +25,9 @@ class StoreSettingController extends Controller
         $validated = $request->validate([
             'store_name' => 'required|string|max:150',
             'wa_admin' => 'nullable|string|max:30',
+            'admin_email' => 'nullable|email|max:150',
+            'wa_gateway_url' => 'nullable|url|max:255',
+            'wa_gateway_token' => 'nullable|string|max:255',
             'bank_name' => 'required|string|max:120',
             'bank_account_number' => 'required|string|max:60',
             'bank_account_name' => 'required|string|max:150',
@@ -67,10 +73,31 @@ class StoreSettingController extends Controller
         }
 
         $validated['ppn_is_active'] = $request->boolean('ppn_is_active');
+        $validated['notify_email_enabled'] = $request->boolean('notify_email_enabled');
+        $validated['wa_gateway_enabled'] = $request->boolean('wa_gateway_enabled');
+        $validated['notify_buyer_wa'] = $request->boolean('notify_buyer_wa');
+        if (empty($validated['wa_gateway_url'])) {
+            $validated['wa_gateway_url'] = 'https://api.fonnte.com/send';
+        }
 
         $setting->update($validated);
 
         return redirect()->route('store-setting.index')
             ->with('success', 'Pengaturan Toko & Pembayaran berhasil diperbarui.');
+    }
+
+    public function testWa(OrderNotificationService $notifier)
+    {
+        $setting = StoreSetting::current();
+        $target = $setting->wa_admin ?: (WaAdminConfig::get()->no_wa ?? Contact::first()?->no_wa ?? '');
+        if (empty($target)) {
+            return redirect()->route('store-setting.index')
+                ->with('error', 'Nomor WhatsApp Admin belum diisi.');
+        }
+
+        $res = $notifier->sendTestWa($setting, $target);
+
+        return redirect()->route('store-setting.index')
+            ->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 }

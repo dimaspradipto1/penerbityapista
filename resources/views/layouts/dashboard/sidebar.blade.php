@@ -88,10 +88,20 @@
           @endif
 
           @if($isAdmin || $isPenulis)
+          @php
+              $pendingOrdersCount = 0;
+              if ($isAdmin && \Illuminate\Support\Facades\Schema::hasTable('orders')) {
+                  $pendingOrdersCount = \App\Models\Order::whereIn('status', ['menunggu_pembayaran', 'menunggu_verifikasi'])->count();
+              }
+          @endphp
           <!-- 4. Katalog Buku & E-Commerce (Sesuai Dropdown Katalog Buku di Frontend) -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? '' : 'collapsed' }}" data-bs-target="#katalog-buku-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-book-half"></i><span>Buku</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-book-half"></i><span>Buku</span>
+                  @if($pendingOrdersCount > 0)
+                      <span class="badge bg-danger rounded-pill ms-2">{{ $pendingOrdersCount }}</span>
+                  @endif
+                  <i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="katalog-buku-nav" class="nav-content collapse {{ Route::is('books.*') || Route::is('book-category.*') || Route::is('orders.*') || Route::is('store-setting.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -106,8 +116,11 @@
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Pesanan &amp; Transaksi</span>
+                      <a href="{{ route('orders.index') }}" class="{{ Route::is('orders.*') ? 'active' : '' }} d-flex align-items-center justify-content-between pe-3">
+                          <span><i class="bi bi-circle"></i><span>Pesanan &amp; Transaksi</span></span>
+                          @if($pendingOrdersCount > 0)
+                              <span class="badge bg-danger rounded-pill">{{ $pendingOrdersCount }}</span>
+                          @endif
                       </a>
                   </li>
                   <li>

@@ -16,6 +16,12 @@ class StoreSetting extends Model
     protected $fillable = [
         'store_name',
         'wa_admin',
+        'admin_email',
+        'notify_email_enabled',
+        'wa_gateway_enabled',
+        'wa_gateway_url',
+        'wa_gateway_token',
+        'notify_buyer_wa',
         'bank_name',
         'bank_account_number',
         'bank_account_name',
@@ -38,6 +44,9 @@ class StoreSetting extends Model
         'local_courier_fee' => 'integer',
         'ppn_is_active' => 'boolean',
         'ppn_rate' => 'float',
+        'notify_email_enabled' => 'boolean',
+        'wa_gateway_enabled' => 'boolean',
+        'notify_buyer_wa' => 'boolean',
         'payment_deadline_hours' => 'integer',
         'wholesale_min_qty' => 'integer',
     ];
@@ -51,15 +60,41 @@ class StoreSetting extends Model
 
         try {
             if (Schema::hasTable('store_settings')) {
-                $missingActive = ! Schema::hasColumn('store_settings', 'ppn_is_active');
-                $missingRate = ! Schema::hasColumn('store_settings', 'ppn_rate');
-                if ($missingActive || $missingRate) {
-                    Schema::table('store_settings', function (Blueprint $table) use ($missingActive, $missingRate) {
-                        if ($missingActive) {
+                $missingCols = [
+                    'ppn_is_active' => ! Schema::hasColumn('store_settings', 'ppn_is_active'),
+                    'ppn_rate' => ! Schema::hasColumn('store_settings', 'ppn_rate'),
+                    'admin_email' => ! Schema::hasColumn('store_settings', 'admin_email'),
+                    'notify_email_enabled' => ! Schema::hasColumn('store_settings', 'notify_email_enabled'),
+                    'wa_gateway_enabled' => ! Schema::hasColumn('store_settings', 'wa_gateway_enabled'),
+                    'wa_gateway_url' => ! Schema::hasColumn('store_settings', 'wa_gateway_url'),
+                    'wa_gateway_token' => ! Schema::hasColumn('store_settings', 'wa_gateway_token'),
+                    'notify_buyer_wa' => ! Schema::hasColumn('store_settings', 'notify_buyer_wa'),
+                ];
+                if (in_array(true, $missingCols, true)) {
+                    Schema::table('store_settings', function (Blueprint $table) use ($missingCols) {
+                        if ($missingCols['ppn_is_active']) {
                             $table->boolean('ppn_is_active')->default(false);
                         }
-                        if ($missingRate) {
+                        if ($missingCols['ppn_rate']) {
                             $table->decimal('ppn_rate', 5, 2)->default(11.00);
+                        }
+                        if ($missingCols['admin_email']) {
+                            $table->string('admin_email', 150)->nullable();
+                        }
+                        if ($missingCols['notify_email_enabled']) {
+                            $table->boolean('notify_email_enabled')->default(true);
+                        }
+                        if ($missingCols['wa_gateway_enabled']) {
+                            $table->boolean('wa_gateway_enabled')->default(false);
+                        }
+                        if ($missingCols['wa_gateway_url']) {
+                            $table->string('wa_gateway_url')->default('https://api.fonnte.com/send');
+                        }
+                        if ($missingCols['wa_gateway_token']) {
+                            $table->string('wa_gateway_token', 255)->nullable();
+                        }
+                        if ($missingCols['notify_buyer_wa']) {
+                            $table->boolean('notify_buyer_wa')->default(false);
                         }
                     });
                 }

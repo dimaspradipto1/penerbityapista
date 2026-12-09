@@ -8,6 +8,7 @@ use App\Models\Contact;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\StoreSetting;
+use App\Services\OrderNotificationService;
 use App\Support\WaAdminConfig;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -321,7 +322,15 @@ class BookStoreController extends Controller
 
         session()->forget('book_cart');
 
+        // Kirim notifikasi otomatis ke Admin (WA Gateway jika aktif + Email Admin)
+        app(OrderNotificationService::class)->notifyNewOrder(
+            $order,
+            $storeSetting,
+            $this->resolveAdminWaNumber()
+        );
+
         return redirect()->route('homepage.pesanan.show', $order->order_code)
+            ->with('just_created_order', true)
             ->with('success', 'Pesanan ' . $order->order_code . ' berhasil dibuat! Silakan lakukan transfer sesuai rincian di bawah dan konfirmasi via WhatsApp.');
     }
 
@@ -411,6 +420,13 @@ class BookStoreController extends Controller
             'bukti_transfer' => 'uploads/orders/proofs/' . $filename,
             'status' => $order->status === 'menunggu_pembayaran' ? 'menunggu_verifikasi' : $order->status,
         ]);
+
+        // Kirim notifikasi ke Admin bahwa bukti transfer sudah diunggah
+        app(OrderNotificationService::class)->notifyProofUploaded(
+            $order->fresh(),
+            StoreSetting::current(),
+            $this->resolveAdminWaNumber()
+        );
 
         return redirect()->route('homepage.pesanan.show', $order->order_code)
             ->with('success', 'Bukti transfer berhasil diunggah. Admin akan segera memverifikasi pembayaran Anda.');
