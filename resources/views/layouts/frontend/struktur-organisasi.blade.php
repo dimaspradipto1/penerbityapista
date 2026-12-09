@@ -98,23 +98,6 @@
     box-shadow: 0 6px 16px rgba(2, 56, 20, 0.14);
     overflow: hidden;
   }
-  .struktur-member-pill {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #1e293b;
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .struktur-member-pill:hover,
-  .struktur-member-pill.is-active {
-    background: #046B26;
-    border-color: #046B26;
-    color: #ffffff;
-  }
 </style>
 @endpush
 
@@ -197,24 +180,6 @@
               </button>
             @endforeach
           </div>
-
-          {{-- Tombol Cepat Pilih Pengurus (Memudahkan Akses di HP & Desktop) --}}
-          @if($orderedMembers->count() > 0)
-          <div class="mt-3 pt-3 border-top">
-            <div class="small text-muted fw-semibold mb-2">
-              <i class="bi bi-cursor-fill text-success me-1"></i> Pilih langsung pengurus untuk zoom &amp; lihat detail:
-            </div>
-            <div class="d-flex flex-wrap gap-1">
-              @foreach($orderedMembers as $m)
-                <button type="button"
-                        class="struktur-member-pill {{ $loop->first ? 'is-active' : '' }}"
-                        data-pill-idx="{{ $m['index'] }}">
-                  {{ $m['jabatan'] }}
-                </button>
-              @endforeach
-            </div>
-          </div>
-          @endif
         </div>
       </div>
 
@@ -298,9 +263,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.struktur-hotspot').forEach(el => {
       el.classList.toggle('is-active', parseInt(el.dataset.memberIdx, 10) === idx);
     });
-    document.querySelectorAll('.struktur-member-pill').forEach(el => {
-      el.classList.toggle('is-active', parseInt(el.dataset.pillIdx, 10) === idx);
-    });
 
     // Update Right-Side Detail Modal Panel
     if (detailNama) detailNama.textContent = m.nama;
@@ -356,12 +318,6 @@ document.addEventListener('DOMContentLoaded', function () {
       zoomLens.classList.remove('show');
     });
   }
-
-  // Klik pill cepat di bawah gambar
-  document.querySelectorAll('.struktur-member-pill').forEach(btn => {
-    const idx = parseInt(btn.dataset.pillIdx, 10);
-    btn.addEventListener('click', () => selectMember(idx, true));
-  });
 
   // Inisialisasi preview kartu pertama di panel kanan
   selectMember(0, false);
